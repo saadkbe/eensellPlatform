@@ -202,10 +202,10 @@ function SidebarContent({
 
             <div className="flex flex-col items-end shrink-0 pl-1.5">
               <span className="text-[11px] font-black font-mono text-amber-500 dark:text-amber-400 whitespace-nowrap bg-amber-500/10 border border-amber-500/25 px-1.5 py-0.5 rounded-md leading-none">
-                199 MAD
+                499 MAD
               </span>
               <span className="text-[9px] font-semibold text-muted-foreground/80 whitespace-nowrap mt-1 leading-none">
-                {language === "ar" ? "شهرياً" : language === "fr" ? "/ Mois" : "/ Month"}
+                {language === "ar" ? "3 أشهر" : language === "fr" ? "/ 3 Mois" : "/ 3 Mos"}
               </span>
             </div>
           </button>

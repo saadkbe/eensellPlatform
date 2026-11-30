@@ -29,11 +29,11 @@ interface WorkspaceProModalProps {
   onClose: () => void;
 }
 
-type RechargePlan = "1month" | "3months" | "1year";
+type RechargePlan = "3months" | "6months" | "1year";
 
 export function WorkspaceProModal({ isOpen, onClose }: WorkspaceProModalProps) {
   const { language, dir } = useLanguage();
-  const [selectedPlan, setSelectedPlan] = useState<RechargePlan>("1month");
+  const [selectedPlan, setSelectedPlan] = useState<RechargePlan>("3months");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const isAr = language === "ar";
@@ -43,35 +43,38 @@ export function WorkspaceProModal({ isOpen, onClose }: WorkspaceProModalProps) {
   const waNumber = "212666065608";
 
   const planDetails = {
-    "1month": {
-      price: 199,
-      duration: isAr ? "شهر واحد" : isFr ? "1 Mois" : "1 Month",
-      badge: isAr ? "الأكثر مرونة" : isFr ? "Le plus flexible" : "Most Flexible",
-      waText: isAr
-        ? "Salam Saad! أريد تجديد اشتراك Eensell Workspace OS لمدة شهر واحد (199 درهم)."
-        : isFr
-        ? "Salam Saad! Je souhaite recharger mon accès Eensell Workspace OS pour 1 Mois (199 MAD)."
-        : "Salam Saad! I want to recharge my Eensell Workspace OS access for 1 Month (199 MAD).",
-    },
     "3months": {
       price: 499,
       duration: isAr ? "3 أشهر" : isFr ? "3 Mois" : "3 Months",
-      badge: isAr ? "الأكثر طلباً • وفر 100 درهم" : isFr ? "Le plus populaire • Économisez 100 MAD" : "Most Popular • Save 100 MAD",
+      monthly: isAr ? "166 درهم/شهر" : "166 MAD/mois",
+      badge: isAr ? "البداية المثالية" : isFr ? "Starter Idéal" : "Starter Pack",
       waText: isAr
-        ? "Salam Saad! أريد تجديد اشتراك Eensell Workspace OS لمدة 3 أشهر (499 درهم) مع بونص Make.com Blueprints."
+        ? "Salam Saad! أريد تفعيل باقة 3 أشهر لـ Eensell Workspace OS (499 درهم) مع قوالب Make.com."
         : isFr
-        ? "Salam Saad! Je souhaite recharger mon accès Eensell Workspace OS pour 3 Mois (499 MAD) avec le bonus Make.com Blueprints."
-        : "Salam Saad! I want to recharge my Eensell Workspace OS access for 3 Months (499 MAD) with the Make.com Blueprints bonus.",
+        ? "Salam Saad! Je souhaite recharger mon accès Eensell Workspace OS pour 3 Mois (499 MAD) avec les blueprints Make.com."
+        : "Salam Saad! I want to recharge my Eensell Workspace OS access for 3 Months (499 MAD) with Make.com blueprints.",
+    },
+    "6months": {
+      price: 799,
+      duration: isAr ? "6 أشهر" : isFr ? "6 Mois" : "6 Months",
+      monthly: isAr ? "133 درهم/شهر" : "133 MAD/mois",
+      badge: isAr ? "الأكثر طلباً • وفر 200 درهم" : isFr ? "Le plus populaire • Économisez 200 MAD" : "Most Popular • Save 200 MAD",
+      waText: isAr
+        ? "Salam Saad! أريد تفعيل باقة 6 أشهر لـ Eensell Workspace OS (799 درهم) مع سكريبتات إغلاق الصفقات المتقدمة."
+        : isFr
+        ? "Salam Saad! Je souhaite recharger mon accès Eensell Workspace OS pour 6 Mois (799 MAD) avec les scripts de closing avancés."
+        : "Salam Saad! I want to recharge my Eensell Workspace OS access for 6 Months (799 MAD) with advanced closing scripts.",
     },
     "1year": {
-      price: 1499,
+      price: 1299,
       duration: isAr ? "سنة كاملة (12 شهر)" : isFr ? "1 An (12 Mois)" : "1 Year (12 Months)",
-      badge: isAr ? "وفر 900 درهم • جلسة خاصة" : isFr ? "Économisez 900 MAD • Session VIP" : "Save 900 MAD • VIP Session",
+      monthly: isAr ? "108 درهم/شهر" : "108 MAD/mois",
+      badge: isAr ? "باقة VIP • جلسة خاصة 1-on-1" : isFr ? "Pack VIP • Session 1-on-1 avec Saad" : "VIP Pack • 1-on-1 Call with Saad",
       waText: isAr
-        ? "Salam Saad! أريد الحصول على باقة سنة كاملة لـ Eensell Workspace OS (1499 درهم) مع المراجعة الاستراتيجية الخاصة."
+        ? "Salam Saad! أريد الحصول على باقة سنة كاملة لـ Eensell Workspace OS (1299 درهم) مع الجلسة الاستراتيجية الخاصة 1-on-1."
         : isFr
-        ? "Salam Saad! Je souhaite recharger mon accès Eensell Workspace OS pour 1 An (1,499 MAD) avec l'audit stratégique privé."
-        : "Salam Saad! I want to recharge my Eensell Workspace OS access for 1 Year (1,499 MAD) with the private strategic audit.",
+        ? "Salam Saad! Je souhaite recharger mon accès Eensell Workspace OS pour 1 An (1,299 MAD) avec la session stratégique privée 1-on-1."
+        : "Salam Saad! I want to recharge my Eensell Workspace OS access for 1 Year (1,299 MAD) with the private 1-on-1 strategy call.",
     },
   };
 
@@ -153,71 +156,71 @@ export function WorkspaceProModal({ isOpen, onClose }: WorkspaceProModalProps) {
               : "Keep extracting verified leads, launching client outreach campaigns, and managing your agency CRM seamlessly."}
           </p>
 
-          {/* ── Interactive 3 Plan Selector ── */}
+          {/* ── Interactive 3 Plan Selector (3 Months / 6 Months / 1 Year) ── */}
           <div className="mt-5 grid grid-cols-3 gap-2.5 max-w-lg mx-auto">
-            {/* 1 Month */}
-            <button
-              type="button"
-              onClick={() => setSelectedPlan("1month")}
-              className={`p-3 rounded-2xl border text-center transition-all cursor-pointer relative ${
-                selectedPlan === "1month"
-                  ? "bg-amber-500/15 border-amber-500/60 shadow-[0_0_20px_rgba(245,158,11,0.2)]"
-                  : "bg-white/[0.03] border-white/[0.08] hover:bg-white/[0.06]"
-              }`}
-            >
-              <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                {isAr ? "شهر واحد" : isFr ? "1 Mois" : "1 Month"}
-              </div>
-              <div className="text-lg sm:text-xl font-black font-mono text-white">
-                199 <span className="text-xs font-bold text-amber-400">MAD</span>
-              </div>
-              <div className="text-[9px] text-slate-500 font-medium mt-0.5">
-                {isAr ? "اشتراك شهري" : isFr ? "Mensuel" : "Monthly"}
-              </div>
-            </button>
-
-            {/* 3 Months (Recommended) */}
+            {/* 3 Months */}
             <button
               type="button"
               onClick={() => setSelectedPlan("3months")}
               className={`p-3 rounded-2xl border text-center transition-all cursor-pointer relative ${
                 selectedPlan === "3months"
-                  ? "bg-amber-500/20 border-amber-400 shadow-[0_0_25px_rgba(245,158,11,0.3)] ring-1 ring-amber-400/50"
+                  ? "bg-amber-500/20 border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.25)] ring-1 ring-amber-400/50"
                   : "bg-white/[0.03] border-white/[0.08] hover:bg-white/[0.06]"
               }`}
             >
-              <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 text-[9px] font-black uppercase px-2 py-0.5 rounded-full shadow-sm whitespace-nowrap">
-                {isAr ? "الأفضل قيمة" : isFr ? "Le plus populaire" : "Best Value"}
-              </div>
-              <div className="text-[11px] font-bold text-amber-300 uppercase tracking-wider mb-1">
+              <div className="text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">
                 {isAr ? "3 أشهر" : isFr ? "3 Mois" : "3 Months"}
               </div>
               <div className="text-lg sm:text-xl font-black font-mono text-white">
                 499 <span className="text-xs font-bold text-amber-400">MAD</span>
               </div>
-              <div className="text-[9px] text-emerald-400 font-semibold mt-0.5">
-                {isAr ? "وفر 100 درهم" : isFr ? "Éco. 100 MAD" : "Save 100 MAD"}
+              <div className="text-[9px] text-slate-400 font-medium mt-0.5">
+                {planDetails["3months"].monthly}
               </div>
             </button>
 
-            {/* 1 Year */}
+            {/* 6 Months (Most Popular) */}
+            <button
+              type="button"
+              onClick={() => setSelectedPlan("6months")}
+              className={`p-3 rounded-2xl border text-center transition-all cursor-pointer relative ${
+                selectedPlan === "6months"
+                  ? "bg-gradient-to-b from-amber-500/25 to-orange-500/20 border-amber-400 shadow-[0_0_25px_rgba(245,158,11,0.35)] ring-2 ring-amber-400/60"
+                  : "bg-white/[0.03] border-white/[0.08] hover:bg-white/[0.06]"
+              }`}
+            >
+              <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 text-[9px] font-black uppercase px-2 py-0.5 rounded-full shadow-md whitespace-nowrap">
+                {isAr ? "الأكثر طلباً • وفر 200 DH" : isFr ? "Populaire • -200 DH" : "Popular • Save 200 DH"}
+              </div>
+              <div className="text-[11px] font-bold text-amber-300 uppercase tracking-wider mb-1">
+                {isAr ? "6 أشهر" : isFr ? "6 Mois" : "6 Months"}
+              </div>
+              <div className="text-lg sm:text-xl font-black font-mono text-white">
+                799 <span className="text-xs font-bold text-amber-400">MAD</span>
+              </div>
+              <div className="text-[9px] text-emerald-400 font-semibold mt-0.5">
+                {planDetails["6months"].monthly}
+              </div>
+            </button>
+
+            {/* 1 Year (VIP Best Value) */}
             <button
               type="button"
               onClick={() => setSelectedPlan("1year")}
               className={`p-3 rounded-2xl border text-center transition-all cursor-pointer relative ${
                 selectedPlan === "1year"
-                  ? "bg-amber-500/15 border-amber-500/60 shadow-[0_0_20px_rgba(245,158,11,0.2)]"
+                  ? "bg-amber-500/20 border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.25)] ring-1 ring-amber-400/50"
                   : "bg-white/[0.03] border-white/[0.08] hover:bg-white/[0.06]"
               }`}
             >
-              <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+              <div className="text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">
                 {isAr ? "سنة كاملة" : isFr ? "1 An" : "1 Year"}
               </div>
               <div className="text-lg sm:text-xl font-black font-mono text-white">
-                1,499 <span className="text-xs font-bold text-amber-400">MAD</span>
+                1,299 <span className="text-xs font-bold text-amber-400">MAD</span>
               </div>
               <div className="text-[9px] text-emerald-400 font-semibold mt-0.5">
-                {isAr ? "وفر 900 درهم" : isFr ? "Éco. 900 MAD" : "Save 900 MAD"}
+                {planDetails["1year"].monthly}
               </div>
             </button>
           </div>

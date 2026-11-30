@@ -40,8 +40,10 @@ model User {
   tier      MembershipTier @default(FREE_LIBRARY)
   isPro     Boolean    @default(false)
   workspaceExpiresAt DateTime? // Expiration date for Eensell Workspace OS access
+  workspaceTrialStartedAt DateTime? // When the 7-day trial was initiated on first workspace visit
   onboardingCompleted Boolean @default(false)
   hasSeenWalkthrough  Boolean @default(false)
+  hasSeenWorkspaceTour Boolean @default(false)
   goals     String?
   xp        Int        @default(0)
   createdAt DateTime   @default(now())

@@ -20,7 +20,7 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/components/landing/LanguageProvider";
 
 export function PricingSection() {
-  const { dir, t, isRTL } = useLanguage();
+  const { dir, t, isRTL, language } = useLanguage();
 
   const includedItems = [
     t("pricing_v2_inc_1"),
@@ -90,21 +90,33 @@ export function PricingSection() {
           <div className="px-6 sm:px-8 py-3.5 bg-gradient-to-r from-slate-950 via-slate-900 to-black text-white flex flex-wrap items-center justify-between gap-3 border-b border-orange-500/20">
             <div className="flex items-center gap-2 text-xs font-bold">
               <span className="flex h-2 w-2 rounded-full bg-orange-400 animate-ping" />
-              <span>OFFICIAL V2 RELEASE &bull; ENROLLMENT OPEN</span>
+              <span>
+                {language === "ar"
+                  ? "الإطلاق الرسمي للنسخة V2 • باب التسجيل مفتوح"
+                  : language === "fr"
+                  ? "LANCEMENT OFFICIEL V2 • INSCRIPTIONS OUVERTES"
+                  : "OFFICIAL V2 RELEASE • ENROLLMENT OPEN"}
+              </span>
             </div>
             <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
               <Clock className="w-3.5 h-3.5 text-amber-400" />
-              <span>One-Time Program Purchase</span>
+              <span>
+                {language === "ar"
+                  ? "دفع لمرة واحدة • وصول مدى الحياة"
+                  : language === "fr"
+                  ? "Paiement Unique • Accès à Vie"
+                  : "One-Time Payment • Lifetime Access"}
+              </span>
             </div>
           </div>
 
           <div className="p-8 sm:p-12 flex flex-col lg:flex-row gap-10 items-stretch">
             {/* Left Pricing Column */}
-            <div className="lg:w-5/12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-100 lg:pr-10 pb-8 lg:pb-0">
+            <div className="lg:w-5/12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r rtl:lg:border-r-0 rtl:lg:border-l border-slate-100 lg:pr-10 rtl:lg:pr-0 rtl:lg:pl-10 pb-8 lg:pb-0">
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <span className="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-orange-50 text-orange-700 border border-orange-200">
-                    PROGRAM PASS
+                    {language === "ar" ? "تصريح البرنامج الشامل" : language === "fr" ? "PASS PROGRAMME COMPLET" : "FULL PROGRAM PASS"}
                   </span>
                   <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1">
                     <Flame className="w-3 h-3 text-amber-600 fill-amber-500" /> 50% OFF
@@ -162,7 +174,7 @@ export function PricingSection() {
                     className="w-full h-11 rounded-2xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200 shadow-2xs cursor-pointer flex items-center justify-center gap-2"
                   >
                     <MessageCircle className="w-4 h-4 text-orange-500" />
-                    <span>CIH Bank / WhatsApp</span>
+                    <span>{language === "ar" ? "تحويل بنكي (CIH / التجاري) أو واتساب" : "CIH Bank / WhatsApp"}</span>
                   </Button>
                 </a>
 

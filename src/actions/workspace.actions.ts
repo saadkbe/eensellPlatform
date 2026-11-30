@@ -262,7 +262,58 @@ export async function getWorkspaceOverview() {
     recentLeads: leads,
     savedMessages,
     debriefText,
+    trialInfo: {
+      isPro: user.isPro || user.tier === "PRO" || user.role === "ADMIN",
+      isAdmin: user.role === "ADMIN",
+      trialStartedAt: user.workspaceTrialStartedAt,
+      expiresAt: user.workspaceExpiresAt,
+      hasSeenTour: user.hasSeenWorkspaceTour,
+    },
   };
+}
+
+export async function getWorkspaceTrialStatusAction() {
+  const user = await getAuthUser();
+  const now = new Date();
+  const isPro = user.isPro || user.tier === "PRO" || user.role === "ADMIN";
+  const expiresAt = user.workspaceExpiresAt ? new Date(user.workspaceExpiresAt) : null;
+  const trialStartedAt = user.workspaceTrialStartedAt ? new Date(user.workspaceTrialStartedAt) : null;
+  
+  let daysRemaining = 0;
+  let hoursRemaining = 0;
+  let isExpired = false;
+
+  if (!isPro && expiresAt) {
+    const diffMs = expiresAt.getTime() - now.getTime();
+    if (diffMs <= 0) {
+      isExpired = true;
+      daysRemaining = 0;
+      hoursRemaining = 0;
+    } else {
+      daysRemaining = Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+      hoursRemaining = Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60)));
+    }
+  }
+
+  return {
+    isPro,
+    isAdmin: user.role === "ADMIN",
+    trialStartedAt,
+    expiresAt,
+    daysRemaining,
+    hoursRemaining,
+    isExpired,
+    hasSeenTour: user.hasSeenWorkspaceTour,
+  };
+}
+
+export async function completeWorkspaceTourAction() {
+  const user = await getAuthUser();
+  await db.user.update({
+    where: { id: user.id },
+    data: { hasSeenWorkspaceTour: true },
+  });
+  return { success: true };
 }
 
 // ──────────────────────────────────────────────

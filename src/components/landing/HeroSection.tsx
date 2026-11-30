@@ -192,7 +192,7 @@ export function HeroSection() {
           </span>
           <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
           <span className="text-[11px] font-black text-orange-400 uppercase tracking-wider">
-            1,370 Membres
+            {language === "ar" ? "+1,370 عضو" : language === "fr" ? "+1,370 Membres" : "+1,370 Members"}
           </span>
         </motion.div>
 

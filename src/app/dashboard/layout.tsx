@@ -49,13 +49,19 @@ export default async function DashboardLayout({
 
   // Strict Workspace pass check:
   // Admins & explicit PRO get full access.
-  // ONLY ACTIVE students with an active workspaceExpiresAt date get access.
+  // ACTIVE students get access if they haven't started their 7-day trial yet (starts on first workspace visit),
+  // or if they are currently within their active trial/subscription period.
   const isAdmin = dbUser?.role === "ADMIN";
   const isExplicitPro = Boolean(dbUser?.isPro || dbUser?.tier === "PRO");
   let hasActiveWorkspace = Boolean(isAdmin || isExplicitPro);
 
-  if (!hasActiveWorkspace && dbUser && dbUser.status === "ACTIVE" && dbUser.workspaceExpiresAt) {
-    hasActiveWorkspace = new Date() <= new Date(dbUser.workspaceExpiresAt);
+  if (!hasActiveWorkspace && dbUser && dbUser.status === "ACTIVE") {
+    if (!dbUser.workspaceTrialStartedAt) {
+      // 7-day trial ready to activate on first workspace visit
+      hasActiveWorkspace = true;
+    } else if (dbUser.workspaceExpiresAt) {
+      hasActiveWorkspace = new Date() <= new Date(dbUser.workspaceExpiresAt);
+    }
   }
 
   const isPro = hasActiveWorkspace;

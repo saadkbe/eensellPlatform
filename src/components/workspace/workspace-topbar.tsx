@@ -24,6 +24,9 @@ import {
   Globe,
   LucideIcon,
   Zap,
+  Clock,
+  Crown,
+  HelpCircle,
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import { UserButton } from "@clerk/nextjs";
@@ -35,6 +38,7 @@ import {
   markNotificationAsRead,
   markAllNotificationsAsRead,
 } from "@/actions/notification.actions";
+import { getWorkspaceTrialStatusAction } from "@/actions/workspace.actions";
 import { useLanguage } from "@/components/landing/LanguageProvider";
 import { Language } from "@/lib/translations";
 import { toast } from "sonner";
@@ -296,9 +300,23 @@ export function WorkspaceTopBar() {
   const [isOpenLanguage, setIsOpenLanguage] = useState(false);
   const [isLoadingNotifications, setIsLoadingNotifications] = useState(false);
   const [proModalOpen, setProModalOpen] = useState(false);
+  const [trialStatus, setTrialStatus] = useState<{
+    isPro: boolean;
+    isAdmin: boolean;
+    daysRemaining: number;
+    hoursRemaining: number;
+    isExpired: boolean;
+  } | null>(null);
 
   const notificationsRef = useRef<HTMLDivElement | null>(null);
   const languageRef = useRef<HTMLDivElement | null>(null);
+
+  // Fetch trial status on mount
+  useEffect(() => {
+    getWorkspaceTrialStatusAction()
+      .then((res) => setTrialStatus(res))
+      .catch(() => null);
+  }, []);
 
   // Close menus on outside click
   useEffect(() => {
@@ -639,14 +657,54 @@ export function WorkspaceTopBar() {
           </AnimatePresence>
         </div>
 
-        {/* ── Recharge Pass Button ── */}
+        {/* ── 7-Day Trial Countdown Pill or Pro Status ── */}
+        {trialStatus && !trialStatus.isPro ? (
+          <button
+            type="button"
+            onClick={() => setProModalOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-orange-500/15 to-amber-500/15 hover:from-amber-500/25 hover:to-orange-500/25 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-bold transition-all cursor-pointer shadow-xs animate-pulse hover:animate-none"
+            title={language === "ar" ? "فترة التجربة المجانية (7 أيام)" : "Essai Gratuit 7 Jours"}
+          >
+            <Clock className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+            <span className="font-mono text-xs">
+              {language === "ar"
+                ? `باقي ${trialStatus.daysRemaining} أيام في التجربة`
+                : language === "fr"
+                ? `${trialStatus.daysRemaining}j d'essai restants`
+                : `${trialStatus.daysRemaining}d trial left`}
+            </span>
+            <span className="text-[10px] bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-1.5 py-0.5 rounded-full">
+              {language === "ar" ? "ترقية" : "Upgrade"}
+            </span>
+          </button>
+        ) : trialStatus?.isPro ? (
+          <button
+            type="button"
+            onClick={() => setProModalOpen(true)}
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 text-xs font-bold transition-all cursor-pointer shadow-xs"
+          >
+            <Crown className="w-3.5 h-3.5 text-emerald-500" />
+            <span>{language === "ar" ? "وصول Pro نشط" : language === "fr" ? "Pass Pro Actif" : "Active Pro Pass"}</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setProModalOpen(true)}
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/25 text-xs font-bold transition-all cursor-pointer shadow-xs"
+          >
+            <Zap className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+            <span>{language === "ar" ? "باقات Workspace" : "Pass Workspace"}</span>
+          </button>
+        )}
+
+        {/* ── Guided Walkthrough Tour Button ── */}
         <button
           type="button"
-          onClick={() => setProModalOpen(true)}
-          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/25 text-xs font-bold transition-all cursor-pointer shadow-xs"
+          onClick={() => window.dispatchEvent(new CustomEvent("start-workspace-tour"))}
+          className="p-2 rounded-lg text-[#55534E] dark:text-[#C5C5C4] hover:text-[#111111] dark:hover:text-white hover:bg-[#F2F1EE] dark:hover:bg-[#262626] transition-colors cursor-pointer"
+          title={language === "ar" ? "جولة تعريفية في لوحة التحكم" : language === "fr" ? "Visite guidée" : "Dashboard Tour"}
         >
-          <Zap className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-          <span>{language === "ar" ? "تجديد الباقة (199 DH)" : language === "fr" ? "Recharger (199 MAD)" : "Recharge (199 MAD)"}</span>
+          <HelpCircle className="w-4 h-4 text-amber-500 stroke-[2]" />
         </button>
 
         {/* ── Settings Button ── */}

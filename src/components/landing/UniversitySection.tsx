@@ -150,10 +150,11 @@ export function UniversitySection() {
           {/* Bottom Card Footer */}
           <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-700">
             <span className="flex items-center gap-1.5 text-orange-700 font-bold">
-              <CheckCircle2 className="w-3.5 h-3.5 text-orange-600 shrink-0" /> Full Access
+              <CheckCircle2 className="w-3.5 h-3.5 text-orange-600 shrink-0" />
+              <span>{language === "ar" ? "وصول كامل" : "Full Access"}</span>
             </span>
-            <span className="text-[11px] text-slate-400 group-hover:text-slate-900 transition-colors font-mono">
-              V2 Included &rarr;
+            <span className="text-[11px] text-slate-500 group-hover:text-slate-900 transition-colors font-semibold">
+              {language === "ar" ? "مشمول في النسخة V2 ←" : language === "fr" ? "Inclus dans la V2 →" : "V2 Included →"}
             </span>
           </div>
         </div>
@@ -164,21 +165,45 @@ export function UniversitySection() {
   const universityPillars = [
     {
       icon: Calendar,
-      title: "60-Day Implementation Challenge",
-      desc: "A daily execution roadmap taking you from zero to landing your first paid Moroccan B2B retainer within 60 days.",
-      badge: "CHALLENGE",
+      title:
+        language === "ar"
+          ? "تحدي الـ 60 يوماً العملي"
+          : language === "fr"
+          ? "Challenge d'Implémentation 60 Jours"
+          : "60-Day Implementation Challenge",
+      desc:
+        language === "ar"
+          ? "خطة عمل يومية محددة تأخذك خطوة بخطوة من الصفر حتى توقيع أول عقد B2B مدفوع في المغرب خلال 60 يوماً."
+          : "A daily execution roadmap taking you from zero to landing your first paid Moroccan B2B retainer within 60 days.",
+      badge: language === "ar" ? "التحدي العملي" : "CHALLENGE",
     },
     {
       icon: Layers,
-      title: "Student Dashboard & LMS Tracking",
-      desc: "Track lesson completion percentages, quiz checkpoints, and download proprietary agency resources.",
-      badge: "STUDENT PORTAL",
+      title:
+        language === "ar"
+          ? "لوحة تحكم الطالب وتتبع التقدم"
+          : language === "fr"
+          ? "Tableau de Bord & Suivi LMS"
+          : "Student Dashboard & LMS Tracking",
+      desc:
+        language === "ar"
+          ? "تتبع نسبة إنجاز الدروس، محطات التقييم، وتحميل النماذج والعقود الحصرية للوكالات بنقرة واحدة."
+          : "Track lesson completion percentages, quiz checkpoints, and download proprietary agency resources.",
+      badge: language === "ar" ? "بوابة الطالب" : "STUDENT PORTAL",
     },
     {
       icon: Video,
-      title: "Community & Weekly Live Sessions",
-      desc: "Weekly Tuesday & Saturday live strategy rooms with Saad, plus an on-demand archive of past student deal breakdowns.",
-      badge: "REPLAY VAULT",
+      title:
+        language === "ar"
+          ? "المجتمع واللقاءات الأسبوعية المباشرة"
+          : language === "fr"
+          ? "Communauté & Sessions Live Hebdomadaires"
+          : "Community & Weekly Live Sessions",
+      desc:
+        language === "ar"
+          ? "جلسات استراتيجية أسبوعية مباشرة مع سعد لمراجعة العروض، بالإضافة إلى أرشيف كامل لتحليلات الصفقات السابقة."
+          : "Weekly live strategy rooms with Saad, plus an on-demand archive of past student deal breakdowns.",
+      badge: language === "ar" ? "أرشيف التسجيلات" : "REPLAY VAULT",
     },
   ];
 
@@ -295,7 +320,13 @@ export function UniversitySection() {
 
                 <div className="mt-5 pt-3 border-t border-slate-200/60 flex items-center gap-1.5 text-[11px] font-semibold text-slate-800">
                   <CheckCircle2 className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                  <span>Included with V2 Program</span>
+                  <span>
+                    {language === "ar"
+                      ? "مشمول في برنامج V2"
+                      : language === "fr"
+                      ? "Inclus dans le programme V2"
+                      : "Included with V2 Program"}
+                  </span>
                 </div>
               </motion.div>
             );
@@ -307,10 +338,16 @@ export function UniversitySection() {
           <Link href="/sign-up">
             <Button
               size="lg"
-              className="h-11 px-7 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 hover:bg-slate-900 text-white shadow-md cursor-pointer transition-transform hover:scale-[1.02]"
+              className="h-12 px-8 rounded-2xl text-xs sm:text-sm font-bold bg-slate-950 hover:bg-slate-900 text-white shadow-xl cursor-pointer transition-all hover:scale-[1.02] inline-flex items-center justify-center gap-2"
             >
-              <span>Unlock All 7 Courses with Eensell V2 &bull; 499 MAD</span>
-              <ArrowRight className="w-4 h-4 ml-2 rtl:rotate-180" />
+              <span>
+                {language === "ar"
+                  ? "افتح جميع الوحدات الـ 9 مع Eensell V2 — 499 درهم"
+                  : language === "fr"
+                  ? "Débloquer les 9 Modules avec Eensell V2 • 499 MAD"
+                  : "Unlock All 9 Modules with Eensell V2 • 499 MAD"}
+              </span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             </Button>
           </Link>
         </div>

@@ -139,7 +139,7 @@ export function VslSection() {
           </Link>
 
           {/* Micro-Trust Badges */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400 font-medium">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-slate-400 font-medium">
             <div className="flex items-center gap-1.5 text-emerald-400">
               <ShieldCheck className="w-4 h-4 shrink-0" />
               <span>{t("vsl_guarantee_pill")}</span>
@@ -147,7 +147,7 @@ export function VslSection() {
             <span className="text-slate-600 hidden sm:inline">•</span>
             <div className="flex items-center gap-1.5 text-slate-300">
               <CheckCircle2 className="w-4 h-4 text-orange-400 shrink-0" />
-              <span>{t("pricing_v2_sub")}</span>
+              <span>{t("pricing_v2_frequency")}</span>
             </div>
           </div>
         </motion.div>

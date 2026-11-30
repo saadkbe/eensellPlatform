@@ -257,28 +257,39 @@ export function ActiveUsersClient({ users: initialUsers }: { users: ActiveUser[]
                           </span>
                         </div>
 
-                        {/* 1-Click Recharge Actions */}
+                        {/* 1-Click Recharge Actions (3M / 6M / 1Y) */}
                         <div className="col-span-2 flex items-center justify-end gap-1.5">
                           <Button
                             size="sm"
                             disabled={isLoading}
-                            onClick={() => handleExtend(user.id, 1, user.name)}
+                            onClick={() => handleExtend(user.id, 3, user.name)}
                             className="h-8 px-2.5 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs cursor-pointer flex items-center gap-1 transition-transform active:scale-95"
-                            title="Ajouter 1 mois (199 MAD)"
+                            title="Ajouter 3 mois (499 MAD)"
                           >
                             <Zap className="w-3 h-3 fill-white" />
-                            <span>{isLoading ? "..." : "+1M (199 DH)"}</span>
+                            <span>{isLoading ? "..." : "+3M (499 DH)"}</span>
                           </Button>
 
                           <Button
                             size="sm"
                             variant="outline"
                             disabled={isLoading}
-                            onClick={() => handleExtend(user.id, 3, user.name)}
+                            onClick={() => handleExtend(user.id, 6, user.name)}
                             className="h-8 px-2 text-[11px] font-bold rounded-lg border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer"
-                            title="Ajouter 3 mois (499 MAD)"
+                            title="Ajouter 6 mois (799 MAD)"
                           >
-                            +3M
+                            +6M
+                          </Button>
+
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={isLoading}
+                            onClick={() => handleExtend(user.id, 12, user.name)}
+                            className="h-8 px-2 text-[11px] font-bold rounded-lg border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer"
+                            title="Ajouter 1 an (1,299 MAD)"
+                          >
+                            +1Y
                           </Button>
                         </div>
 

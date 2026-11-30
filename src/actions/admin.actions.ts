@@ -58,15 +58,15 @@ export async function approveUser(userId: string) {
   try {
     await requireAdmin();
 
-    const oneMonthFromNow = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
-
     user = await db.user.update({
       where: { id: userId },
       data: {
         status: "ACTIVE",
         role: "ACTIVE_USER",
         tier: "UNIVERSITY_V2",
-        workspaceExpiresAt: oneMonthFromNow,
+        // 7-day Workspace trial countdown starts when they first land on the Workspace dashboard
+        workspaceExpiresAt: null,
+        workspaceTrialStartedAt: null,
       },
     });
 
