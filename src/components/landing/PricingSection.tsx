@@ -102,10 +102,10 @@ export function PricingSection() {
               <Clock className="w-3.5 h-3.5 text-amber-400" />
               <span>
                 {language === "ar"
-                  ? "دفع لمرة واحدة • وصول مدى الحياة"
+                  ? "تحدي الـ 60 يوماً • شهر مجاني فـ Workspace OS"
                   : language === "fr"
-                  ? "Paiement Unique • Accès à Vie"
-                  : "One-Time Payment • Lifetime Access"}
+                  ? "Challenge 60 Jours • 1 Mois Offert sur Workspace OS"
+                  : "60-Day Challenge • 1 Month Free on Workspace OS"}
               </span>
             </div>
           </div>
@@ -214,6 +214,27 @@ export function PricingSection() {
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   {t("pricing_v2_byo_note")}
+                </p>
+              </div>
+
+              {/* Workspace OS & Renewal Clarity Box */}
+              <div className="mt-3 p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20 space-y-1.5">
+                <div className="flex items-center gap-2 text-xs font-bold text-amber-900 dark:text-amber-400">
+                  <Clock className="w-4 h-4 text-amber-600 shrink-0" />
+                  <span>
+                    {language === "ar"
+                      ? "مساحة العمل Eensell Workspace وباقات التجديد"
+                      : language === "fr"
+                      ? "Eensell Workspace OS & Options de Renouvellement"
+                      : "Eensell Workspace OS & Renewal Options"}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {language === "ar"
+                    ? "عرض الـ 499 درهم خاص بتحدي الـ 60 يوماً الكامل ويتضمن شهراً مجانياً في نظام مساحة العمل (Workspace OS). بعد انتهاء الشهر، يمكنك تجديد مساحة العمل باختيارك بين 3 أشهر (499 درهم)، 6 أشهر (799 درهم)، أو سنة كاملة (1,299 درهم). وعند نهاية تحدي الـ 60 يوماً يتم إطلاق نسخة جديدة."
+                    : language === "fr"
+                    ? "L'offre à 499 MAD est dédiée au Challenge 60 Jours et inclut 1 mois gratuit sur Workspace OS. Après ce mois, vous pouvez renouveler : 3 mois (499 MAD), 6 mois (799 MAD) ou 1 an (1 299 MAD). À la fin du challenge, une nouvelle version sera lancée."
+                    : "The 499 MAD enrollment is for the full 60-Day Challenge and includes 1 month free on Workspace OS. Afterward, renew via: 3 months (499 MAD), 6 months (799 MAD), or 1 year (1,299 MAD). When the 60-day challenge ends, a new version launches."}
                 </p>
               </div>
             </div>

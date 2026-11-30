@@ -224,7 +224,7 @@ function PendingContent() {
                   {tx("الوصول الشامل لجامعة إنسل V2", "Accès Complet Eensell University V2", "Full Eensell University V2 Access")}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-muted-foreground">
-                  {tx("دفعة واحدة لمرة واحدة • وصول مدى الحياة", "Paiement unique • Accès à vie", "One-time payment • Lifetime access")}
+                  {tx("دفعة 499 درهم لتحدي الـ 60 يوماً • شهر مجاني فـ Workspace OS", "Paiement 499 MAD Challenge 60 Jours • 1 Mois Offert Workspace OS", "499 MAD 60-Day Challenge • 1 Month Free Workspace OS")}
                 </p>
               </div>
 
