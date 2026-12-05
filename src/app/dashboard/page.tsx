@@ -4,6 +4,7 @@ import { DashboardClient } from "@/components/dashboard/home/dashboard-client";
 import { getLeaderboard } from "@/actions/user.actions";
 import { getUserChallengeProgress } from "@/actions/challenge.actions";
 import { getUserStreak } from "@/actions/streak.actions";
+import { getCampusPulseData } from "@/actions/campus.actions";
 
 import { TranslationKey } from "@/lib/translations";
 
@@ -31,6 +32,7 @@ export default async function DashboardPage() {
     recentProgress,
     challengeProgress,
     streakData,
+    campusPulse,
   ] = await Promise.all([
     db.user.findUnique({
       where: { clerkId: userId || "" },
@@ -62,6 +64,7 @@ export default async function DashboardPage() {
     }),
     getUserChallengeProgress(),
     getUserStreak(),
+    getCampusPulseData(),
   ]);
 
   const firstName = dbUser?.firstName || "there";
@@ -98,6 +101,7 @@ export default async function DashboardPage() {
       leaderboard={leaderboard}
       challengeProgress={challengeProgress}
       streakData={streakData}
+      campusPulse={campusPulse}
       userTier={dbUser?.tier}
     />
   );

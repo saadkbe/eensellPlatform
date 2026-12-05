@@ -3,6 +3,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { Inter, IBM_Plex_Sans_Arabic, Caveat, Aref_Ruqaa } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { StudioProvider } from "@/components/studio/studio-provider";
 import "./globals.css";
 
 const inter = Inter({
@@ -157,7 +158,9 @@ export default function RootLayout({
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
             <LanguageProvider>
               <TooltipProvider>
-                {children}
+                <StudioProvider>
+                  {children}
+                </StudioProvider>
               </TooltipProvider>
             </LanguageProvider>
             <Toaster position="bottom-right" richColors closeButton />

@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/tooltip";
 import Link from "next/link";
 import { CommandMenu } from "./command-menu";
+import { CampusPulsePill } from "@/components/studio/campus-pulse-pill";
 
 const languages: { code: Language; label: string; flagUrl: string }[] = [
   { code: "ar", label: "العربية", flagUrl: "https://flagcdn.com/sa.svg" },
@@ -103,7 +104,10 @@ export function TopBar({ isPro = false }: { isPro?: boolean }) {
         </div>
       </div>
       
-      <div className="flex items-center gap-2 sm:gap-4">
+      <div className="flex items-center gap-2 sm:gap-3">
+        {/* Live Campus Pulse Pill */}
+        <CampusPulsePill />
+
         {/* Eensell Workspace Luxury Black Pill Button */}
         {effectivePro ? (
           <Link href="/workspace" className="group shrink-0">

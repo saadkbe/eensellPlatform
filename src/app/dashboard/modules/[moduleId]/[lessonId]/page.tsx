@@ -30,12 +30,20 @@ export default async function LessonPage({ params }: LessonPageProps) {
 
   if (!lesson) return notFound();
 
-  const userProgress = clerkUser
-    ? await db.progress.findMany({
-        where: { user: { clerkId: clerkUser.id }, lesson: { moduleId } },
-        select: { lessonId: true, isCompleted: true },
-      })
-    : [];
+  const [userProgress, totalPlatformLessons, totalUserCompleted] = await Promise.all([
+    clerkUser
+      ? db.progress.findMany({
+          where: { user: { clerkId: clerkUser.id }, lesson: { moduleId } },
+          select: { lessonId: true, isCompleted: true },
+        })
+      : Promise.resolve([]),
+    db.lesson.count({ where: { isPublished: true } }),
+    clerkUser
+      ? db.progress.count({
+          where: { user: { clerkId: clerkUser.id }, isCompleted: true },
+        })
+      : Promise.resolve(0),
+  ]);
 
   const completedIds = userProgress.filter((p) => p.isCompleted).map((p) => p.lessonId);
   const idx = lesson.module.lessons.findIndex((l) => l.id === lessonId);
@@ -55,6 +63,8 @@ export default async function LessonPage({ params }: LessonPageProps) {
       completedLessonIds={completedIds}
       isCompleted={completedIds.includes(lessonId)}
       homework={homework}
+      totalPlatformLessons={totalPlatformLessons}
+      totalUserCompleted={totalUserCompleted}
     />
   );
 }

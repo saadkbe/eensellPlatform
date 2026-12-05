@@ -556,3 +556,48 @@
   border: 1px solid #1e3a8a !important;
   box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3) !important;
 }
+
+/* ═══════════════════════════════════════════════════════════
+   Studio Atmosphere Pack — Curated Ambiance Presets
+   Subtle atmospheric ambient light washes that elevate mood
+   while preserving full semantic contrast in light & dark mode
+   ═══════════════════════════════════════════════════════════ */
+html[data-studio-vibe="obsidian"] body {
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(245, 158, 11, 0.08), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 90% 100%, rgba(255, 107, 74, 0.05), transparent 60%);
+  background-attachment: fixed;
+}
+html.dark[data-studio-vibe="obsidian"] body {
+  background-color: #070709;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(245, 158, 11, 0.12), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 88% 96%, rgba(255, 107, 74, 0.08), transparent 60%);
+}
+
+html[data-studio-vibe="warm"] body {
+  background-color: #FAF6F0;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(251, 146, 60, 0.11), transparent 68%),
+    radial-gradient(ellipse 50% 35% at 12% 95%, rgba(245, 158, 11, 0.07), transparent 60%);
+  background-attachment: fixed;
+}
+html.dark[data-studio-vibe="warm"] body {
+  background-color: #110E0B;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(217, 119, 6, 0.13), transparent 68%),
+    radial-gradient(ellipse 50% 35% at 15% 95%, rgba(234, 88, 12, 0.08), transparent 60%);
+}
+
+html[data-studio-vibe="midnight"] body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.09), transparent 68%),
+    radial-gradient(ellipse 55% 40% at 85% 95%, rgba(56, 189, 248, 0.06), transparent 60%);
+  background-attachment: fixed;
+}
+html.dark[data-studio-vibe="midnight"] body {
+  background-color: #060914;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.16), transparent 68%),
+    radial-gradient(ellipse 55% 40% at 85% 95%, rgba(14, 165, 233, 0.1), transparent 60%);
+}

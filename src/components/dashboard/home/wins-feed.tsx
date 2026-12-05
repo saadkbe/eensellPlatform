@@ -1,119 +1,271 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Trophy, TrendingUp, Sparkles, MessageSquare, ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  Flame,
+  Trophy,
+  BookOpen,
+  CheckCircle2,
+  MessageSquare,
+  ArrowRight,
+  Users,
+  Sparkles,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { useLanguage } from "@/components/landing/LanguageProvider";
+import { CampusPulseData, CampusWinItem } from "@/actions/campus.actions";
+import { useStudio } from "@/components/studio/studio-provider";
 
-export function WinsFeed() {
-  const memberWins = [
-    {
-      id: "w1",
-      name: "Mehdi T.",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces",
-      initials: "MT",
-      actionBadge: "Closed 15,000 MAD Client",
-      actionType: "DEAL CLOSED",
-      time: "2h ago",
-      badgeColor: "bg-amber-500/10 text-amber-400 border-amber-500/20",
-    },
-    {
-      id: "w2",
-      name: "Yassine B.",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces",
-      initials: "YB",
-      actionBadge: "Deployed 1st WhatsApp Bot",
-      actionType: "BLUEPRINT LIVE",
-      time: "4h ago",
-      badgeColor: "bg-orange-500/10 text-orange-400 border-orange-500/20",
-    },
-    {
-      id: "w3",
-      name: "Sara K.",
-      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces",
-      initials: "SK",
-      actionBadge: "Signed 8,000 MAD/mo Retainer",
-      actionType: "RETAINER WIN",
-      time: "7h ago",
-      badgeColor: "bg-amber-500/10 text-amber-400 border-amber-500/20",
-    },
-    {
-      id: "w4",
-      name: "Othmane M.",
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces",
-      initials: "OM",
-      actionBadge: "Generated 47 Leads for E-com Client",
-      actionType: "LEAD MACHINE",
-      time: "12h ago",
-      badgeColor: "bg-amber-500/10 text-amber-400 border-amber-500/20",
-    },
-  ];
+const CHEER_STORAGE_KEY = "eensell_campus_cheers_v1";
+
+function formatRelativeTime(iso: string, lang: string): string {
+  const diffMs = Date.now() - new Date(iso).getTime();
+  const mins = Math.max(1, Math.floor(diffMs / 60000));
+  if (mins < 60) {
+    if (lang === "ar") return `منذ ${mins} د`;
+    if (lang === "fr") return `il y a ${mins} min`;
+    return `${mins}m ago`;
+  }
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) {
+    if (lang === "ar") return `منذ ${hours} س`;
+    if (lang === "fr") return `il y a ${hours} h`;
+    return `${hours}h ago`;
+  }
+  const days = Math.floor(hours / 24);
+  if (lang === "ar") return `منذ ${days} ي`;
+  if (lang === "fr") return `il y a ${days} j`;
+  return `${days}d ago`;
+}
+
+function getWinBadgeStyle(type: CampusWinItem["type"]) {
+  switch (type) {
+    case "homework":
+      return {
+        icon: CheckCircle2,
+        label: "HOMEWORK APPROVED",
+        pill: "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 border-emerald-500/25",
+      };
+    case "community":
+      return {
+        icon: MessageSquare,
+        label: "COMMUNITY WIN",
+        pill: "bg-sky-500/12 text-sky-600 dark:text-sky-400 border-sky-500/25",
+      };
+    default:
+      return {
+        icon: BookOpen,
+        label: "LESSON MASTERED",
+        pill: "bg-amber-500/12 text-amber-600 dark:text-amber-400 border-amber-500/25",
+      };
+  }
+}
+
+interface WinsFeedProps {
+  campusPulse?: CampusPulseData;
+}
+
+export function WinsFeed({ campusPulse }: WinsFeedProps) {
+  const { t, language, dir } = useLanguage();
+  const isRTL = dir === "rtl";
+  const { playCheerSound, startDeepWorkSession } = useStudio();
+
+  const [cheeredIds, setCheeredIds] = useState<string[]>([]);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    try {
+      const saved = window.localStorage.getItem(CHEER_STORAGE_KEY);
+      if (saved) setCheeredIds(JSON.parse(saved));
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const handleCheer = (winId: string) => {
+    playCheerSound();
+    setCheeredIds((prev) => {
+      const next = prev.includes(winId)
+        ? prev.filter((id) => id !== winId)
+        : [...prev, winId];
+      try {
+        window.localStorage.setItem(CHEER_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
+  const wins = campusPulse?.wins ?? [];
+  const activeNow = campusPulse?.activeNow ?? [];
+  const liveCount = activeNow.length;
+  const activeTodayCount = campusPulse?.activeTodayCount ?? 0;
+  const lessonsCompletedToday = campusPulse?.lessonsCompletedToday ?? 0;
+
+  if (wins.length === 0 && activeTodayCount === 0) {
+    return null;
+  }
 
   return (
-    <div className="rounded-2xl bg-[#0F1117] border border-white/[0.06] p-5 shadow-[0_4px_24px_rgba(0,0,0,0.3)] backdrop-blur-xl space-y-4">
-      {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-amber-500/10 flex items-center justify-center">
-            <Trophy className="w-3.5 h-3.5 text-amber-400" />
+    <div className="relative rounded-3xl overflow-hidden bg-card/85 backdrop-blur-2xl border border-border/80 shadow-md">
+      {/* Subtle amber hairline accent */}
+      <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-amber-500/50 to-transparent" />
+
+      <div className="p-5 sm:p-6 space-y-4">
+        {/* Header Row */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/10 border border-amber-500/30 flex items-center justify-center shrink-0 shadow-inner">
+              <Trophy className="w-5 h-5 text-amber-500" />
+            </div>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-base sm:text-lg font-black text-foreground tracking-tight">
+                  {t("campus_momentum_title")}
+                </h2>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  {liveCount > 0
+                    ? `${liveCount} ${t("campus_live_now")}`
+                    : `${activeTodayCount} ${t("campus_active_today")}`}
+                </span>
+              </div>
+              <p className="text-xs text-muted-foreground mt-0.5 truncate">
+                {t("campus_momentum_subtitle")}
+              </p>
+            </div>
           </div>
-          <div>
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">
-              Cohort Momentum & Wins
-            </h4>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {lessonsCompletedToday > 0 && (
+              <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-xs font-bold text-amber-600 dark:text-amber-300">
+                <Flame className="w-3.5 h-3.5 text-amber-500" />
+                <span className="font-mono">{lessonsCompletedToday}</span>
+                <span className="font-medium text-muted-foreground">
+                  {t("campus_lessons_today")}
+                </span>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => startDeepWorkSession(true)}
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-slate-950 hover:bg-black text-white border border-amber-500/35 text-xs font-bold transition-all shadow-sm cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <span>25m Focus</span>
+            </button>
+
+            <Link
+              href="/dashboard/community"
+              className="inline-flex items-center gap-1 h-9 px-3.5 rounded-full bg-muted/60 hover:bg-muted border border-border text-xs font-bold text-foreground transition-colors"
+            >
+              <span>{t("campus_view_community")}</span>
+              <ArrowRight className={cn("w-3.5 h-3.5", isRTL && "rotate-180")} />
+            </Link>
           </div>
         </div>
-        <Link
-          href="/dashboard/community"
-          className="text-[11px] font-semibold text-amber-400 hover:text-amber-300 transition-colors flex items-center gap-1"
-        >
-          <span>Feed</span>
-          <ArrowRight className="w-3 h-3" />
-        </Link>
-      </div>
 
-      {/* Wins List */}
-      <div className="space-y-2.5">
-        {memberWins.map((win) => (
-          <div
-            key={win.id}
-            className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] hover:border-white/[0.08] hover:bg-white/[0.03] transition-all flex items-center justify-between gap-3 group"
-          >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-full bg-slate-800 border border-white/10 flex items-center justify-center text-xs font-bold text-white shrink-0 overflow-hidden">
-                {win.avatar ? (
-                  <img
-                    src={win.avatar}
-                    alt={win.name}
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      (e.target as HTMLElement).style.display = "none";
-                    }}
-                  />
-                ) : (
-                  win.initials
-                )}
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-bold text-white truncate">
-                    {win.name}
-                  </span>
-                  <span className="text-[10px] text-slate-400">
-                    {win.time}
-                  </span>
+        {/* Real Wins Momentum Grid */}
+        {wins.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+            {wins.slice(0, 4).map((win) => {
+              const badge = getWinBadgeStyle(win.type);
+              const BadgeIcon = badge.icon;
+              const cheered = cheeredIds.includes(win.id);
+
+              return (
+                <div
+                  key={win.id}
+                  className="group relative flex flex-col justify-between gap-3 p-3.5 rounded-2xl bg-muted/35 hover:bg-muted/60 border border-border/70 hover:border-amber-500/35 transition-all duration-200"
+                >
+                  {/* Top: Student + Time */}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-8 h-8 rounded-full bg-slate-900 border border-border flex items-center justify-center text-[11px] font-bold text-white shrink-0 overflow-hidden">
+                        {win.imageUrl ? (
+                          <img
+                            src={win.imageUrl}
+                            alt={win.studentName}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          win.initials
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-foreground truncate">
+                          {win.studentName}
+                        </p>
+                        <p className="text-[10px] text-muted-foreground">
+                          {mounted ? formatRelativeTime(win.timestamp, language) : ""}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider border shrink-0",
+                        badge.pill
+                      )}
+                    >
+                      <BadgeIcon className="w-2.5 h-2.5" />
+                      <span className="hidden sm:inline">
+                        {win.type === "lesson"
+                          ? "XP +50"
+                          : win.type === "homework"
+                          ? "APPROVED"
+                          : "POST"}
+                      </span>
+                    </span>
+                  </div>
+
+                  {/* Middle: Milestone Headline */}
+                  <Link href={win.href} className="block min-w-0">
+                    <p className="text-xs font-bold text-foreground group-hover:text-amber-500 transition-colors line-clamp-1">
+                      {win.headline}
+                    </p>
+                    <p className="text-[11px] text-muted-foreground truncate mt-0.5">
+                      {win.sublabel}
+                    </p>
+                  </Link>
+
+                  {/* Bottom: Tactile Cheer Button */}
+                  <div className="flex items-center justify-between pt-1 border-t border-border/50">
+                    <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+                      {badge.label}
+                    </span>
+                    <motion.button
+                      type="button"
+                      whileTap={{ scale: 0.88 }}
+                      onClick={() => handleCheer(win.id)}
+                      className={cn(
+                        "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer",
+                        cheered
+                          ? "bg-amber-500/20 text-amber-600 dark:text-amber-300 border-amber-500/40 shadow-sm"
+                          : "bg-background/70 text-muted-foreground hover:text-foreground border-border hover:border-amber-500/35"
+                      )}
+                    >
+                      <span>🔥</span>
+                      <span>{cheered ? "+1" : t("campus_cheer")}</span>
+                    </motion.button>
+                  </div>
                 </div>
-                <p className="text-xs font-medium text-slate-300 truncate mt-0.5">
-                  {win.actionBadge}
-                </p>
-              </div>
-            </div>
-
-            <span
-              className={`shrink-0 text-[9px] font-bold tracking-wider uppercase px-2 py-0.5 rounded border ${win.badgeColor}`}
-            >
-              {win.actionType}
+              );
+            })}
+          </div>
+        ) : (
+          <div className="flex items-center justify-center gap-2 py-4 text-xs text-muted-foreground">
+            <Users className="w-4 h-4 text-amber-500" />
+            <span>
+              {activeTodayCount} {t("campus_active_today")}
             </span>
           </div>
-        ))}
+        )}
       </div>
     </div>
   );

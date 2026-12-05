@@ -36,6 +36,7 @@ import { ReferralPromoModal } from "../referrals/referral-promo-modal";
 import { HeroSection } from "./hero-section";
 import { StreakWidget } from "./streak-widget";
 import { CertificateCard } from "../certificate/certificate-modal";
+import { WinsFeed } from "./wins-feed";
 
 // Animation Variants
 const containerVariants = {
@@ -84,6 +85,7 @@ export function DashboardClient({
   leaderboard = [],
   challengeProgress,
   streakData,
+  campusPulse,
   userTier,
 }: any) {
   const { t } = useLanguage();
@@ -207,6 +209,13 @@ export function DashboardClient({
           challengeProgress={challengeProgress}
         />
       </motion.div>
+
+      {/* ── Live Campus Momentum & Student Wins Bar ── */}
+      {campusPulse && (
+        <motion.div variants={itemVariants}>
+          <WinsFeed campusPulse={campusPulse} />
+        </motion.div>
+      )}
 
       {/* ── Referral High-Impact Banner ── */}
       <motion.div variants={itemVariants}>
