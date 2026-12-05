@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Headphones,
@@ -162,8 +163,10 @@ function LiveEqualizer({
 }
 
 export function FocusStudioDock() {
+  const pathname = usePathname();
   const { t, dir } = useLanguage();
   const isRTL = dir === "rtl";
+  const isWorkspace = Boolean(pathname?.startsWith("/workspace"));
   const {
     activeSound,
     isPlaying,
@@ -217,9 +220,14 @@ export function FocusStudioDock() {
     ? t("studio_status_ambient")
     : t("studio_status_standby");
 
+  // Keep clear of the desktop sidebar (270px dashboard / 240px workspace) and mobile/tablet bottom nav (<lg)
   const dockPositionClass = isRTL
-    ? "right-4 md:right-6"
-    : "left-4 md:left-6";
+    ? isWorkspace
+      ? "right-4 lg:right-[260px]"
+      : "right-4 lg:right-[290px]"
+    : isWorkspace
+    ? "left-4 lg:left-[260px]"
+    : "left-4 lg:left-[290px]";
 
   const panelAlignClass = isRTL ? "right-0 origin-bottom-right" : "left-0 origin-bottom-left";
 
@@ -227,7 +235,7 @@ export function FocusStudioDock() {
     <div
       ref={containerRef}
       className={cn(
-        "fixed bottom-[5.35rem] md:bottom-5 z-50 flex flex-col",
+        "fixed bottom-[5.5rem] lg:bottom-5 z-50 flex flex-col",
         dockPositionClass
       )}
     >
