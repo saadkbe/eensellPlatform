@@ -1,117 +1,83 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import {
-  ArrowRight,
-  Menu,
-  X,
-  Sparkles,
-  LogIn,
-  Globe,
-  Laptop,
-  GraduationCap,
-  MessageSquareQuote,
-  HelpCircle,
-  Mail,
-  ChevronDown,
-} from "lucide-react";
+import { ArrowRight, Globe, ChevronDown } from "lucide-react";
 import { useLanguage } from "@/components/landing/LanguageProvider";
-import { Language } from "@/lib/translations";
+import { type Language } from "@/lib/translations";
 
-export function Navbar({ hideLinks = false }: { hideLinks?: boolean } = {}) {
+const LANGUAGES: { code: Language; label: string; short: string }[] = [
+  { code: "ar", label: "العربية", short: "AR" },
+  { code: "fr", label: "Français", short: "FR" },
+  { code: "en", label: "English", short: "EN" },
+];
+
+export function Navbar({ hideLinks: _hideLinks }: { hideLinks?: boolean } = {}) {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const langRef = useRef<HTMLDivElement>(null);
   const { scrollY } = useScroll();
-  const { t, language, setLanguage, dir, isRTL } = useLanguage();
+  const { t, dir, language, setLanguage } = useLanguage();
   const pathname = usePathname();
 
+  const isDarkHeroTop = pathname === "/" && !scrolled;
+
   useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > 20);
-    if (latest > 50 && mobileMenuOpen) {
-      setMobileMenuOpen(false);
+    const isNowScrolled = latest > 24;
+    if (isNowScrolled !== scrolled) {
+      setScrolled(isNowScrolled);
     }
   });
 
-  // Close menus on Esc key
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMobileMenuOpen(false);
-        setLangMenuOpen(false);
+    const handleClickOutside = (e: MouseEvent) => {
+      if (langRef.current && !langRef.current.contains(e.target as Node)) {
+        setLangOpen(false);
       }
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLangOpen(false);
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    window.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("keydown", handleEsc);
+    };
   }, []);
-
-  const getHref = (hash: string) => (pathname === "/" ? hash : `/${hash}`);
-
-  const priceText = language === "ar" ? "499 درهم" : "499 MAD";
-  const offerBadgeText =
-    language === "ar"
-      ? "تحدي 60 يوماً + شهر مجاني"
-      : language === "fr"
-      ? "Challenge 60J + 1M offert"
-      : "60-Day + 1M Free";
-
-  const navLinks = [
-    {
-      href: getHref("#workspace"),
-      label: t("nav_workspace_os"),
-      icon: Laptop,
-    },
-    {
-      href: getHref("#university"),
-      label: t("nav_university"),
-      icon: GraduationCap,
-    },
-    {
-      href: getHref("#testimonials"),
-      label: t("nav_testimonials"),
-      icon: MessageSquareQuote,
-    },
-    {
-      href: getHref("#faq"),
-      label: t("nav_faq"),
-      icon: HelpCircle,
-    },
-    {
-      href: "/contact",
-      label: t("nav_contact"),
-      icon: Mail,
-    },
-  ];
-
-  const languages: { code: Language; label: string; flag: string }[] = [
-    { code: "ar", label: "العربية", flag: "🇲🇦" },
-    { code: "fr", label: "Français", flag: "🇫🇷" },
-    { code: "en", label: "English", flag: "🇺🇸" },
-  ];
 
   return (
     <motion.header
-      initial={{ y: -60, opacity: 0 }}
+      initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.45, ease: "easeOut" }}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       dir={dir}
-      className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? "bg-white/90 dark:bg-[#0B0C10]/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.04)] text-slate-900 dark:text-white"
-          : "bg-slate-950/70 backdrop-blur-xl border-b border-white/10 text-white"
-      }`}
+      className="fixed top-0 inset-x-0 z-50 pointer-events-none"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        {/* ── 1. The Logo (Strictly preserving original size) ── */}
-        <div className="flex-shrink-0 flex items-center">
+      <div
+        className={`mx-auto transition-all duration-300 ease-out pointer-events-auto ${
+          scrolled
+            ? "max-w-5xl px-4 sm:px-6 pt-3"
+            : "max-w-6xl px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5"
+        }`}
+      >
+        <div
+          className={`flex items-center justify-between transition-all duration-300 ease-out ${
+            scrolled
+              ? "h-14 px-4 sm:px-5 rounded-full bg-white/88 backdrop-blur-2xl border border-zinc-200/85 shadow-[0_8px_30px_rgba(9,9,11,0.08)]"
+              : isDarkHeroTop
+              ? "h-14 sm:h-16 px-3 sm:px-4 rounded-full bg-white/[0.04] backdrop-blur-xl border border-white/[0.08]"
+              : "h-14 sm:h-16 px-2 sm:px-3 rounded-full bg-transparent border border-transparent"
+          }`}
+        >
+          {/* Minimalist Brand Logo */}
           <Link
             href="/"
-            className="flex items-center group transition-transform duration-200 hover:scale-[1.02]"
+            aria-label="Eensell University Home"
+            className="flex items-center shrink-0 transition-opacity duration-200 hover:opacity-80"
           >
             <Image
               src="/logo2-cropped-black.webp"
@@ -119,267 +85,101 @@ export function Navbar({ hideLinks = false }: { hideLinks?: boolean } = {}) {
               width={376}
               height={106}
               priority
-              className={`h-9 sm:h-11 w-auto object-contain transition-all duration-300 ${
-                scrolled ? "" : "brightness-0 invert"
+              className={`h-7 sm:h-8 w-auto object-contain transition-all duration-300 ${
+                isDarkHeroTop ? "brightness-0 invert" : ""
               }`}
             />
           </Link>
-        </div>
 
-        {/* ── 2. Desktop Navigation Center Links ── */}
-        {!hideLinks && (
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 px-3 py-1.5 rounded-full">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-[13px] font-semibold px-3 py-1.5 rounded-full transition-all duration-200 whitespace-nowrap cursor-pointer ${
-                  scrolled
-                    ? "text-slate-600 hover:text-slate-950 hover:bg-slate-100/90 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/10"
-                    : "text-slate-300 hover:text-white hover:bg-white/10"
+          {/* Right Controls: Language Toggle + Login + Sign Up */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            {/* Compact Language Toggle */}
+            <div ref={langRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setLangOpen((prev) => !prev)}
+                aria-label="Change Language"
+                aria-expanded={langOpen}
+                className={`inline-flex items-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider border transition-all duration-200 cursor-pointer ${
+                  isDarkHeroTop
+                    ? "border-white/15 bg-white/[0.05] text-zinc-200 hover:bg-white/10 hover:text-white"
+                    : "border-zinc-200/90 bg-zinc-50/80 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950"
                 }`}
               >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-        )}
+                <Globe className="w-3.5 h-3.5 opacity-80" />
+                <span>{language}</span>
+                <ChevronDown
+                  className={`w-3 h-3 opacity-70 transition-transform duration-200 ${
+                    langOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
 
-        {/* ── 3. Action Controls (Right side in LTR / Left side in RTL) ── */}
-        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-          {/* Language Switcher Dropdown (Desktop) */}
-          <div className="relative hidden md:block">
-            <button
-              type="button"
-              onClick={() => setLangMenuOpen(!langMenuOpen)}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold transition-all duration-200 border cursor-pointer ${
-                scrolled
-                  ? "border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/10"
-                  : "border-white/15 text-slate-300 hover:bg-white/10 hover:text-white"
+              <AnimatePresence>
+                {langOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                    transition={{ duration: 0.15 }}
+                    className={`absolute top-full mt-2 ltr:right-0 rtl:left-0 w-32 rounded-2xl p-1.5 border shadow-2xl backdrop-blur-2xl z-50 flex flex-col gap-0.5 ${
+                      isDarkHeroTop
+                        ? "bg-zinc-950/95 border-white/15 text-white"
+                        : "bg-white/95 border-zinc-200/90 text-zinc-900"
+                    }`}
+                  >
+                    {LANGUAGES.map((item) => (
+                      <button
+                        key={item.code}
+                        type="button"
+                        onClick={() => {
+                          setLanguage(item.code);
+                          setLangOpen(false);
+                        }}
+                        className={`flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                          language === item.code
+                            ? "bg-orange-500/15 text-orange-500 font-bold"
+                            : isDarkHeroTop
+                            ? "text-zinc-300 hover:bg-white/10 hover:text-white"
+                            : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        <span className="text-[10px] font-mono opacity-60">{item.short}</span>
+                      </button>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Login Button */}
+            <Link
+              href="/sign-in"
+              className={`inline-flex items-center justify-center h-9 sm:h-10 px-3 sm:px-4 rounded-full text-xs sm:text-[13px] font-semibold transition-all duration-200 whitespace-nowrap ${
+                isDarkHeroTop
+                  ? "text-zinc-300 hover:text-white hover:bg-white/[0.08]"
+                  : "text-zinc-600 hover:text-zinc-950 hover:bg-zinc-950/[0.04]"
               }`}
-              aria-label="Change Language"
             >
-              <Globe className="w-3.5 h-3.5" />
-              <span className="uppercase text-[11px] font-mono font-black">
-                {language}
-              </span>
-              <ChevronDown
-                className={`w-3 h-3 transition-transform duration-200 ${
-                  langMenuOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
+              {t("nav_signIn")}
+            </Link>
 
-            <AnimatePresence>
-              {langMenuOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 8, scale: 0.95 }}
-                  transition={{ duration: 0.15 }}
-                  className="absolute top-full mt-2 ltr:right-0 rtl:left-0 w-32 rounded-2xl p-1.5 bg-slate-950/95 border border-white/15 shadow-2xl backdrop-blur-2xl text-white z-50 flex flex-col gap-0.5"
-                >
-                  {languages.map((l) => (
-                    <button
-                      key={l.code}
-                      type="button"
-                      onClick={() => {
-                        setLanguage(l.code);
-                        setLangMenuOpen(false);
-                      }}
-                      className={`flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
-                        language === l.code
-                          ? "bg-orange-500/20 text-orange-400 font-bold"
-                          : "hover:bg-white/10 text-slate-300"
-                      }`}
-                    >
-                      <span className="flex items-center gap-2">
-                        <span>{l.flag}</span>
-                        <span>{l.label}</span>
-                      </span>
-                      {language === l.code && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-orange-400" />
-                      )}
-                    </button>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* Sign Up Button */}
+            <Link
+              href="/sign-up"
+              className={`group inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-3.5 sm:px-5 rounded-full text-xs sm:text-[13px] font-semibold active:scale-[0.98] transition-all duration-200 whitespace-nowrap ${
+                isDarkHeroTop
+                  ? "bg-white hover:bg-zinc-100 text-zinc-950 shadow-[0_1px_2px_rgba(0,0,0,0.2),0_0_24px_rgba(255,255,255,0.12)]"
+                  : "bg-zinc-950 hover:bg-zinc-800 text-white shadow-[0_1px_2px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.14)] hover:shadow-[0_6px_20px_-4px_rgba(9,9,11,0.35)]"
+              }`}
+            >
+              <span>{t("nav_signUp")}</span>
+              <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 opacity-80" />
+            </Link>
           </div>
-
-          {/* Price & Offer Pill (499 MAD • 60-Day Challenge + 1M Free) */}
-          <Link
-            href={getHref("#pricing")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold tracking-tight transition-all duration-200 border cursor-pointer ${
-              scrolled
-                ? "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/25 hover:bg-amber-500/15 shadow-2xs"
-                : "bg-white/10 text-amber-300 border-white/15 hover:bg-white/15 hover:border-amber-400/40 shadow-2xs"
-            }`}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-            <span className="font-mono font-black text-xs sm:text-[13px]">
-              {priceText}
-            </span>
-            <span
-              className={`hidden sm:inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-md leading-none ${
-                scrolled
-                  ? "bg-amber-500/15 text-amber-800 dark:text-amber-300"
-                  : "bg-white/15 text-white/90"
-              }`}
-            >
-              {offerBadgeText}
-            </span>
-          </Link>
-
-          {/* Student Portal / Sign In Link */}
-          <Link
-            href="/sign-in"
-            className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
-              scrolled
-                ? "text-slate-600 hover:text-slate-950 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/10"
-                : "text-slate-300 hover:text-white hover:bg-white/10"
-            }`}
-          >
-            <LogIn className="w-3.5 h-3.5 rtl:rotate-180" />
-            <span>{t("nav_signIn")}</span>
-          </Link>
-
-          {/* Primary CTA Button */}
-          <Link href={getHref("#pricing")}>
-            <Button
-              size="sm"
-              className="rounded-full px-4 sm:px-6 h-9 sm:h-10 text-xs sm:text-sm font-bold bg-gradient-to-r from-orange-500 via-amber-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white shadow-md hover:shadow-orange-500/25 active:scale-[0.98] transition-all duration-200 cursor-pointer border border-orange-400/30 flex items-center gap-1.5 group"
-            >
-              <span>{t("nav_cta")}</span>
-              <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform" />
-            </Button>
-          </Link>
-
-          {/* Mobile Hamburger Toggle Button */}
-          {!hideLinks && (
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`lg:hidden p-2 rounded-xl transition-colors cursor-pointer ${
-                scrolled
-                  ? "text-slate-700 hover:text-slate-950 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/10"
-                  : "text-slate-200 hover:text-white hover:bg-white/10"
-              }`}
-              aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? (
-                <X className="w-5 h-5 transition-transform duration-200 rotate-90" />
-              ) : (
-                <Menu className="w-5 h-5" />
-              )}
-            </button>
-          )}
         </div>
       </div>
-
-      {/* ── 4. Mobile Full-Width Dropdown Glass Menu ── */}
-      <AnimatePresence>
-        {mobileMenuOpen && !hideLinks && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className={`w-full border-t overflow-hidden lg:hidden ${
-              scrolled
-                ? "bg-white/95 dark:bg-[#0B0C10]/95 border-slate-200/90 dark:border-white/10 text-slate-900 dark:text-white shadow-lg"
-                : "bg-slate-950/95 border-white/10 text-white shadow-2xl"
-            }`}
-          >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col gap-4">
-              {/* Navigation Links with Icons */}
-              <div className="flex flex-col gap-1">
-                {navLinks.map((link) => {
-                  const Icon = link.icon;
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-colors cursor-pointer ${
-                        scrolled
-                          ? "hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200"
-                          : "hover:bg-white/10 text-slate-200 hover:text-white"
-                      }`}
-                    >
-                      <div className="w-8 h-8 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-500 shrink-0">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <span className="flex-1">{link.label}</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-muted-foreground/60 rtl:rotate-180" />
-                    </Link>
-                  );
-                })}
-              </div>
-
-              <div
-                className={`h-px w-full ${
-                  scrolled ? "bg-slate-200 dark:bg-white/10" : "bg-white/10"
-                }`}
-              />
-
-              {/* Mobile Student Sign-In & Language Selector */}
-              <div className="flex items-center justify-between gap-2">
-                <Link
-                  href="/sign-in"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-bold border transition-colors cursor-pointer ${
-                    scrolled
-                      ? "border-slate-200 hover:bg-slate-100 text-slate-800 dark:border-white/10 dark:text-slate-200"
-                      : "border-white/15 hover:bg-white/10 text-slate-200"
-                  }`}
-                >
-                  <LogIn className="w-3.5 h-3.5 rtl:rotate-180" />
-                  <span>{t("nav_signIn")}</span>
-                </Link>
-
-                {/* Inline 3 Languages */}
-                <div
-                  className={`flex items-center p-1 rounded-2xl border ${
-                    scrolled
-                      ? "bg-slate-100/80 dark:bg-white/5 border-slate-200 dark:border-white/10"
-                      : "bg-white/5 border-white/10"
-                  }`}
-                >
-                  {languages.map((l) => (
-                    <button
-                      key={l.code}
-                      type="button"
-                      onClick={() => setLanguage(l.code)}
-                      className={`px-2.5 py-1 rounded-xl text-[11px] font-black uppercase transition-all cursor-pointer ${
-                        language === l.code
-                          ? "bg-orange-500 text-white shadow-xs"
-                          : "text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      {l.code}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Mobile Full CTA Button */}
-              <Link
-                href={getHref("#pricing")}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <Button className="w-full rounded-2xl h-11 text-sm font-bold bg-gradient-to-r from-orange-500 via-amber-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white shadow-lg shadow-orange-500/25 border border-orange-400/30 flex items-center justify-center gap-2 cursor-pointer">
-                  <Sparkles className="w-4 h-4" />
-                  <span>
-                    {t("nav_cta")} — {priceText} ({offerBadgeText})
-                  </span>
-                  <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-                </Button>
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </motion.header>
   );
 }

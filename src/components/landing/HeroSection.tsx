@@ -1,308 +1,504 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import {
-  Sparkles,
-  ArrowRight,
   Play,
-  ShieldCheck,
-  CheckCircle2,
+  Check,
   Star,
-  Zap,
-  X,
+  ChevronRight,
+  ShieldCheck,
+  Volume2,
+  ArrowRight,
 } from "lucide-react";
 import { useLanguage } from "@/components/landing/LanguageProvider";
 
-// Tech stack logo definitions with authentic SVG branding in prominent sizes
-const techStack = [
+const MEMBER_AVATARS = [
+  { initial: "Y", bg: "from-orange-500 to-amber-600" },
+  { initial: "A", bg: "from-zinc-700 to-zinc-900" },
+  { initial: "S", bg: "from-amber-500 to-orange-600" },
+  { initial: "O", bg: "from-slate-700 to-slate-900" },
+  { initial: "M", bg: "from-orange-600 to-rose-600" },
+];
+
+const LEFT_DISCORD_WINS = [
   {
-    name: "OpenAI GPT-4o",
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-10 h-10 sm:w-12 sm:h-12 fill-white hover:fill-[#10a37f] transition-colors" xmlns="http://www.w3.org/2000/svg">
-        <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.8956zm16.0993 3.8558L12.5973 8.3829 14.6174 7.2144a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.4022-.6813zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
-      </svg>
-    ),
+    name: "yassine.ai",
+    color: "text-orange-400",
+    time: "Yesterday at 9:47 PM",
+    text: "Closed a dental clinic in Casa — 12,000 MAD retainer",
+    reactions: ["🔥 22", "🚀 14"],
+    avatarBg: "bg-orange-500/80",
+    initial: "Y",
   },
   {
-    name: "Make.com",
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-10 h-10 sm:w-12 sm:h-12" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="24" height="24" rx="6" fill="#6D00CC"/>
-        <path d="M5 12L9.5 7.5L13 11L9.5 14.5L5 12Z" fill="#00D2D2"/>
-        <path d="M12.5 11L16 7.5L20 12L16 16.5L12.5 13V11Z" fill="#FF00A0"/>
-      </svg>
-    ),
+    name: "salma_builds",
+    color: "text-amber-300",
+    time: "Yesterday at 9:24 PM",
+    text: "First WhatsApp AI bot live! Client paid 8,500 MAD upfront",
+    reactions: ["💯 18", "⚡ 9"],
+    avatarBg: "bg-amber-500/80",
+    initial: "S",
   },
   {
-    name: "WhatsApp Cloud API",
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-10 h-10 sm:w-12 sm:h-12 fill-[#25D366]" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.35C9.33 7.35 9.07 7.42 8.85 7.66C8.63 7.9 8 8.49 8 9.69C8 10.89 8.88 12.05 9 12.21C9.12 12.37 10.7 14.82 13.14 15.87C13.72 16.12 14.17 16.27 14.53 16.38C15.11 16.57 15.64 16.54 16.06 16.48C16.53 16.41 17.5 15.89 17.7 15.32C17.9 14.76 17.9 14.28 17.84 14.18C17.78 14.08 17.62 14.02 17.38 13.9C17.14 13.78 15.96 13.2 15.74 13.12C15.52 13.04 15.36 13 15.2 13.24C15.04 13.48 14.58 14.02 14.44 14.18C14.3 14.34 14.16 14.36 13.92 14.24C13.68 14.12 12.91 13.87 11.99 13.05C11.28 12.42 10.8 11.64 10.66 11.4C10.52 11.16 10.65 11.03 10.77 10.91C10.88 10.8 11.02 10.62 11.14 10.48C11.26 10.34 11.3 10.24 11.38 10.08C11.46 9.92 11.42 9.78 11.36 9.66C11.3 9.54 10.84 8.41 10.65 7.95C10.46 7.5 10.27 7.56 10.13 7.56C10 7.56 9.8 7.55 9.6 7.55"/>
-      </svg>
-    ),
-  },
-  {
-    name: "Anthropic Claude",
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-10 h-10 sm:w-12 sm:h-12 fill-[#D97706]" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm3.87 14.28c-.28.45-.73.68-1.27.68-.42 0-.81-.14-1.12-.41l-2.43-2.14-1.28 1.43v.83c0 .54-.44.98-.98.98s-.98-.44-.98-.98v-7.34c0-.54.44-.98.98-.98s.98.44.98.98v3.42l3.41-3.81c.31-.35.72-.53 1.18-.53.52 0 .96.2 1.25.58.3.38.35.84.15 1.33l-2.73 3.05 3.01 2.65c.38.33.5.79.33 1.26-.08.21-.23.44-.5.7z"/>
-      </svg>
-    ),
-  },
-  {
-    name: "Google Maps",
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-10 h-10 sm:w-12 sm:h-12" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#EA4335"/>
-        <circle cx="12" cy="9" r="2.5" fill="#4285F4"/>
-      </svg>
-    ),
-  },
-  {
-    name: "ElevenLabs Voice",
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-10 h-10 sm:w-12 sm:h-12 fill-white" xmlns="http://www.w3.org/2000/svg">
-        <rect x="5" y="3" width="4" height="18" rx="2" />
-        <rect x="15" y="3" width="4" height="18" rx="2" />
-      </svg>
-    ),
-  },
-  {
-    name: "n8n Automation",
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-10 h-10 sm:w-12 sm:h-12 fill-[#EA4B71]" xmlns="http://www.w3.org/2000/svg">
-        <path d="M2.5 12a4.5 4.5 0 0 1 4.5-4.5h2.2a2.3 2.3 0 0 1 2.3 2.3v.4a2.3 2.3 0 0 1-2.3 2.3H7a2.2 2.2 0 0 0-2.2 2.2 2.2 2.2 0 0 0 2.2 2.2h8.6a2.2 2.2 0 0 0 2.2-2.2 2.2 2.2 0 0 0-2.2-2.2h-2.2a2.3 2.3 0 0 1-2.3-2.3v-.4a2.3 2.3 0 0 1 2.3-2.3H17a4.5 4.5 0 0 1 4.5 4.5 4.5 4.5 0 0 1-4.5 4.5H7A4.5 4.5 0 0 1 2.5 12z" />
-      </svg>
-    ),
-  },
-  {
-    name: "Gmail & SMTP",
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-10 h-10 sm:w-12 sm:h-12" xmlns="http://www.w3.org/2000/svg">
-        <path fill="#4285F4" d="M2 6.5C2 5.12 3.12 4 4.5 4H6v8.5L2 9.5V6.5z"/>
-        <path fill="#34A853" d="M18 12.5V4h1.5C20.88 4 22 5.12 22 6.5v3l-4 3z"/>
-        <path fill="#EA4335" d="M6 12.5V4l6 4.5 6-4.5v8.5l-6 4.5-6-4.5z"/>
-        <path fill="#FBBC04" d="M2 9.5l4 3v5.5H4.5C3.12 18 2 16.88 2 15.5V9.5z"/>
-        <path fill="#34A853" d="M18 18v-5.5l4-3v6c0 1.38-1.12 2.5-2.5 2.5H18z"/>
-      </svg>
-    ),
+    name: "amine.agency",
+    color: "text-emerald-400",
+    time: "Yesterday at 4:04 PM",
+    text: "15,000 MAD signed today using the Darija voice script",
+    reactions: ["🔥 31", "👑 12"],
+    avatarBg: "bg-emerald-500/80",
+    initial: "A",
   },
 ];
 
+const RIGHT_DISCORD_WINS = [
+  {
+    name: "omar_b2b",
+    color: "text-orange-400",
+    time: "Yesterday at 8:20 PM",
+    text: "In total made 28,000 MAD this month with 2 local clients",
+    reactions: ["🚀 25", "🔥 19"],
+    avatarBg: "bg-orange-600/80",
+    initial: "O",
+  },
+  {
+    name: "karim.auto",
+    color: "text-amber-300",
+    time: "Yesterday at 8:05 PM",
+    text: "Make.com blueprint took 2 hours to deploy — 10,000 MAD",
+    reactions: ["💯 21", "👏 15"],
+    avatarBg: "bg-amber-600/80",
+    initial: "K",
+  },
+  {
+    name: "mehdi_ai",
+    color: "text-rose-400",
+    time: "Yesterday at 7:42 PM",
+    text: "Workspace scraper pulled 140 Rabat leads, 4 booked calls",
+    reactions: ["🔥 17", "⚡ 11"],
+    avatarBg: "bg-rose-500/80",
+    initial: "M",
+  },
+];
+
+function DiscordWinCard({
+  item,
+}: {
+  item: (typeof LEFT_DISCORD_WINS)[number];
+}) {
+  return (
+    <div
+      dir="ltr"
+      className="flex items-start gap-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] px-3 py-2.5 backdrop-blur-[2px] text-left max-w-[285px]"
+    >
+      <div
+        className={`w-7 h-7 rounded-full ${item.avatarBg} text-white text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5`}
+      >
+        {item.initial}
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline gap-2">
+          <span className={`text-[11px] font-bold ${item.color} truncate`}>
+            {item.name}
+          </span>
+          <span className="text-[9px] text-zinc-500 shrink-0">{item.time}</span>
+        </div>
+        <p className="text-[11px] text-zinc-300/90 leading-snug mt-0.5">
+          {item.text}
+        </p>
+        <div className="flex items-center gap-1.5 mt-1.5">
+          {item.reactions.map((rx) => (
+            <span
+              key={rx}
+              className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-white/[0.06] border border-white/[0.08] text-[9px] font-semibold text-zinc-300"
+            >
+              {rx}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function HeroSection() {
-  const { dir, t, isRTL, language } = useLanguage();
+  const { dir, t, isRTL } = useLanguage();
+  const [hasStarted, setHasStarted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  useEffect(() => {
+  const handlePlayVsl = () => {
+    setHasStarted(true);
     const video = videoRef.current;
-    if (!video) return;
+    if (video) {
+      video.muted = false;
+      video.volume = 1;
+      video.play().catch(() => {
+        // Fallback if browser requires clicking native video controls directly
+      });
+    }
+  };
 
-    // Mobile Autoplay attributes & properties (iOS Safari & Android Chrome)
-    video.setAttribute("playsinline", "true");
-    video.setAttribute("webkit-playsinline", "true");
-    video.setAttribute("muted", "");
-    video.defaultMuted = true;
-    video.muted = true;
-    video.volume = 0;
-
-    const playVideo = () => {
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          // Fallback if blocked by iOS Low Power Mode
-        });
-      }
-    };
-
-    playVideo();
-
-    // First touch / scroll trigger for iOS Low Power Mode battery saver
-    const handleUserInteraction = () => {
-      if (video.paused) {
-        video.play().catch(() => {});
-      }
-    };
-
-    window.addEventListener("touchstart", handleUserInteraction, { passive: true, once: true });
-    window.addEventListener("touchend", handleUserInteraction, { passive: true, once: true });
-    window.addEventListener("scroll", handleUserInteraction, { passive: true, once: true });
-
-    return () => {
-      window.removeEventListener("touchstart", handleUserInteraction);
-      window.removeEventListener("touchend", handleUserInteraction);
-      window.removeEventListener("scroll", handleUserInteraction);
-    };
-  }, []);
+  const vslChecks = [
+    t("hero_check_1"),
+    t("hero_check_2"),
+    t("hero_check_3"),
+    t("hero_check_4"),
+  ];
 
   return (
     <section
       dir={dir}
-      className="relative w-full overflow-hidden flex flex-col justify-between items-center text-center bg-black text-white min-h-[92svh] md:min-h-[85vh] md:aspect-video aspect-[9/16]"
+      className="relative w-full overflow-hidden bg-[#050508] text-white pt-26 sm:pt-30 md:pt-32 pb-16 sm:pb-24"
     >
-      {/* ── BACKGROUND VIDEO LOOP WITH ASPECT RATIO 16:9 (Laptop) & 9:16 (Mobile) ── */}
-      <div className="absolute inset-0 w-full h-full overflow-hidden z-0 pointer-events-none select-none">
-        <video
-          ref={videoRef}
-          src="/herovideobackground.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          // @ts-ignore
-          webkit-playsinline="true"
-          preload="auto"
-          poster="/herovideobackground_frame0.jpg"
-          className="absolute inset-0 w-full h-full object-cover scale-105"
+      {/* ── ATMOSPHERIC 3D PERSPECTIVE GRID & RADIANT GLOWS ── */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {/* Flat glowing back-wall grid */}
+        <div
+          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(249,115,22,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(249,115,22,0.12)_1px,transparent_1px)] bg-[size:56px_56px]"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 85% 70% at 50% 42%, #000 25%, transparent 92%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 85% 70% at 50% 42%, #000 25%, transparent 92%)",
+          }}
+        />
+
+        {/* 3D Perspective floor grid near lower half */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-[55%] opacity-45"
+          style={{
+            perspective: "520px",
+          }}
         >
-          <source src="/herovideobackground.mp4" type="video/mp4" />
-          <source src="/herovideobackground.MOV" type="video/quicktime" />
-        </video>
+          <div
+            className="w-full h-full bg-[linear-gradient(to_right,rgba(249,115,22,0.22)_1px,transparent_1px),linear-gradient(to_bottom,rgba(249,115,22,0.22)_1px,transparent_1px)] bg-[size:64px_64px]"
+            style={{
+              transform: "rotateX(58deg) scale(1.4)",
+              transformOrigin: "50% 0%",
+              maskImage:
+                "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 45%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 45%, transparent 100%)",
+            }}
+          />
+        </div>
 
-        {/* ── DARK SUBTLE OVERLAY (Just a bit darker for crisp typography contrast) ── */}
-        <div className="absolute inset-0 bg-black/55" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/20 to-black/80" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_35%,_rgba(0,0,0,0.6)_100%)]" />
+        {/* Deep central radial ember aura behind headline & CTA */}
+        <div className="absolute top-[18%] left-1/2 -translate-x-1/2 w-[780px] h-[440px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(249,115,22,0.2)_0%,rgba(234,88,12,0.08)_45%,transparent_75%)] blur-3xl" />
 
-        {/* ── SIGNATURE ORANGE-TO-AMBER AMBIENT TOP LIGHT ── */}
-        <div className="absolute top-0 inset-x-0 h-72 bg-gradient-to-b from-orange-500/20 via-amber-500/5 to-transparent pointer-events-none" />
+        {/* Intense luminous stage spotlight right behind the top of the VSL frame */}
+        <div className="absolute top-[52%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[920px] h-[360px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,107,74,0.28)_0%,rgba(245,158,11,0.1)_48%,transparent_75%)] blur-3xl" />
+
+        {/* Subtle outer vignette for crisp depth */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(5,5,8,0.88)_100%)]" />
       </div>
 
-      {/* ── FOREGROUND CONTENT (Centered Hero Text & Actions) ── */}
-      <div className="relative z-20 container max-w-4xl mx-auto px-4 sm:px-6 flex flex-col items-center justify-center my-auto pt-24 sm:pt-32 md:pt-36 pb-8">
-        {/* Authority & Trust Badge Pill */}
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-white/20 shadow-xl mb-5 sm:mb-6 backdrop-blur-md"
-        >
-          <div className="flex items-center gap-0.5 text-amber-400">
-            {[1, 2, 3, 4, 5].map((i) => (
-              <Star key={i} className="w-3 h-3 fill-amber-400 text-amber-400" />
-            ))}
-          </div>
-          <span className="text-[11px] font-bold text-slate-200 tracking-wide">
-            {t("hero_v2_badge")}
-          </span>
-        </motion.div>
+      {/* ── TILTED FLOATING DISCORD COMMUNITY WINS (Background Left & Right Flanks) ── */}
+      <div
+        aria-hidden="true"
+        className="hidden xl:block pointer-events-none select-none absolute -top-2 -left-10 z-[5] -rotate-[20deg] space-y-2.5 opacity-55"
+        style={{
+          maskImage:
+            "linear-gradient(125deg, rgba(0,0,0,0.95) 25%, rgba(0,0,0,0.4) 70%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(125deg, rgba(0,0,0,0.95) 25%, rgba(0,0,0,0.4) 70%, transparent 100%)",
+        }}
+      >
+        {LEFT_DISCORD_WINS.map((item) => (
+          <DiscordWinCard key={item.name} item={item} />
+        ))}
+      </div>
 
-        {/* Massive Hooky Headline */}
-        <motion.h1
-          initial={{ opacity: 0, y: 15 }}
+      <div
+        aria-hidden="true"
+        className="hidden xl:block pointer-events-none select-none absolute top-[26%] -right-10 z-[5] rotate-[18deg] space-y-2.5 opacity-55"
+        style={{
+          maskImage:
+            "linear-gradient(235deg, rgba(0,0,0,0.95) 25%, rgba(0,0,0,0.4) 70%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(235deg, rgba(0,0,0,0.95) 25%, rgba(0,0,0,0.4) 70%, transparent 100%)",
+        }}
+      >
+        {RIGHT_DISCORD_WINS.map((item) => (
+          <DiscordWinCard key={item.name} item={item} />
+        ))}
+      </div>
+
+      {/* ── CENTERED HIGH-CONVERTING HERO STACK ── */}
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+        {/* 1. Bold Pre-Hook Eyebrow */}
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.15] mb-4 sm:mb-5 max-w-3xl text-balance drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)]"
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center text-[11px] sm:text-xs md:text-[13px] font-extrabold uppercase tracking-[0.14em] text-zinc-200 mb-3 sm:mb-4"
         >
-          {t("hero_v2_title_1")}{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-orange-500 drop-shadow-sm">
-            {t("hero_v2_title_2")}
+          {t("hero_eyebrow_pill")}
+        </motion.p>
+
+        {/* 2. MASSIVE, PUNCHY 2-LINE DISPLAY HOOK */}
+        <motion.h1
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center text-[2.25rem] sm:text-5xl md:text-[3.65rem] lg:text-[4.35rem] font-black tracking-[-0.03em] leading-[1.06] text-white max-w-4xl text-balance drop-shadow-[0_10px_35px_rgba(0,0,0,0.75)] mb-4"
+        >
+          <span className="block">{t("hero_hook_short_1")}</span>
+          <span className="block mt-1 text-transparent bg-clip-text bg-gradient-to-r from-white via-amber-200 to-orange-400">
+            {t("hero_hook_short_2")}
           </span>
         </motion.h1>
 
-        {/* Subtitle */}
+        {/* 3. Crisp 2-Line Supporting Sub-Hook */}
         <motion.p
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="text-sm sm:text-base md:text-lg text-slate-200/90 max-w-xl mx-auto mb-7 sm:mb-8 leading-relaxed font-normal text-balance drop-shadow-md"
+          transition={{ duration: 0.5, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center text-xs sm:text-sm md:text-[15.5px] text-zinc-300/90 max-w-xl mx-auto leading-relaxed font-medium text-balance mb-6 sm:mb-7"
         >
-          {t("hero_v2_sub")}
+          {t("hero_sub_short")}
         </motion.p>
 
-        {/* CTA Buttons Row */}
+        {/* 4. Luminous Glowing Pill CTA Button */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto mb-7"
+          transition={{ duration: 0.5, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+          className="relative group mb-5 sm:mb-6"
         >
-          <Link href="/sign-up" className="w-full sm:w-auto">
-            <Button
-              size="lg"
-              className="w-full sm:w-auto h-13 px-9 text-xs sm:text-sm md:text-base font-bold bg-gradient-to-r from-orange-500 via-orange-600 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white rounded-2xl shadow-[0_12px_45px_-5px_rgba(249,115,22,0.6)] transition-all hover:-translate-y-0.5 cursor-pointer flex items-center justify-center gap-2 border border-orange-400/30 group"
+          {/* Radiant glowing outer halo */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-1.5 rounded-full bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500 opacity-65 blur-xl group-hover:opacity-95 transition-opacity duration-300"
+          />
+
+          <Link href="/sign-up" className="relative block">
+            <span className="relative inline-flex items-center justify-center gap-2 h-12 sm:h-[52px] px-8 sm:px-11 rounded-full bg-gradient-to-r from-[#FF8A5B] via-[#F97316] to-[#FFB347] text-white text-sm sm:text-[15px] font-black tracking-tight border border-white/40 shadow-[0_0_32px_rgba(249,115,22,0.65),inset_0_1px_14px_rgba(255,255,255,0.45)] hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 overflow-hidden">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/30 to-transparent"
+              />
+              <span className="relative z-10 drop-shadow-xs">{t("hero_cta_short")}</span>
+              <ChevronRight
+                className={`relative z-10 w-4 h-4 stroke-[3] transition-transform duration-200 ${
+                  isRTL
+                    ? "rotate-180 group-hover:-translate-x-0.5"
+                    : "group-hover:translate-x-0.5"
+                }`}
+              />
+            </span>
+          </Link>
+        </motion.div>
+
+        {/* 5. Iconic Curved Arrows + Member Avatars + 5-Star Rating Trust Widget */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col items-center mb-7 sm:mb-8"
+        >
+          <div dir="ltr" className="flex items-center justify-center gap-4 sm:gap-6">
+            {/* Left Curved Hand-Drawn Arrow Pointing Down Toward VSL */}
+            <svg
+              viewBox="0 0 56 36"
+              fill="none"
+              className="w-10 h-7 sm:w-12 sm:h-8 text-white/90 translate-y-2 shrink-0"
+              aria-hidden="true"
             >
-              <span>{t("hero_v2_cta_primary")}</span>
-              <ArrowRight className="w-4 h-4 rtl:rotate-180 group-hover:translate-x-1 transition-transform" />
-            </Button>
+              <path
+                d="M52 5C34 3 18 11 13 30"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M6 21L12.5 31.5L22 24"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+
+            {/* Overlapping Circular Member Avatars */}
+            <div className="flex items-center -space-x-2">
+              {MEMBER_AVATARS.map((m) => (
+                <span
+                  key={m.initial}
+                  className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br ${m.bg} ring-2 ring-[#050508] border border-white/25 flex items-center justify-center text-xs font-black text-white shadow-md select-none`}
+                >
+                  {m.initial}
+                </span>
+              ))}
+            </div>
+
+            {/* Right Curved Hand-Drawn Arrow Pointing Down Toward VSL */}
+            <svg
+              viewBox="0 0 56 36"
+              fill="none"
+              className="w-10 h-7 sm:w-12 sm:h-8 text-white/90 translate-y-2 shrink-0"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 5C22 3 38 11 43 30"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M50 21L43.5 31.5L34 24"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+
+          {/* 5 Glowing Stars + Rating Text */}
+          <div className="mt-2.5 flex items-center justify-center gap-2">
+            <div className="flex items-center gap-0.5 text-orange-400">
+              {[1, 2, 3, 4, 5].map((s) => (
+                <Star
+                  key={s}
+                  className="w-3.5 h-3.5 fill-orange-400 text-orange-400 drop-shadow-[0_0_8px_rgba(249,115,22,0.75)]"
+                />
+              ))}
+            </div>
+            <span className="text-xs font-bold text-zinc-200 tracking-wide">
+              {t("hero_rating_text")}
+            </span>
+          </div>
+        </motion.div>
+
+        {/* 6. MASSIVE RADIANT TOP-BORDERED VSL PLAYER + BOTTOM 4-CHECKMARK BAR */}
+        <motion.div
+          id="vsl-player"
+          initial={{ opacity: 0, y: 22, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.65, delay: 0.26, ease: [0.16, 1, 0.3, 1] }}
+          className="relative w-full max-w-4xl scroll-mt-24"
+        >
+          {/* Radiant Top-Edge Glow Halo */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-3 inset-x-10 h-16 rounded-full bg-gradient-to-r from-orange-500/40 via-amber-400/50 to-orange-500/40 blur-2xl"
+          />
+
+          {/* Signature Vibrant Gradient Rim Frame (Top Bright -> Bottom Subtle) */}
+          <div className="relative rounded-[24px] sm:rounded-[32px] p-[3px] sm:p-[4px] bg-gradient-to-b from-[#FF6B4A] via-[#F97316]/60 to-white/[0.1] shadow-[0_-8px_50px_-10px_rgba(249,115,22,0.5),0_35px_90px_-15px_rgba(0,0,0,0.95)]">
+            <div className="relative rounded-[21px] sm:rounded-[28px] overflow-hidden bg-[#09090D]">
+              {/* 16:9 VSL Viewport */}
+              <div className="relative aspect-video w-full bg-black overflow-hidden group">
+                <video
+                  ref={videoRef}
+                  src="/landingpagevideo.mp4"
+                  poster="/vsl_poster.jpg"
+                  controls={hasStarted}
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-contain bg-black"
+                />
+
+                {/* Clean Editorial Poster Overlay */}
+                <AnimatePresence>
+                  {!hasStarted && (
+                    <motion.div
+                      role="button"
+                      tabIndex={0}
+                      onClick={handlePlayVsl}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          handlePlayVsl();
+                        }
+                      }}
+                      initial={{ opacity: 1 }}
+                      exit={{ opacity: 0, scale: 1.02 }}
+                      transition={{ duration: 0.3 }}
+                      aria-label={t("hero_vsl_watch_cta")}
+                      className="absolute inset-0 w-full h-full cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-400"
+                    >
+                      <Image
+                        src="/images/VSL THUMB.jpg"
+                        alt="Saad Kaabouche — Eensell University VSL"
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 896px"
+                        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                      />
+
+                      {/* Subtle cinema dark fade at bottom for clean transition into trust strip */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#09090D] via-black/20 to-black/15 transition-opacity duration-300 group-hover:opacity-90" />
+
+                      {/* Minimal Top-Corner Sound Pill */}
+                      <div className="absolute top-3.5 sm:top-5 inset-x-3.5 sm:inset-x-5 flex items-center justify-between gap-2 z-10">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 border border-white/15 backdrop-blur-md text-[11px] font-semibold text-white/90">
+                          <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
+                          <span>{t("hero_vsl_duration_label")}</span>
+                        </div>
+                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/55 border border-white/15 backdrop-blur-md text-[11px] font-semibold text-white/90">
+                          <Volume2 className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+                          <span>{t("hero_vsl_sound_on")}</span>
+                        </div>
+                      </div>
+
+                      {/* Centered Translucent Glass Play Circle (Matching Reference) */}
+                      <div className="absolute inset-0 flex items-center justify-center z-10">
+                        <div className="relative flex items-center justify-center">
+                          <span className="absolute w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-orange-500/25 animate-ping [animation-duration:2.6s]" />
+                          <div className="w-18 h-18 sm:w-22 sm:h-22 rounded-full bg-white/25 backdrop-blur-md border-2 border-white/70 flex items-center justify-center shadow-[0_0_50px_rgba(0,0,0,0.45)] transition-all duration-300 group-hover:scale-110 group-hover:bg-orange-500/90 group-hover:border-orange-300">
+                            <Play className="w-7 h-7 sm:w-9 sm:h-9 text-white fill-white translate-x-[2px] rtl:-translate-x-[2px] rtl:rotate-180" />
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Integrated 4-Checkmark Trust Strip Along Bottom of VSL (Matching Reference) */}
+              <div className="relative z-10 bg-[#09090D]/95 border-t border-white/[0.08] px-4 sm:px-7 py-3.5 sm:py-4">
+                <div className="flex flex-wrap items-center justify-center sm:justify-between gap-x-5 gap-y-2.5">
+                  {vslChecks.map((label) => (
+                    <div
+                      key={label}
+                      className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-bold text-zinc-100"
+                    >
+                      <Check className="w-4 h-4 text-orange-400 stroke-[3] shrink-0 drop-shadow-[0_0_8px_rgba(249,115,22,0.75)]" />
+                      <span>{label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* 7. Fast-Action CTA Button Under the VSL */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-8 sm:mt-10 flex flex-col items-center text-center w-full"
+        >
+          <Link href="/sign-up" className="w-full sm:w-auto group">
+            <span className="relative inline-flex w-full sm:w-auto items-center justify-center gap-3 h-13 sm:h-14 px-7 sm:px-9 rounded-full bg-white hover:bg-zinc-100 text-zinc-950 text-sm sm:text-[15px] font-black tracking-tight shadow-[0_14px_45px_-10px_rgba(255,255,255,0.22),0_0_0_1px_rgba(255,255,255,0.18)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
+              <span>{t("hero_cta_short")}</span>
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-orange-500 text-white text-xs font-black tabular-nums">
+                {t("hero_cta_price")}
+              </span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180 transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+            </span>
           </Link>
 
-          <a href="#vsl-player" className="w-full sm:w-auto">
-            <Button
-              size="lg"
-              variant="outline"
-              className="w-full sm:w-auto h-13 px-7 text-xs sm:text-sm md:text-base font-bold bg-slate-900/80 hover:bg-slate-800 text-white border-white/20 backdrop-blur-md rounded-2xl shadow-xl transition-all hover:-translate-y-0.5 cursor-pointer flex items-center justify-center gap-2.5"
-            >
-              <div className="w-5 h-5 rounded-full bg-orange-500/20 border border-orange-400/40 flex items-center justify-center">
-                <Play className="w-2.5 h-2.5 fill-orange-400 text-orange-400 ml-0.5 rtl:rotate-180" />
-              </div>
-              <span>{t("hero_v2_cta_secondary")}</span>
-            </Button>
-          </a>
-        </motion.div>
-
-        {/* Live Verified Trust Metrics below the Video */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs font-semibold text-slate-300 drop-shadow"
-        >
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-xs">
-            <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-            <span>{t("hero_v2_pill_1")}</span>
-          </div>
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-xs">
-            <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-            <span>{t("hero_v2_pill_2")}</span>
-          </div>
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-xs">
-            <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-            <span>{t("hero_v2_pill_3")}</span>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* ── INFINITE SCROLL TECH STACK MARQUEE (Base of Hero) ── */}
-      <div className="relative z-20 w-full pt-6 pb-6 border-t border-white/10 bg-gradient-to-b from-black/60 to-black/90 backdrop-blur-md overflow-hidden">
-        <div className="container max-w-6xl mx-auto px-4 text-center mb-4">
-          <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest flex items-center justify-center gap-2">
-            <Zap className="w-3.5 h-3.5 text-orange-400" />
-            <span>
-              {isRTL
-                ? "التقنيات والأنظمة العالمية المعتمدة في برامجنا"
-                : language === "fr"
-                ? "LES TECHNOLOGIES ET MOTEURS IA INTÉGRÉS DANS NOS SYSTÈMES"
-                : "WORLD-CLASS AI ENGINES & TECHNOLOGIES POWERING OUR PLATFORM"}
-            </span>
+          <p className="mt-3.5 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-zinc-400">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <span>{t("vsl_guarantee_pill")}</span>
           </p>
-        </div>
-
-        {/* Gradients for smooth fade on marquee edges */}
-        <div className="relative w-full overflow-hidden py-1">
-          <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-36 bg-gradient-to-r from-black via-black/80 to-transparent z-20 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-36 bg-gradient-to-l from-black via-black/80 to-transparent z-20 pointer-events-none" />
-
-          {/* Infinite Motion Scroll Track — Clean standalone logos without containers */}
-          <motion.div
-            animate={{ x: isRTL ? ["0%", "50%"] : ["0%", "-50%"] }}
-            transition={{ repeat: Infinity, ease: "linear", duration: 32 }}
-            style={{ willChange: "transform" }}
-            className="flex items-center w-max gap-12 sm:gap-16 lg:gap-20 hover:[animation-play-state:paused] py-2"
-          >
-            {[...techStack, ...techStack, ...techStack, ...techStack].map((tech, idx) => (
-              <div
-                key={idx}
-                className="flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-115 cursor-pointer opacity-85 hover:opacity-100"
-                title={tech.name}
-              >
-                {tech.icon}
-              </div>
-            ))}
-          </motion.div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

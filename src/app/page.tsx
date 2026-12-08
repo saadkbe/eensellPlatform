@@ -4,9 +4,6 @@ import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 
 // Dynamically import below-the-fold sections
-const VslSection = dynamic(() =>
-  import("@/components/landing/VslSection").then((mod) => mod.VslSection)
-);
 const WorkspaceShowcaseSection = dynamic(() =>
   import("@/components/landing/WorkspaceShowcaseSection").then(
     (mod) => mod.WorkspaceShowcaseSection
@@ -59,12 +56,11 @@ const FinalCtaSection = dynamic(() =>
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-white text-slate-900 relative overflow-x-hidden rtl-content selection:bg-slate-900 selection:text-white">
+    <div className="min-h-screen bg-[#050508] text-slate-900 relative overflow-x-hidden rtl-content selection:bg-orange-500 selection:text-white">
       <Navbar />
 
       <main>
         <HeroSection />
-        <VslSection />
         <div id="workspace">
           <WorkspaceShowcaseSection />
         </div>

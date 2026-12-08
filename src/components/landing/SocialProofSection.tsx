@@ -1,6 +1,6 @@
 "use client";
 
-import { Star, PlayCircle, Check, ShieldCheck } from "lucide-react";
+import { Star, Check, BadgeCheck } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/components/landing/LanguageProvider";
 import { type TranslationKey } from "@/lib/translations";
@@ -19,171 +19,217 @@ export function SocialProofSection() {
     { nameKey: "social_t8_name", roleKey: "social_t8_role", incomeKey: "social_t8_income", contentKey: "social_t8_content", initials: "NB" },
   ];
 
+  const avatars = [
+    { initial: "A", bg: "from-orange-500 to-amber-600" },
+    { initial: "Y", bg: "from-zinc-700 to-zinc-900" },
+    { initial: "O", bg: "from-amber-500 to-orange-600" },
+    { initial: "S", bg: "from-slate-700 to-slate-900" },
+    { initial: "M", bg: "from-orange-600 to-rose-600" },
+  ];
+
   return (
-    <section dir={dir} className="relative py-24 md:py-32 bg-zinc-50 border-y border-zinc-200 overflow-hidden">
-      {/* Subtle Background Pattern */}
-      <div className="absolute inset-0 opacity-[0.4]" style={{ backgroundImage: 'radial-gradient(#d4d4d8 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
-      
-      <div className="container max-w-6xl mx-auto px-6 mb-16 relative z-10">
-        
+    <section
+      dir={dir}
+      className="relative py-22 sm:py-32 bg-[#050508] text-white overflow-hidden"
+    >
+      {/* Glowing dark grid + ember aura matching Hero */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(249,115,22,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(249,115,22,0.08)_1px,transparent_1px)] bg-[size:60px_60px]"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 85% 65% at 50% 25%, #000 20%, transparent 90%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 85% 65% at 50% 25%, #000 20%, transparent 90%)",
+          }}
+        />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[880px] h-[440px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(249,115,22,0.16)_0%,rgba(245,158,11,0.05)_50%,transparent_75%)] blur-3xl" />
+      </div>
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 relative z-10">
         {/* Header */}
-        <div className="text-center flex flex-col items-center mb-16 md:mb-24">
-          <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex flex-col items-center mb-6">
-            {/* Clean, Anonymous Monogram UI Avatars */}
-            <div className="flex -space-x-2.5 rtl:space-x-reverse mb-4">
-              {[
-                { label: "AM", bg: "from-slate-800 to-slate-950 text-slate-100" },
-                { label: "YB", bg: "from-orange-500 to-amber-600 text-white" },
-                { label: "OT", bg: "from-zinc-800 to-zinc-950 text-zinc-100" },
-                { label: "SK", bg: "from-slate-700 to-slate-900 text-slate-100" },
-                { label: "MR", bg: "from-amber-600 to-orange-700 text-white" },
-              ].map((item, i) => (
+        <div className="text-center flex flex-col items-center mb-14 sm:mb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="flex flex-col items-center mb-5"
+          >
+            <div dir="ltr" className="flex items-center -space-x-2 mb-3.5">
+              {avatars.map((item, i) => (
                 <div
                   key={i}
-                  className={`w-11 h-11 rounded-full border-[2.5px] border-white bg-gradient-to-br ${item.bg} flex items-center justify-center text-xs font-black shadow-sm relative z-10 select-none`}
+                  className={`w-10 h-10 rounded-full ring-2 ring-[#050508] border border-white/25 bg-gradient-to-br ${item.bg} flex items-center justify-center text-xs font-black text-white shadow-md select-none`}
                 >
-                  {item.label}
+                  {item.initial}
                 </div>
               ))}
-              <div className="w-11 h-11 rounded-full border-[2.5px] border-white bg-slate-950 text-orange-400 flex items-center justify-center text-[10px] font-black shadow-sm relative z-10 select-none tracking-tight">
+              <div className="w-10 h-10 rounded-full ring-2 ring-[#050508] border border-orange-400/40 bg-orange-500/20 text-orange-300 flex items-center justify-center text-[10px] font-black select-none">
                 +1.3k
               </div>
             </div>
-            <div className="inline-flex items-center gap-1 bg-white px-4 py-1.5 rounded-full shadow-sm border border-zinc-200">
-              {[1, 2, 3, 4, 5].map((i) => <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />)}
-              <span className="ml-2 font-bold text-sm text-zinc-700">5.0</span>
+
+            <div className="inline-flex items-center gap-2 bg-white/[0.05] px-4 py-1.5 rounded-full border border-white/10 backdrop-blur-md">
+              <div className="flex items-center gap-0.5 text-orange-400">
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <Star
+                    key={i}
+                    className="w-3.5 h-3.5 fill-orange-400 text-orange-400 drop-shadow-[0_0_6px_rgba(249,115,22,0.7)]"
+                  />
+                ))}
+              </div>
+              <span dir="ltr" className="font-black text-xs text-white tabular-nums">
+                4.9 / 5.0
+              </span>
             </div>
           </motion.div>
-          <motion.h2 initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="text-4xl sm:text-5xl font-black text-zinc-900 mb-4 tracking-tight">
+
+          <motion.h2
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.08 }}
+            className="text-center text-3xl sm:text-4xl md:text-[3.25rem] font-black text-white mb-4 tracking-[-0.03em] leading-[1.1]"
+          >
             {t("social_title")}
           </motion.h2>
-          <motion.p initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="text-xl text-zinc-500 max-w-2xl font-medium">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.14 }}
+            className="text-center text-sm sm:text-base md:text-lg text-zinc-400 max-w-2xl font-medium"
+          >
             {t("social_sub")}
           </motion.p>
         </div>
 
-        {/* Featured Video Testimonial Section */}
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center mb-24">
-          
-          {/* Video Player (Left side on LTR, Right side on RTL) */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }} 
-            whileInView={{ opacity: 1, scale: 1 }} 
+        {/* ── FEATURED VIDEO CASE STUDY (Radiant Hero-Matched Bezel) ── */}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-20">
+          {/* Video Player */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             className="lg:col-span-7 relative"
           >
-            {/* Decorative Glow */}
-            <div className="absolute -inset-4 bg-[#FF6B4A]/20 blur-3xl rounded-full z-0"></div>
-            
-            <div className="relative z-10 p-[3px] bg-gradient-to-br from-[#FF6B4A] to-orange-200 rounded-[2rem] shadow-2xl overflow-hidden group">
-              <div className="relative aspect-video rounded-[1.8rem] bg-zinc-900 overflow-hidden flex items-center justify-center">
-                
-                {/* 
-                  TODO: Tomorrow, replace src with your real video file name (e.g. "/testimonial.mp4") 
-                  and add `controls` to the video tag so users can play it. 
-                */}
-                <video 
-                  src="/FEEDBACK1.mp4" 
-                  poster="/images/confident_thumbnail_cinematic.webp" 
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-4 bg-gradient-to-tr from-orange-500/25 via-amber-400/10 to-transparent blur-3xl rounded-full"
+            />
+
+            <div className="relative z-10 p-[3px] rounded-[26px] bg-gradient-to-b from-[#FF6B4A] via-[#F97316]/55 to-white/[0.08] shadow-[0_-6px_45px_-12px_rgba(249,115,22,0.45),0_30px_80px_rgba(0,0,0,0.9)]">
+              <div className="relative aspect-video rounded-[23px] bg-black overflow-hidden">
+                <video
+                  src="/FEEDBACK1.mp4"
+                  poster="/images/confident_thumbnail_cinematic.webp"
                   preload="none"
                   controls
-                  className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+                  className="w-full h-full object-cover"
                 />
-
-                {/* Optional Play Button Overlay (for aesthetic if no controls are used initially) */}
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0">
-                  <div className="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30">
-                    <PlayCircle className="w-10 h-10 text-white fill-white/10" />
-                  </div>
-                </div>
-
               </div>
             </div>
           </motion.div>
 
-          {/* Featured Quote Text (Right side on LTR, Left side on RTL) */}
-          <motion.div 
-            initial={{ opacity: 0, x: isRTL ? -30 : 30 }} 
-            whileInView={{ opacity: 1, x: 0 }} 
+          {/* Featured Quote Text */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="lg:col-span-5 flex flex-col justify-center"
+            transition={{ delay: 0.15 }}
+            className="lg:col-span-5 flex flex-col justify-center text-start"
           >
-            <div className="flex gap-1 mb-6">
-              {[1, 2, 3, 4, 5].map((i) => <Star key={i} className="w-6 h-6 fill-yellow-400 text-yellow-400" />)}
+            <div className="flex gap-1 mb-5">
+              {[1, 2, 3, 4, 5].map((i) => (
+                <Star
+                  key={i}
+                  className="w-5 h-5 fill-orange-400 text-orange-400 drop-shadow-[0_0_8px_rgba(249,115,22,0.65)]"
+                />
+              ))}
             </div>
-            
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-zinc-900 mb-8 leading-[1.3] relative">
-              <span className="absolute -top-6 -left-6 text-6xl text-[#FF6B4A] opacity-20 font-serif">"</span>
-              {t("social_featured_quote" as TranslationKey)}
+
+            <h3 className="text-2xl sm:text-3xl font-black text-white mb-7 leading-[1.3] tracking-tight">
+              “{t("social_featured_quote" as TranslationKey)}”
             </h3>
 
-            <div className="flex items-center gap-5 pt-6 border-t border-zinc-200/80">
-              <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 via-orange-600 to-amber-600 text-white flex items-center justify-center font-bold text-base shadow-md border-2 border-white shrink-0 select-none">
+            <div className="flex items-center gap-4 pt-6 border-t border-white/10">
+              <div className="relative w-13 h-13 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 text-white flex items-center justify-center font-black text-sm shadow-[0_0_24px_rgba(249,115,22,0.4)] shrink-0 select-none">
                 <span>YB</span>
-                <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 border-2 border-white flex items-center justify-center">
+                <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-[#050508] flex items-center justify-center">
                   <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
                 </span>
               </div>
               <div>
-                <p className="font-bold text-zinc-900 text-lg">
-                  {t("social_featured_name" as TranslationKey)}
+                <p className="font-black text-white text-base flex items-center gap-1.5">
+                  <span>{t("social_featured_name" as TranslationKey)}</span>
+                  <BadgeCheck className="w-4 h-4 text-orange-400 shrink-0" />
                 </p>
-                <p className="text-sm font-medium text-[#FF6B4A] uppercase tracking-wider">
+                <p className="text-xs font-bold text-orange-400 uppercase tracking-wider mt-0.5">
                   {t("social_featured_badge" as TranslationKey)}
                 </p>
               </div>
             </div>
           </motion.div>
         </div>
-
       </div>
 
-      {/* The existing text marquees below to show VOLUME of success */}
-      <div className="relative w-full overflow-hidden pb-12 pt-4 border-t border-zinc-200/50 bg-white/50 backdrop-blur-sm">
-        {/* Marquee Title */}
-        <p className="text-center text-sm font-bold text-zinc-400 uppercase tracking-widest mb-8">
+      {/* ── DARK GLASS GLOWING TESTIMONIAL MARQUEE ── */}
+      <div className="relative w-full overflow-hidden pb-6 pt-8 border-t border-white/[0.07]">
+        <p className="text-center text-[11px] font-extrabold text-zinc-500 uppercase tracking-[0.18em] mb-8">
           {isRTL ? "المزيد من قصص النجاح في مجتمعنا" : "MORE SUCCESS STORIES FROM OUR COMMUNITY"}
         </p>
 
-        {/* Gradients for smooth infinite scroll edges */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-r from-zinc-50 to-transparent z-20 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-l from-zinc-50 to-transparent z-20 pointer-events-none" />
-        
-        <motion.div 
-          animate={{ x: isRTL ? ["0%", "50%"] : ["0%", "-50%"] }}
-          transition={{ repeat: Infinity, ease: "linear", duration: 60 }}
-          style={{ willChange: "transform" }}
-          className="flex w-max hover:[animation-play-state:paused]"
-        >
-          {[...testimonials, ...testimonials, ...testimonials, ...testimonials, ...testimonials].map((test, idx) => (
-            <div key={idx} className="min-w-[340px] max-w-[380px] mx-4 p-8 rounded-[2rem] bg-white border border-zinc-200/80 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 flex flex-col group relative overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#FF6B4A] to-orange-300 opacity-0 group-hover:opacity-100 transition-opacity" />
-              
-              <span className="text-[#FF6B4A] font-bold text-sm bg-orange-50 px-4 py-1.5 rounded-full w-fit border border-orange-100 mb-6 relative z-10 inline-flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#FF6B4A] animate-pulse" />
-                {t(test.incomeKey as TranslationKey)}
-              </span>
-              <p className="text-zinc-600 leading-relaxed text-lg font-medium flex-1 mb-8 relative z-10">
-                "{t(test.contentKey as TranslationKey)}"
-              </p>
-              <div className="flex items-center gap-4 mt-auto relative z-10 pt-6 border-t border-zinc-100">
-                <div className="relative w-12 h-12 rounded-xl bg-gradient-to-br from-slate-900 via-slate-800 to-zinc-900 border border-slate-700/60 flex items-center justify-center shadow-xs shrink-0 select-none">
-                  <span className="font-bold text-xs tracking-wider text-orange-400">
-                    {test.initials}
+        <div className="absolute left-0 top-0 bottom-0 w-20 md:w-40 bg-gradient-to-r from-[#050508] via-[#050508]/80 to-transparent z-20 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-20 md:w-40 bg-gradient-to-l from-[#050508] via-[#050508]/80 to-transparent z-20 pointer-events-none" />
+
+        <div className="[direction:ltr]">
+          <motion.div
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ repeat: Infinity, ease: "linear", duration: 60 }}
+            style={{ willChange: "transform" }}
+            className="flex w-max hover:[animation-play-state:paused]"
+          >
+            {[...testimonials, ...testimonials, ...testimonials, ...testimonials].map(
+              (test, idx) => (
+                <div
+                  key={idx}
+                  dir={dir}
+                  className="min-w-[330px] max-w-[365px] mx-3.5 p-7 rounded-3xl bg-[#0B0B10] border border-white/[0.09] hover:border-orange-500/45 shadow-[0_18px_45px_rgba(0,0,0,0.55)] hover:-translate-y-1 transition-all duration-300 flex flex-col group relative overflow-hidden text-start"
+                >
+                  <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-orange-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                  <span className="text-orange-300 font-bold text-xs bg-orange-500/12 px-3.5 py-1.5 rounded-full w-fit border border-orange-500/30 mb-5 inline-flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
+                    {t(test.incomeKey as TranslationKey)}
                   </span>
-                  <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 border-2 border-white flex items-center justify-center">
-                    <Check className="w-2 h-2 text-white stroke-[3]" />
-                  </span>
+
+                  <p className="text-zinc-200 leading-relaxed text-[15px] font-medium flex-1 mb-7">
+                    “{t(test.contentKey as TranslationKey)}”
+                  </p>
+
+                  <div className="flex items-center gap-3.5 mt-auto pt-5 border-t border-white/[0.07]">
+                    <div className="relative w-11 h-11 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0 select-none">
+                      <span className="font-black text-xs tracking-wider text-orange-400">
+                        {test.initials}
+                      </span>
+                      <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-orange-500 border-2 border-[#0B0B10] flex items-center justify-center">
+                        <Check className="w-2 h-2 text-white stroke-[3]" />
+                      </span>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-white text-sm">
+                        {t(test.nameKey as TranslationKey)}
+                      </h4>
+                      <p className="text-xs text-zinc-400 font-medium mt-0.5">
+                        {t(test.roleKey as TranslationKey)}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-bold text-zinc-900 text-base">{t(test.nameKey as TranslationKey)}</h4>
-                  <p className="text-sm text-zinc-500 font-medium mt-0.5">{t(test.roleKey as TranslationKey)}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </motion.div>
+              )
+            )}
+          </motion.div>
+        </div>
       </div>
     </section>
   );

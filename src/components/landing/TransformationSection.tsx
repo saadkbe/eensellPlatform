@@ -1,11 +1,11 @@
 "use client";
 
-import { XCircle, CheckCircle2, Sparkles, ArrowRight } from "lucide-react";
+import { XCircle, CheckCircle2, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/components/landing/LanguageProvider";
 
 export function TransformationSection() {
-  const { dir, language, t } = useLanguage();
+  const { dir, language } = useLanguage();
 
   const beforeItems =
     language === "ar"
@@ -61,21 +61,32 @@ export function TransformationSection() {
     <section
       id="how-it-works"
       dir={dir}
-      className="relative py-20 sm:py-32 bg-[#FAFBFE] text-slate-900 overflow-hidden border-t border-slate-200/70"
+      className="relative py-22 sm:py-32 bg-[#050508] text-white overflow-hidden"
     >
-      {/* Background ambient lighting - Orange to Orangish-Yellow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-b from-orange-100/30 to-amber-50/20 rounded-full blur-[140px] pointer-events-none" />
+      {/* Glowing dark grid + split aura */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(249,115,22,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(249,115,22,0.08)_1px,transparent_1px)] bg-[size:60px_60px]"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 80% 65% at 50% 50%, #000 20%, transparent 90%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 80% 65% at 50% 50%, #000 20%, transparent 90%)",
+          }}
+        />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[460px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(249,115,22,0.16)_0%,rgba(234,88,12,0.05)_50%,transparent_75%)] blur-3xl" />
+      </div>
 
-      <div className="container max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs mb-4 text-xs font-bold text-slate-700 tracking-wide uppercase"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-orange-500/30 mb-5 text-[11px] sm:text-xs font-bold text-orange-300 tracking-wide uppercase backdrop-blur-md"
           >
-            <Sparkles className="w-3.5 h-3.5 text-orange-500" />
+            <Sparkles className="w-3.5 h-3.5 text-orange-400" />
             <span>
               {language === "ar"
                 ? "المقارنة الحقيقية"
@@ -89,27 +100,27 @@ export function TransformationSection() {
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-950 tracking-tight leading-tight mb-5"
+            transition={{ delay: 0.08 }}
+            className="text-center text-3xl sm:text-4xl md:text-[3.25rem] font-black text-white tracking-[-0.03em] leading-[1.1] mb-5"
           >
             {language === "ar" ? (
               <>
                 توقف عن التخبط اليدوي.{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-amber-500 to-orange-700">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-amber-200 to-orange-400">
                   وانتقل إلى أتمتة الأرباح.
                 </span>
               </>
             ) : language === "fr" ? (
               <>
                 Arrêtez le Bricolage Manuel.{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-amber-500 to-orange-700">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-amber-200 to-orange-400">
                   Passez à la Croissance Prédictible.
                 </span>
               </>
             ) : (
               <>
                 Stop The Manual Churn.{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-amber-500 to-orange-700">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-amber-200 to-orange-400">
                   Switch to Predictable Growth.
                 </span>
               </>
@@ -117,11 +128,11 @@ export function TransformationSection() {
           </motion.h2>
 
           <motion.p
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-base sm:text-lg text-slate-600 font-medium max-w-2xl mx-auto leading-relaxed"
+            transition={{ delay: 0.14 }}
+            className="text-center text-sm sm:text-base text-zinc-400 font-medium max-w-2xl mx-auto leading-relaxed"
           >
             {language === "ar"
               ? "إليك الفرق الجوهري بين المستقل الذي يعاني للحصول على مشاريع بسيطة، ورائد أعمال وكالة الذكاء الاصطناعي الذي يبرم عقوداً شهرية بين 15,000 و 30,000 درهم."
@@ -131,19 +142,27 @@ export function TransformationSection() {
           </motion.p>
         </div>
 
-        {/* Comparison Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-          {/* ── BEFORE CARD ── */}
+        {/* ── THE VS ARENA ── */}
+        <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+          {/* Center Floating VS Orb (Desktop) */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:flex items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-14 h-14 rounded-full bg-[#050508] border border-orange-500/45 shadow-[0_0_35px_rgba(249,115,22,0.4)] text-xs font-black tracking-widest text-orange-400 font-mono"
+          >
+            VS
+          </div>
+
+          {/* ── BEFORE CARD (Dimmed Smoky Glass) ── */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="rounded-[2.5rem] bg-white border border-rose-200/80 p-8 sm:p-10 shadow-[0_4px_25px_rgba(244,63,94,0.04)] flex flex-col justify-between"
+            className="rounded-[28px] bg-white/[0.025] border border-white/[0.08] p-7 sm:p-10 flex flex-col justify-between text-start"
           >
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-black text-xs uppercase tracking-wider mb-8">
-                <XCircle className="w-4 h-4 text-rose-600" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/25 text-rose-300 font-extrabold text-[11px] uppercase tracking-wider mb-7">
+                <XCircle className="w-3.5 h-3.5 text-rose-400" />
                 <span>
                   {language === "ar"
                     ? "قبل الانضمام: كابوس العمل التقليدي"
@@ -153,7 +172,7 @@ export function TransformationSection() {
                 </span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-black text-slate-950 mb-6 tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-black text-zinc-200 mb-6 tracking-tight">
                 {language === "ar"
                   ? "تشتت، عمل يدوي مجهد، ونتائج غير مضمونة"
                   : language === "fr"
@@ -161,13 +180,13 @@ export function TransformationSection() {
                   : "Scattered, Manual & Unpredictable"}
               </h3>
 
-              <ul className="space-y-5">
+              <ul className="space-y-4">
                 {beforeItems.map((item, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-3.5 text-xs sm:text-sm text-slate-600 font-medium leading-relaxed"
+                    className="flex items-start gap-3 text-xs sm:text-sm text-zinc-400 font-medium leading-relaxed"
                   >
-                    <div className="w-5 h-5 rounded-full bg-rose-100 flex items-center justify-center shrink-0 mt-0.5 text-rose-600">
+                    <div className="w-5 h-5 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center shrink-0 mt-0.5 text-rose-400">
                       <XCircle className="w-3.5 h-3.5" />
                     </div>
                     <span>{item}</span>
@@ -176,72 +195,74 @@ export function TransformationSection() {
               </ul>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-slate-100 text-xs font-semibold text-rose-600 flex items-center gap-2">
-              <span>
-                {language === "ar"
-                  ? "النتيجة: إرهاق مستمر، عقود ضعيفة، وتخبط مالي دائم."
-                  : language === "fr"
-                  ? "Résultat : Épuisement, petits forfaits et instabilité financière."
-                  : "Result: Exhaustion, low retainers, constant feast or famine cycle."}
-              </span>
+            <div className="mt-8 pt-5 border-t border-white/[0.07] text-xs font-semibold text-rose-300/90">
+              {language === "ar"
+                ? "النتيجة: إرهاق مستمر، عقود ضعيفة، وتخبط مالي دائم."
+                : language === "fr"
+                ? "Résultat : Épuisement, petits forfaits et instabilité financière."
+                : "Result: Exhaustion, low retainers, constant feast or famine cycle."}
             </div>
           </motion.div>
 
-          {/* ── AFTER CARD (Eensell System) ── */}
+          {/* ── AFTER CARD (Signature Radiant Top-Rim Eensell Chassis) ── */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="relative rounded-[2.5rem] bg-white border-2 border-orange-500/40 p-8 sm:p-10 shadow-[0_12px_45px_rgba(249,115,22,0.12)] flex flex-col justify-between overflow-hidden"
+            className="relative rounded-[28px] p-[2.5px] bg-gradient-to-b from-[#FF6B4A] via-[#F97316]/55 to-white/[0.1] shadow-[0_-6px_45px_-12px_rgba(249,115,22,0.45),0_30px_80px_rgba(0,0,0,0.8)]"
           >
-            {/* Top decorative accent gradient line - Orange to Orangish-Yellow */}
-            <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-orange-600 via-amber-400 to-orange-500" />
+            <div className="relative h-full rounded-[25.5px] bg-[#0B0B10] p-7 sm:p-10 flex flex-col justify-between text-start overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 inset-x-0 h-48 bg-gradient-to-b from-orange-500/15 to-transparent blur-2xl"
+              />
 
-            <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-800 font-black text-xs uppercase tracking-wider mb-8 shadow-2xs">
-                <CheckCircle2 className="w-4 h-4 text-orange-600" />
-                <span>
+              <div className="relative z-10">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/15 border border-orange-500/35 text-orange-300 font-extrabold text-[11px] uppercase tracking-wider mb-7">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-orange-400" />
+                  <span>
+                    {language === "ar"
+                      ? "بعد الانضمام: محرك إينسيل الذكي المؤتمت"
+                      : language === "fr"
+                      ? "Après : Le Moteur Autonome Eensell"
+                      : "The Eensell Autonomous Engine"}
+                  </span>
+                </div>
+
+                <h3 className="text-xl sm:text-2xl font-black text-white mb-6 tracking-tight">
                   {language === "ar"
-                    ? "بعد الانضمام: محرك إينسيل الذكي المؤتمت"
+                    ? "نظام منظم، أتمتة كاملة، وعقود شهرية مجزية"
                     : language === "fr"
-                    ? "Après : Le Moteur Autonome Eensell"
-                    : "The Eensell Autonomous Engine"}
-                </span>
+                    ? "Fluide, Automatisé & Rémunérateur"
+                    : "Streamlined, Automated & Lucrative"}
+                </h3>
+
+                <ul className="space-y-4">
+                  {afterItems.map((item, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-3 text-xs sm:text-sm text-zinc-200 font-medium leading-relaxed"
+                    >
+                      <div className="w-5 h-5 rounded-full bg-orange-500/20 border border-orange-500/35 flex items-center justify-center shrink-0 mt-0.5 text-orange-400">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                      </div>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-black text-slate-950 mb-6 tracking-tight">
-                {language === "ar"
-                  ? "نظام منظم، أتمتة كاملة، وعقود شهرية مجزية"
-                  : language === "fr"
-                  ? "Fluide, Automatisé & Rémunérateur"
-                  : "Streamlined, Automated & Lucrative"}
-              </h3>
-
-              <ul className="space-y-5">
-                {afterItems.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-3.5 text-xs sm:text-sm text-slate-800 font-medium leading-relaxed"
-                  >
-                    <div className="w-5 h-5 rounded-full bg-orange-100 flex items-center justify-center shrink-0 mt-0.5 text-orange-700">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                    </div>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-slate-100 text-xs font-bold text-orange-700 flex items-center gap-2">
-              <span className="flex h-2 w-2 rounded-full bg-orange-500" />
-              <span>
-                {language === "ar"
-                  ? "النتيجة: عقود شهرية بين 15,000 و 30,000 درهم، عملاء من الطراز الرفيع، وعمل منظم."
-                  : language === "fr"
-                  ? "Résultat : Contrats de 15 000 à 30 000 MAD/mois, clients prestigieux et sérénité."
-                  : "Result: 15K–30K MAD monthly retainers, high-status clients, automated workflow."}
-              </span>
+              <div className="relative z-10 mt-8 pt-5 border-t border-white/[0.08] text-xs font-bold text-orange-300 flex items-center gap-2">
+                <span className="flex h-2 w-2 rounded-full bg-orange-400 animate-pulse shrink-0" />
+                <span>
+                  {language === "ar"
+                    ? "النتيجة: عقود شهرية بين 15,000 و 30,000 درهم، عملاء من الطراز الرفيع، وعمل منظم."
+                    : language === "fr"
+                    ? "Résultat : Contrats de 15 000 à 30 000 MAD/mois, clients prestigieux et sérénité."
+                    : "Result: 15K–30K MAD monthly retainers, high-status clients, automated workflow."}
+                </span>
+              </div>
             </div>
           </motion.div>
         </div>

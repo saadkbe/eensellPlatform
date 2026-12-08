@@ -601,3 +601,32 @@ html.dark[data-studio-vibe="midnight"] body {
     radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.16), transparent 68%),
     radial-gradient(ellipse 55% 40% at 85% 95%, rgba(14, 165, 233, 0.1), transparent 60%);
 }
+
+/* ── $10K Hero Architectural Motion Primitives ── */
+@keyframes hero-beam-spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.animate-hero-beam {
+  animation: hero-beam-spin 8s linear infinite;
+}
+
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.animate-eq-1 { animation: eq-bounce 1.1s ease-in-out infinite; }
+.animate-eq-2 { animation: eq-bounce 0.85s ease-in-out 0.15s infinite; }
+.animate-eq-3 { animation: eq-bounce 1.25s ease-in-out 0.3s infinite; }
+.animate-eq-4 { animation: eq-bounce 0.95s ease-in-out 0.45s infinite; }
+
+@keyframes aurora-drift {
+  0%, 100% { transform: translate(-50%, 0) scale(1); opacity: 0.75; }
+  50% { transform: translate(-48%, 14px) scale(1.06); opacity: 1; }
+}
+
+.animate-aurora-drift {
+  animation: aurora-drift 10s ease-in-out infinite;
+}
