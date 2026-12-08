@@ -280,7 +280,7 @@ export function HeroSection() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/30 to-transparent"
               />
-              <span className="relative z-10 drop-shadow-xs">{t("hero_cta_short")}</span>
+              <span className="relative z-10 drop-shadow-xs">{t("hero_cta_top")}</span>
               <ChevronRight
                 className={`relative z-10 w-4 h-4 stroke-[3] transition-transform duration-200 ${
                   isRTL
