@@ -238,21 +238,21 @@ export function TransformationSection() {
           ))}
         </div>
 
-        {/* ── ULTRA-CLEAN 5-ROW COMPARISON MATRIX ── */}
+        {/* ── ULTRA-CLEAN 5-ROW WHITE COMPARISON MATRIX ── */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="relative rounded-[28px] p-[1.5px] bg-gradient-to-b from-[#FF6B4A]/70 via-white/[0.12] to-white/[0.05] shadow-[0_28px_80px_-20px_rgba(0,0,0,0.85)]"
+          className="relative rounded-[28px] p-[2px] bg-gradient-to-b from-[#FF6B4A] via-orange-400/50 to-white/20 shadow-[0_32px_90px_-18px_rgba(0,0,0,0.9)]"
         >
-          <div className="rounded-[26.5px] bg-gradient-to-b from-[#111119] via-[#0B0B11] to-[#08080D] overflow-hidden">
+          <div className="rounded-[26px] bg-white text-zinc-950 overflow-hidden">
             {/* Desktop Column Header */}
-            <div className="hidden md:grid grid-cols-12 items-center px-6 py-4 bg-white/[0.025] border-b border-white/[0.07] text-[11px] font-extrabold uppercase tracking-wider">
+            <div className="hidden md:grid grid-cols-12 items-center px-6 py-4 bg-zinc-50 border-b border-zinc-200/85 text-[11px] font-extrabold uppercase tracking-wider">
               <div className="col-span-3 text-zinc-500 text-start">
                 {language === "ar" ? "المجال" : language === "fr" ? "Étape" : "Area"}
               </div>
-              <div className="col-span-4 text-rose-400/90 flex items-center gap-1.5">
+              <div className="col-span-4 text-rose-600 flex items-center gap-1.5">
                 <X className="w-3.5 h-3.5" />
                 <span>
                   {language === "ar"
@@ -262,8 +262,8 @@ export function TransformationSection() {
                     : "Without Eensell"}
                 </span>
               </div>
-              <div className="col-span-5 text-orange-300 flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-orange-400" />
+              <div className="col-span-5 text-orange-600 flex items-center gap-1.5">
+                <Check className="w-3.5 h-3.5 text-orange-500 stroke-[2.8]" />
                 <span>
                   {language === "ar"
                     ? "مع نظام إينسيل"
@@ -275,40 +275,40 @@ export function TransformationSection() {
             </div>
 
             {/* 5 Scannable Rows */}
-            <div className="divide-y divide-white/[0.06]">
+            <div className="divide-y divide-zinc-100">
               {rows.map((row, idx) => {
                 const Icon = row.icon;
                 return (
                   <div
                     key={idx}
-                    className="grid grid-cols-1 md:grid-cols-12 items-center gap-3 md:gap-4 px-5 sm:px-6 py-4 sm:py-4.5 hover:bg-white/[0.02] transition-colors"
+                    className="grid grid-cols-1 md:grid-cols-12 items-center gap-3 md:gap-4 px-5 sm:px-6 py-4 sm:py-4.5 hover:bg-zinc-50/70 transition-colors"
                   >
                     {/* Topic */}
                     <div className="md:col-span-3 flex items-center gap-2.5 text-start">
-                      <div className="w-8 h-8 rounded-xl bg-white/[0.05] border border-white/[0.09] flex items-center justify-center text-orange-400 shrink-0">
+                      <div className="w-8.5 h-8.5 rounded-xl bg-orange-50 border border-orange-200/80 flex items-center justify-center text-orange-600 shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
-                      <span className="text-xs sm:text-[13.5px] font-black text-white">
+                      <span className="text-xs sm:text-[13.5px] font-black text-zinc-950">
                         {row.topic}
                       </span>
                     </div>
 
                     {/* Before (Muted Rose) */}
-                    <div className="md:col-span-4 flex items-center gap-2.5 rounded-xl bg-rose-500/[0.05] border border-rose-500/15 px-3.5 py-2.5 text-start">
-                      <span className="w-4.5 h-4.5 rounded-full bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0">
+                    <div className="md:col-span-4 flex items-center gap-2.5 rounded-xl bg-rose-50/70 border border-rose-200/70 px-3.5 py-2.5 text-start">
+                      <span className="w-4.5 h-4.5 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
                         <X className="w-3 h-3 stroke-[2.8]" />
                       </span>
-                      <span className="text-xs sm:text-[13px] text-zinc-400 font-medium leading-snug">
+                      <span className="text-xs sm:text-[13px] text-zinc-600 font-medium leading-snug">
                         {row.before}
                       </span>
                     </div>
 
-                    {/* After (Luminous Orange) */}
-                    <div className="md:col-span-5 flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-orange-500/[0.12] to-amber-500/[0.05] border border-orange-500/30 px-3.5 py-2.5 text-start">
-                      <span className="w-4.5 h-4.5 rounded-full bg-orange-500 text-white flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(249,115,22,0.6)]">
+                    {/* After (Crisp Orange Highlight) */}
+                    <div className="md:col-span-5 flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-orange-50 via-amber-50/70 to-orange-50/40 border border-orange-200/90 px-3.5 py-2.5 text-start shadow-[0_2px_10px_-4px_rgba(249,115,22,0.16)]">
+                      <span className="w-4.5 h-4.5 rounded-full bg-gradient-to-br from-orange-500 to-amber-500 text-white flex items-center justify-center shrink-0 shadow-[0_2px_8px_rgba(249,115,22,0.45)]">
                         <Check className="w-3 h-3 stroke-[3]" />
                       </span>
-                      <span className="text-xs sm:text-[13px] text-white font-bold leading-snug">
+                      <span className="text-xs sm:text-[13px] text-zinc-950 font-bold leading-snug">
                         {row.after}
                       </span>
                     </div>
@@ -318,9 +318,9 @@ export function TransformationSection() {
             </div>
 
             {/* Bottom Summary Strip */}
-            <div className="px-5 sm:px-6 py-4 bg-gradient-to-r from-orange-500/[0.1] via-amber-500/[0.05] to-transparent border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-xs sm:text-[13px] font-bold text-orange-200 text-center sm:text-start">
-                <span className="w-2 h-2 rounded-full bg-orange-400 animate-pulse shrink-0" />
+            <div className="px-5 sm:px-6 py-4 bg-zinc-50 border-t border-zinc-200/85 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs sm:text-[13px] font-bold text-zinc-900 text-center sm:text-start">
+                <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse shrink-0" />
                 <span>
                   {language === "ar"
                     ? "النتيجة: نظام جاهز يوصلك لعقود 15,000 – 30,000 درهم/شهر."
@@ -331,7 +331,7 @@ export function TransformationSection() {
               </div>
 
               <Link href="/sign-up" className="shrink-0 group">
-                <span className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-white hover:bg-zinc-100 text-zinc-950 text-xs font-black transition-all">
+                <span className="inline-flex items-center gap-1.5 h-9 px-4.5 rounded-full bg-gradient-to-r from-[#FF8A5B] via-[#F97316] to-[#FFB347] text-white text-xs font-black shadow-[0_6px_20px_-4px_rgba(249,115,22,0.55)] hover:brightness-110 hover:-translate-y-0.5 transition-all">
                   <span>
                     {language === "ar"
                       ? "انضم للمجتمع الخاص"
