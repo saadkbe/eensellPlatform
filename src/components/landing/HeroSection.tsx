@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
@@ -126,18 +126,9 @@ function DiscordWinCard({
 export function HeroSection() {
   const { dir, t, isRTL } = useLanguage();
   const [hasStarted, setHasStarted] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   const handlePlayVsl = () => {
     setHasStarted(true);
-    const video = videoRef.current;
-    if (video) {
-      video.muted = false;
-      video.volume = 1;
-      video.play().catch(() => {
-        // Fallback if browser requires clicking native video controls directly
-      });
-    }
   };
 
   const vslChecks = [
@@ -392,15 +383,16 @@ export function HeroSection() {
             <div className="relative rounded-[21px] sm:rounded-[28px] overflow-hidden bg-[#09090D]">
               {/* 16:9 VSL Viewport */}
               <div className="relative aspect-video w-full bg-black overflow-hidden group">
-                <video
-                  ref={videoRef}
-                  src="/landingpagevideo.mp4"
-                  poster="/vsl_poster.jpg"
-                  controls={hasStarted}
-                  playsInline
-                  preload="metadata"
-                  className="w-full h-full object-contain bg-black"
-                />
+                {hasStarted && (
+                  <iframe
+                    src="https://player.mediadelivery.net/embed/832295/7090dbde-2043-44b7-993f-c6ea5c13594e?autoplay=true&loop=false&muted=false&preload=true&responsive=true"
+                    loading="lazy"
+                    title="Saad Kaabouche — Eensell University VSL"
+                    className="border-0 absolute inset-0 w-full h-full"
+                    allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;"
+                    allowFullScreen
+                  />
+                )}
 
                 {/* Clean Editorial Poster Overlay */}
                 <AnimatePresence>
@@ -422,7 +414,7 @@ export function HeroSection() {
                       className="absolute inset-0 w-full h-full cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-400"
                     >
                       <Image
-                        src="/images/VSL THUMB.jpg"
+                        src="/VSLTHUMB.jpeg"
                         alt="Saad Kaabouche — Eensell University VSL"
                         fill
                         priority
