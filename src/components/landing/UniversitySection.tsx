@@ -180,8 +180,8 @@ export function UniversitySection() {
           : "60-Day Implementation Challenge",
       desc:
         language === "ar"
-          ? "خطة عمل يومية محددة تأخذك خطوة بخطوة من الصفر حتى توقيع أول عقد B2B مدفوع في المغرب خلال 60 يوماً."
-          : "A daily execution roadmap taking you from zero to landing your first paid Moroccan B2B retainer within 60 days.",
+          ? "خطة عمل يومية محددة تأخذك خطوة بخطوة من الصفر حتى توقيع أول عقد مدفوع مع شركة في المغرب خلال 60 يوماً."
+          : "A daily execution roadmap taking you from zero to landing your first paid Moroccan business client within 60 days.",
       badge: language === "ar" ? "التحدي العملي" : "CHALLENGE",
     },
     {

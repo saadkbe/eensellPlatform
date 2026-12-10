@@ -294,6 +294,17 @@
     animation-play-state: paused;
   }
 
+  /* Infinite Linear Stack Logos Marquee */
+  .stack-marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: marquee-courses 34s linear infinite;
+  }
+  .stack-marquee-track:hover {
+    animation-play-state: paused;
+  }
+
   /* Success glow for pending page icon */
   .glow-success {
     box-shadow: 0 0 30px rgba(16, 185, 129, 0.15), 0 0 60px rgba(16, 185, 129, 0.08);

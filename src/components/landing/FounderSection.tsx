@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Sparkles, Flame, ArrowRight, BadgeCheck } from "lucide-react";
@@ -75,15 +74,19 @@ export function FounderSection() {
               className="pointer-events-none absolute -inset-4 rounded-[36px] bg-gradient-to-tr from-orange-500/20 via-amber-400/12 to-transparent blur-2xl"
             />
 
-            {/* Signature Radiant Top-Rim Obsidian Portrait Bezel */}
-            <div className="relative rounded-[28px] p-[2.5px] bg-gradient-to-b from-[#FF6B4A] via-[#F97316]/50 to-zinc-900 shadow-[0_32px_80px_-20px_rgba(9,9,11,0.32)] group">
-              <div className="relative aspect-[4/5] w-full rounded-[25.5px] overflow-hidden bg-[#09090D]">
-                <Image
-                  src="/self-portrait-founder.webp"
-                  alt="Saad Kaabouche - Founder of Eensell"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 480px"
-                  className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
+            {/* Signature Radiant Top-Rim Obsidian 9:16 Video Bezel */}
+            <div className="relative max-w-[360px] sm:max-w-[390px] mx-auto rounded-[28px] p-[2.5px] bg-gradient-to-b from-[#FF6B4A] via-[#F97316]/50 to-zinc-900 shadow-[0_32px_80px_-20px_rgba(9,9,11,0.32)] group">
+              <div className="relative aspect-[9/16] w-full rounded-[25.5px] overflow-hidden bg-[#09090D]">
+                <video
+                  src="/selfvid.MOV"
+                  poster="/self-portrait-founder.webp"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label="Saad Kaabouche - Founder of Eensell"
+                  className="w-full h-full object-cover object-center"
                 />
 
                 {/* Editorial vignette for clean HUD readability */}

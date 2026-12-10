@@ -12,8 +12,10 @@ import {
   ShieldCheck,
   Volume2,
   ArrowRight,
+  Lock,
 } from "lucide-react";
 import { useLanguage } from "@/components/landing/LanguageProvider";
+import { StackLogoMarquee } from "@/components/landing/StackLogoMarquee";
 
 const MEMBER_AVATARS = [
   { initial: "Y", bg: "from-orange-500 to-amber-600" },
@@ -55,7 +57,7 @@ const LEFT_DISCORD_WINS = [
 
 const RIGHT_DISCORD_WINS = [
   {
-    name: "omar_b2b",
+    name: "omar.agency",
     color: "text-orange-400",
     time: "Yesterday at 8:20 PM",
     text: "In total made 28,000 MAD this month with 2 local clients",
@@ -266,11 +268,12 @@ export function HeroSection() {
           />
 
           <Link href="/sign-up" className="relative block">
-            <span className="relative inline-flex items-center justify-center gap-2 h-12 sm:h-[52px] px-8 sm:px-11 rounded-full bg-gradient-to-r from-[#FF8A5B] via-[#F97316] to-[#FFB347] text-white text-sm sm:text-[15px] font-black tracking-tight border border-white/40 shadow-[0_0_32px_rgba(249,115,22,0.65),inset_0_1px_14px_rgba(255,255,255,0.45)] hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 overflow-hidden">
+            <span className="relative inline-flex items-center justify-center gap-2.5 h-12 sm:h-[54px] px-7 sm:px-10 rounded-full bg-gradient-to-r from-[#FF8A5B] via-[#F97316] to-[#FFB347] text-white text-sm sm:text-[15px] font-black tracking-tight border border-white/40 shadow-[0_0_32px_rgba(249,115,22,0.65),inset_0_1px_14px_rgba(255,255,255,0.45)] hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 overflow-hidden">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/30 to-transparent"
               />
+              <Lock className="relative z-10 w-3.5 h-3.5 stroke-[2.6] opacity-95 shrink-0" />
               <span className="relative z-10 drop-shadow-xs">{t("hero_cta_top")}</span>
               <ChevronRight
                 className={`relative z-10 w-4 h-4 stroke-[3] transition-transform duration-200 ${
@@ -469,28 +472,40 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* 7. Fast-Action CTA Button Under the VSL */}
+        {/* 7. Private-Circle CTA Button Under the VSL */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
           className="mt-8 sm:mt-10 flex flex-col items-center text-center w-full"
         >
-          <Link href="/sign-up" className="w-full sm:w-auto group">
-            <span className="relative inline-flex w-full sm:w-auto items-center justify-center gap-3 h-13 sm:h-14 px-7 sm:px-9 rounded-full bg-white hover:bg-zinc-100 text-zinc-950 text-sm sm:text-[15px] font-black tracking-tight shadow-[0_14px_45px_-10px_rgba(255,255,255,0.22),0_0_0_1px_rgba(255,255,255,0.18)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
-              <span>{t("hero_cta_short")}</span>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-orange-500 text-white text-xs font-black tabular-nums">
-                {t("hero_cta_price")}
+          <div className="relative group w-full sm:w-auto">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-1 rounded-full bg-gradient-to-r from-orange-500/40 via-amber-400/30 to-orange-500/40 opacity-60 blur-xl group-hover:opacity-95 transition-opacity duration-300"
+            />
+            <Link href="/sign-up" className="relative block w-full sm:w-auto">
+              <span className="relative inline-flex w-full sm:w-auto items-center justify-center gap-3 h-13 sm:h-14 px-7 sm:px-9 rounded-full bg-white hover:bg-zinc-100 text-zinc-950 text-sm sm:text-[15px] font-black tracking-tight shadow-[0_14px_45px_-10px_rgba(255,255,255,0.25),0_0_0_1px_rgba(255,255,255,0.2)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
+                <Lock className="w-3.5 h-3.5 text-orange-600 stroke-[2.6] shrink-0" />
+                <span>{t("hero_cta_short")}</span>
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-black tabular-nums shadow-xs">
+                  {t("hero_cta_price")}
+                </span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180 transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
               </span>
-              <ArrowRight className="w-4 h-4 rtl:rotate-180 transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
-            </span>
-          </Link>
+            </Link>
+          </div>
 
           <p className="mt-3.5 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-zinc-400">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             <span>{t("vsl_guarantee_pill")}</span>
           </p>
         </motion.div>
+      </div>
+
+      {/* 8. Infinite Horizontal Stack Logos Marquee Below Hero CTA */}
+      <div className="relative z-10 w-full">
+        <StackLogoMarquee />
       </div>
     </section>
   );
