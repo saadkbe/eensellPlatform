@@ -75,9 +75,9 @@ export function TopBar({ isPro = false }: { isPro?: boolean }) {
       : path.charAt(0).toUpperCase() + path.slice(1).replace(/-/g, ' ');
 
     return (
-      <div key={path} className="flex items-center text-sm">
-        {index > 0 && <ChevronRight className="w-4 h-4 mx-2 text-muted-foreground shrink-0" />}
-        <span className={`truncate max-w-[150px] sm:max-w-none ${isLast ? "text-foreground font-semibold" : "text-muted-foreground"}`}>
+      <div key={path} className="inline-flex items-center text-sm whitespace-nowrap shrink-0">
+        {index > 0 && <ChevronRight className="w-3.5 h-3.5 mx-1.5 text-muted-foreground/70 shrink-0 rtl:rotate-180" />}
+        <span className={isLast ? "text-foreground font-semibold" : "text-muted-foreground font-medium"}>
           {title}
         </span>
       </div>
@@ -91,16 +91,24 @@ export function TopBar({ isPro = false }: { isPro?: boolean }) {
         onClose={() => setProModalOpen(false)}
       />
 
-      <div className="flex items-center gap-2.5 min-w-0">
-        <Link href="/dashboard" className="flex items-center shrink-0 pr-1">
+      <div className="flex items-center gap-3 min-w-0 shrink-0">
+        <Link href="/dashboard" className="flex lg:hidden items-center shrink-0">
           <img
-            src="/logo2.png"
+            src="/logo2-cropped-black.webp"
             alt="Eensell"
-            className="h-8 sm:h-9 w-auto object-contain brightness-0 dark:invert"
+            className="h-6 sm:h-7 w-auto object-contain dark:brightness-0 dark:invert"
           />
         </Link>
-        <div className="min-w-0 hidden sm:block">
-          {breadcrumbs.length > 0 ? breadcrumbs : <span className="text-foreground font-bold text-base sm:text-2xl tracking-tight truncate block">{t("topbar_home")}</span>}
+        <div className="hidden sm:flex items-center min-w-0">
+          {breadcrumbs.length > 0 ? (
+            <nav aria-label="Breadcrumb" className="flex items-center">
+              {breadcrumbs}
+            </nav>
+          ) : (
+            <span className="text-foreground font-bold text-base sm:text-lg tracking-tight whitespace-nowrap">
+              {t("topbar_home")}
+            </span>
+          )}
         </div>
       </div>
       
@@ -175,21 +183,17 @@ export function TopBar({ isPro = false }: { isPro?: boolean }) {
         </div>
         
         {currentDate && (
-          <div className="hidden sm:flex items-center gap-2.5 text-sm font-medium text-muted-foreground bg-muted/50 px-4 py-2.5 rounded-full border border-border shadow-sm">
-            <Calendar className="w-4 h-4" />
+          <div className="hidden 2xl:flex items-center gap-2 text-xs font-medium text-muted-foreground bg-muted/50 px-3.5 h-10 rounded-full border border-border shadow-sm whitespace-nowrap shrink-0">
+            <Calendar className="w-3.5 h-3.5 shrink-0" />
             <span>{currentDate}</span>
           </div>
         )}
 
-        <Link href="/dashboard/community" className="hidden sm:flex items-center justify-center text-muted-foreground hover:text-foreground h-11 w-11 rounded-full bg-muted/50 border border-border transition-colors shadow-sm">
-          <HelpCircle className="w-5 h-5" />
+        <Link href="/dashboard/community" className="hidden xl:flex items-center justify-center text-muted-foreground hover:text-foreground h-10 w-10 rounded-full bg-muted/50 border border-border transition-colors shadow-sm shrink-0">
+          <MessageSquare className="w-4.5 h-4.5" />
         </Link>
 
-        <Link href="/dashboard/community" className="hidden sm:flex items-center justify-center text-muted-foreground hover:text-foreground h-11 w-11 rounded-full bg-muted/50 border border-border transition-colors shadow-sm">
-          <MessageSquare className="w-5 h-5" />
-        </Link>
-
-        <div id="tour-topbar-notifications" className="hidden sm:block">
+        <div id="tour-topbar-notifications" className="hidden sm:block shrink-0">
           <NotificationBell />
         </div>
       </div>
