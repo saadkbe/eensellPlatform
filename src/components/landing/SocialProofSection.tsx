@@ -183,13 +183,8 @@ export function SocialProofSection() {
         <div className="absolute right-0 top-0 bottom-0 w-20 md:w-40 bg-gradient-to-l from-[#050508] via-[#050508]/80 to-transparent z-20 pointer-events-none" />
 
         <div className="[direction:ltr]">
-          <motion.div
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ repeat: Infinity, ease: "linear", duration: 60 }}
-            style={{ willChange: "transform" }}
-            className="flex w-max hover:[animation-play-state:paused]"
-          >
-            {[...testimonials, ...testimonials, ...testimonials, ...testimonials].map(
+          <div className="testimonials-marquee-track">
+            {[...testimonials, ...testimonials].map(
               (test, idx) => (
                 <div
                   key={idx}
@@ -242,7 +237,7 @@ export function SocialProofSection() {
                 </div>
               )
             )}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

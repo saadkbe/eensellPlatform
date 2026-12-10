@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Sparkles, ArrowRight } from "lucide-react";
@@ -47,15 +47,35 @@ function BlueVerifiedBadge({ className = "w-4 h-4" }: { className?: string }) {
 
 export function FounderSection() {
   const { dir, t, isRTL, language } = useLanguage();
+  const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+
+  // Lazy-load the 6MB founder video only when approaching viewport so initial page load stays fast
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldLoadVideo(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "350px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
+    if (shouldLoadVideo && video) {
       video.muted = true;
+      video.load();
       video.play().catch(() => {});
     }
-  }, []);
+  }, [shouldLoadVideo]);
 
   const ctaLabel =
     language === "ar"
@@ -89,6 +109,7 @@ export function FounderSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="founder"
       dir={dir}
       className="relative py-22 sm:py-32 bg-[#FAFAFB] text-zinc-950 overflow-hidden"
@@ -128,11 +149,11 @@ export function FounderSection() {
                 <video
                   ref={videoRef}
                   poster="/herovideobackground_frame0.jpg"
-                  autoPlay
+                  autoPlay={shouldLoadVideo}
                   loop
                   muted
                   playsInline
-                  preload="auto"
+                  preload={shouldLoadVideo ? "auto" : "none"}
                   onCanPlay={(e) => {
                     const v = e.currentTarget;
                     v.muted = true;
@@ -141,8 +162,12 @@ export function FounderSection() {
                   aria-label="Saad Kaabouche - Founder of Eensell"
                   className="absolute inset-0 w-full h-full object-cover object-center"
                 >
-                  <source src="/selfvid.mp4" type="video/mp4" />
-                  <source src="/herovideobackground.mp4" type="video/mp4" />
+                  {shouldLoadVideo && (
+                    <>
+                      <source src="/selfvid.mp4" type="video/mp4" />
+                      <source src="/herovideobackground.mp4" type="video/mp4" />
+                    </>
+                  )}
                 </video>
 
                 {/* Editorial vignette for clean HUD readability */}

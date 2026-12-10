@@ -282,18 +282,29 @@ export function LessonViewer({
     });
   };
 
-  // Helper to convert standard YouTube/Vimeo URLs to embed URLs
+  // Helper to convert standard YouTube/Vimeo/Bunny URLs (or raw iframe HTML) to embed URLs
   const getEmbedUrl = (url: string | null) => {
     if (!url) return null;
     try {
-      const vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-zA-Z0-9]+))?/);
+      let cleanUrl = url.trim();
+      // If an entire <iframe> HTML snippet was saved, extract the src attribute
+      const iframeSrcMatch = cleanUrl.match(/src=["']([^"']+)["']/i);
+      if (iframeSrcMatch && iframeSrcMatch[1]) {
+        cleanUrl = iframeSrcMatch[1];
+      }
+
+      if (cleanUrl.includes("player.mediadelivery.net/embed/")) {
+        return cleanUrl;
+      }
+
+      const vimeoMatch = cleanUrl.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-zA-Z0-9]+))?/);
       if (vimeoMatch && vimeoMatch[1]) {
         let embedUrl = `https://player.vimeo.com/video/${vimeoMatch[1]}`;
         if (vimeoMatch[2]) {
           embedUrl += `?h=${vimeoMatch[2]}`;
         } else {
           try {
-            const urlObj = new URL(url.startsWith("http") ? url : `https://${url}`);
+            const urlObj = new URL(cleanUrl.startsWith("http") ? cleanUrl : `https://${cleanUrl}`);
             if (urlObj.searchParams.has("h")) {
               embedUrl += `?h=${urlObj.searchParams.get("h")}`;
             }
@@ -304,12 +315,12 @@ export function LessonViewer({
         return embedUrl;
       }
 
-      const ytMatch = url.match(
+      const ytMatch = cleanUrl.match(
         /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/
       );
       if (ytMatch && ytMatch[1]) return `https://www.youtube.com/embed/${ytMatch[1]}`;
 
-      return url;
+      return cleanUrl;
     } catch {
       return url;
     }
@@ -475,8 +486,9 @@ export function LessonViewer({
                 <div className="relative w-full rounded-2xl overflow-hidden bg-black border border-white/10 shadow-2xl aspect-video ring-1 ring-white/10">
                   <iframe
                     src={embedUrl}
-                    className="absolute inset-0 w-full h-full"
-                    allow="autoplay; fullscreen; picture-in-picture"
+                    loading="lazy"
+                    className="border-0 absolute inset-0 w-full h-full"
+                    allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;"
                     allowFullScreen
                     title={lesson.title}
                   />

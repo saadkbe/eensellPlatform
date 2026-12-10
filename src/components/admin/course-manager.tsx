@@ -63,6 +63,7 @@ export type Module = {
 
 function getVideoProvider(url: string | null) {
   if (!url) return null;
+  if (url.includes("mediadelivery.net")) return { name: "Bunny Stream", color: "text-orange-400 bg-orange-500/10 border-orange-500/20" };
   if (url.includes("youtube.com") || url.includes("youtu.be")) return { name: "YouTube", color: "text-red-400 bg-red-500/10 border-red-500/20" };
   if (url.includes("vimeo.com")) return { name: "Vimeo", color: "text-sky-400 bg-sky-500/10 border-sky-500/20" };
   if (url.includes("loom.com")) return { name: "Loom", color: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20" };

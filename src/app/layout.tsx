@@ -23,6 +23,7 @@ const caveat = Caveat({
   subsets: ["latin"],
   variable: "--font-handwritten",
   display: "swap",
+  preload: false,
 });
 
 const arefRuqaa = Aref_Ruqaa({
@@ -30,6 +31,7 @@ const arefRuqaa = Aref_Ruqaa({
   weight: ["400", "700"],
   variable: "--font-arabic-hand",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -149,6 +151,8 @@ export default function RootLayout({
     >
       <html lang="en" className="scroll-smooth" suppressHydrationWarning>
         <head>
+          <link rel="preconnect" href="https://player.mediadelivery.net" />
+          <link rel="dns-prefetch" href="https://player.mediadelivery.net" />
           <link rel="preconnect" href="https://flagcdn.com" />
           <link rel="dns-prefetch" href="https://flagcdn.com" />
           <StructuredData />

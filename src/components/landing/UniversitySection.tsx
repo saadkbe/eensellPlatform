@@ -93,11 +93,9 @@ export function UniversitySection() {
     },
   ];
 
-  const displayCourses = [...courses, ...courses];
-
   const renderCourseCards = (trackPrefix: string) => (
     <div className="flex shrink-0 items-stretch gap-5 sm:gap-6 pr-5 sm:pr-6">
-      {displayCourses.map((course, idx) => (
+      {courses.map((course, idx) => (
         <div
           key={`${trackPrefix}-${idx}`}
           dir={dir}

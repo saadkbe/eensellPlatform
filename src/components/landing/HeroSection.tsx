@@ -421,6 +421,7 @@ export function HeroSection() {
                         alt="Saad Kaabouche — Eensell University VSL"
                         fill
                         priority
+                        quality={80}
                         sizes="(max-width: 1024px) 100vw, 896px"
                         className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                       />
