@@ -97,67 +97,81 @@ export function MotivationSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1, duration: 0.6 }}
-            className="relative w-full max-w-3xl rounded-[28px] bg-white border border-zinc-200/90 p-7 sm:p-11 shadow-[0_24px_70px_-20px_rgba(9,9,11,0.1)] text-start space-y-6"
+            className="relative w-full max-w-3xl rounded-[30px] p-[1.5px] bg-gradient-to-b from-orange-300/60 via-zinc-200/80 to-zinc-200/50 shadow-[0_28px_80px_-20px_rgba(9,9,11,0.12)]"
           >
-            <p className="text-sm sm:text-base md:text-[17px] text-zinc-600 font-medium leading-relaxed">
-              {language === "ar"
-                ? "كل تحول تكنولوجي كبير يفتح نافذة زمنية مدتها 18 شهراً تتساوى فيها الفرص للجميع. الشركات التي تتردد ستتراجع، بينما الشباب الذين يسبقون بتعلم الأتمتة يسيطرون على السوق المحلي بالكامل."
-                : language === "fr"
-                ? "Chaque tournant technologique ouvre une fenêtre de 18 mois où les cartes sont redistribuées. Les entreprises hésitantes perdent du terrain, tandis que les fondateurs qui maîtrisent l'automatisation s'emparent du marché local."
-                : "Every major shift in business creates a brief 18-month window where the playing field is completely leveled. The businesses that hesitate get left behind, while those who adopt automation early capture the entire local market."}
-            </p>
-
-            {/* High-Contrast Dark Obsidian Pull-Quote */}
-            <div className="relative p-5 sm:p-6 rounded-2xl bg-[#09090D] text-white font-bold text-sm sm:text-base leading-relaxed border border-zinc-800 shadow-lg overflow-hidden">
+            <div className="relative rounded-[28.5px] bg-white p-7 sm:p-11 text-start space-y-6 overflow-hidden">
               <span
                 aria-hidden="true"
-                className="absolute inset-y-0 ltr:left-0 rtl:right-0 w-1 bg-gradient-to-b from-orange-400 via-amber-400 to-orange-600"
+                className="pointer-events-none absolute top-0 inset-x-12 h-px bg-gradient-to-r from-transparent via-orange-400/70 to-transparent"
               />
-              {language === "ar"
-                ? "«في المغرب حالياً، الأطباء والمحامون وشركات العقار وكراء السيارات يملكون ميزانيات جاهزة — لكن ليس لديهم أي وقت للرد على مئات الرسائل. نظام واتساب ذكي واحد يحل أكبر مشكلة تؤرقهم.»"
-                : language === "fr"
-                ? "« Au Maroc aujourd'hui, les médecins, avocats, agences et commerces ont du budget — mais zéro temps pour traiter les leads. Un seul système WhatsApp autonome résout leur plus gros point de douleur. »"
-                : "“In Morocco right now, doctors, lawyers, auto dealers, and real estate developers have budget — but zero time to answer leads. A single automated WhatsApp and Email system solves their #1 pain point.”"}
-            </div>
+              <p className="text-sm sm:text-base md:text-[17px] text-zinc-600 font-medium leading-relaxed">
+                {language === "ar"
+                  ? "كل تحول تكنولوجي كبير يفتح نافذة زمنية مدتها 18 شهراً تتساوى فيها الفرص للجميع. الشركات التي تتردد ستتراجع، بينما الشباب الذين يسبقون بتعلم الأتمتة يسيطرون على السوق المحلي بالكامل."
+                  : language === "fr"
+                  ? "Chaque tournant technologique ouvre une fenêtre de 18 mois où les cartes sont redistribuées. Les entreprises hésitantes perdent du terrain, tandis que les fondateurs qui maîtrisent l'automatisation s'emparent du marché local."
+                  : "Every major shift in business creates a brief 18-month window where the playing field is completely leveled. The businesses that hesitate get left behind, while those who adopt automation early capture the entire local market."}
+              </p>
 
-            <p className="text-sm sm:text-base text-zinc-600 font-medium leading-relaxed">
-              {language === "ar"
-                ? "لست بحاجة لأن تكون مبرمجاً، ولست بحاجة لرأس مال كبير. تحتاج فقط إلى الأدوات الصحيحة الموحدة، نصوص التواصل المجربة بالدارجة، والانضباط لتنفيذ خطة الـ 60 يوماً."
-                : language === "fr"
-                ? "Vous n'avez pas besoin de savoir coder ni de lever des fonds. Vous avez simplement besoin des bons outils intégrés, de scripts prouvés en Darija et de la discipline d'exécuter pendant 60 jours."
-                : "You do not need to be a programmer. You do not need to raise venture capital. You simply need the proven workspace tools, the localized Darija scripts, and the discipline to execute for 60 days."}
-            </p>
-
-            <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-zinc-100">
-              <div className="flex items-center gap-2 text-xs font-semibold text-zinc-500">
-                <span className="flex h-2 w-2 rounded-full bg-orange-500 animate-pulse" />
-                <span>
-                  {language === "ar"
-                    ? "+1,370 مؤسس ورائد أعمال مغربي في مجتمعنا"
-                    : language === "fr"
-                    ? "1 370+ fondateurs marocains dans notre réseau"
-                    : "1,370+ Moroccan founders in our network"}
-                </span>
+              {/* High-Contrast Dark Obsidian Pull-Quote Card */}
+              <div className="relative rounded-[22px] p-[1.5px] bg-gradient-to-br from-orange-500/55 via-zinc-800 to-zinc-900 shadow-[0_20px_50px_-15px_rgba(9,9,11,0.3)]">
+                <div className="relative p-5.5 sm:p-6.5 rounded-[20.5px] bg-gradient-to-br from-[#13131D] via-[#0A0A10] to-[#08080D] text-white font-bold text-sm sm:text-[15.5px] leading-relaxed overflow-hidden">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-orange-500/20 blur-3xl"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-4 ltr:left-0 rtl:right-0 w-1 rounded-full bg-gradient-to-b from-orange-400 via-amber-400 to-orange-600"
+                  />
+                  <span className="relative z-10">
+                    {language === "ar"
+                      ? "«في المغرب حالياً، الأطباء والمحامون وشركات العقار وكراء السيارات يملكون ميزانيات جاهزة — لكن ليس لديهم أي وقت للرد على مئات الرسائل. نظام واتساب ذكي واحد يحل أكبر مشكلة تؤرقهم.»"
+                      : language === "fr"
+                      ? "« Au Maroc aujourd'hui, les médecins, avocats, agences et commerces ont du budget — mais zéro temps pour traiter les leads. Un seul système WhatsApp autonome résout leur plus gros point de douleur. »"
+                      : "“In Morocco right now, doctors, lawyers, auto dealers, and real estate developers have budget — but zero time to answer leads. A single automated WhatsApp and Email system solves their #1 pain point.”"}
+                  </span>
+                </div>
               </div>
 
-              <Link href="/sign-up" className="group">
-                <span className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold shadow-md hover:-translate-y-0.5 transition-all">
+              <p className="text-sm sm:text-base text-zinc-600 font-medium leading-relaxed">
+                {language === "ar"
+                  ? "لست بحاجة لأن تكون مبرمجاً، ولست بحاجة لرأس مال كبير. تحتاج فقط إلى الأدوات الصحيحة الموحدة، نصوص التواصل المجربة بالدارجة، والانضباط لتنفيذ خطة الـ 60 يوماً."
+                  : language === "fr"
+                  ? "Vous n'avez pas besoin de savoir coder ni de lever des fonds. Vous avez simplement besoin des bons outils intégrés, de scripts prouvés en Darija et de la discipline d'exécuter pendant 60 jours."
+                  : "You do not need to be a programmer. You do not need to raise venture capital. You simply need the proven workspace tools, the localized Darija scripts, and the discipline to execute for 60 days."}
+              </p>
+
+              <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-zinc-100">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-50 border border-zinc-200/80 text-xs font-semibold text-zinc-600">
+                  <span className="flex h-2 w-2 rounded-full bg-orange-500 animate-pulse" />
                   <span>
                     {language === "ar"
-                      ? "ابدأ رحلة وكالتك الآن"
+                      ? "+1,370 مؤسس ورائد أعمال مغربي في مجتمعنا"
                       : language === "fr"
-                      ? "Démarrer Votre Agence"
-                      : "Start Your Agency Journey"}
+                      ? "1 370+ fondateurs marocains dans notre réseau"
+                      : "1,370+ Moroccan founders in our network"}
                   </span>
-                  <ArrowRight
-                    className={`w-3.5 h-3.5 transition-transform ${
-                      isRTL
-                        ? "rotate-180 group-hover:-translate-x-0.5"
-                        : "group-hover:translate-x-0.5"
-                    }`}
-                  />
-                </span>
-              </Link>
+                </div>
+
+                <Link href="/sign-up" className="group">
+                  <span className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold shadow-[0_10px_25px_-8px_rgba(9,9,11,0.4)] hover:-translate-y-0.5 transition-all">
+                    <span>
+                      {language === "ar"
+                        ? "ابدأ رحلة وكالتك الآن"
+                        : language === "fr"
+                        ? "Démarrer Votre Agence"
+                        : "Start Your Agency Journey"}
+                    </span>
+                    <ArrowRight
+                      className={`w-3.5 h-3.5 transition-transform ${
+                        isRTL
+                          ? "rotate-180 group-hover:-translate-x-0.5"
+                          : "group-hover:translate-x-0.5"
+                      }`}
+                    />
+                  </span>
+                </Link>
+              </div>
             </div>
           </motion.div>
         </div>

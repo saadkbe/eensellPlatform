@@ -148,44 +148,62 @@ export function FounderSection() {
               <p>{t("founder_p2" as TranslationKey)}</p>
             </div>
 
-            {/* Editorial High-Contrast Obsidian Quote Box */}
-            <div className="relative rounded-2xl p-6 bg-[#09090D] text-white border border-zinc-800 shadow-[0_20px_50px_-15px_rgba(9,9,11,0.28)] overflow-hidden">
-              <span
-                aria-hidden="true"
-                className="absolute inset-y-0 ltr:left-0 rtl:right-0 w-1 bg-gradient-to-b from-orange-400 via-amber-500 to-orange-600"
-              />
-              <p className="text-sm sm:text-base font-semibold text-zinc-100 italic leading-relaxed">
-                “{t("founder_quote" as TranslationKey)}”
-              </p>
-              <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-black text-white">
-                  — {t("founder_name" as TranslationKey)}
-                </span>
-                <span className="text-[11px] font-bold text-orange-400">
-                  {t("founder_badge_serial" as TranslationKey)}
-                </span>
+            {/* Editorial High-Contrast Obsidian Quote Card */}
+            <div className="relative rounded-[24px] p-[1.5px] bg-gradient-to-br from-orange-500/50 via-zinc-800 to-zinc-900 shadow-[0_24px_60px_-16px_rgba(9,9,11,0.32)]">
+              <div className="relative rounded-[22.5px] p-6 sm:p-7 bg-gradient-to-br from-[#111118] via-[#0A0A0F] to-[#08080C] text-white overflow-hidden">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-16 ltr:-right-16 rtl:-left-16 w-44 h-44 rounded-full bg-orange-500/20 blur-3xl"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-y-4 ltr:left-0 rtl:right-0 w-1 rounded-full bg-gradient-to-b from-orange-400 via-amber-400 to-orange-600"
+                />
+                <p className="relative z-10 text-sm sm:text-[15.5px] font-semibold text-zinc-100 italic leading-relaxed">
+                  “{t("founder_quote" as TranslationKey)}”
+                </p>
+                <div className="relative z-10 mt-5 pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 text-xs font-black text-white">
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange-400" />
+                    <span>{t("founder_name" as TranslationKey)}</span>
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-orange-500/15 border border-orange-500/30 text-[10.5px] font-bold text-orange-300">
+                    {t("founder_badge_serial" as TranslationKey)}
+                  </span>
+                </div>
               </div>
             </div>
 
-            {/* Unified 4-Stat Hairline Milestone Dock */}
-            <div className="rounded-2xl bg-white border border-zinc-200/90 shadow-2xs overflow-hidden">
-              <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 divide-x rtl:divide-x-reverse divide-zinc-200/80">
-                {stats.map((st, idx) => (
-                  <div key={idx} className="p-4 text-center">
-                    <p
-                      dir="ltr"
-                      className={`text-xl sm:text-2xl font-black tabular-nums ${
-                        st.accent ? "text-orange-600" : "text-zinc-950"
-                      }`}
-                    >
-                      {st.val}
-                    </p>
-                    <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-wide mt-1">
-                      {st.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
+            {/* Modern 4-Stat Tactile Milestone Cards */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {stats.map((st, idx) => (
+                <div
+                  key={idx}
+                  className="group relative rounded-2xl bg-white border border-zinc-200/85 hover:border-orange-300/70 p-4 text-center shadow-[0_4px_18px_-6px_rgba(9,9,11,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_14px_30px_-10px_rgba(249,115,22,0.16)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-0 inset-x-4 h-[2px] rounded-full transition-opacity ${
+                      st.accent
+                        ? "bg-gradient-to-r from-transparent via-orange-500 to-transparent opacity-80"
+                        : "bg-gradient-to-r from-transparent via-zinc-300 to-transparent opacity-50 group-hover:via-orange-400"
+                    }`}
+                  />
+                  <p
+                    dir="ltr"
+                    className={`text-xl sm:text-2xl font-black tabular-nums tracking-tight ${
+                      st.accent
+                        ? "text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-500"
+                        : "text-zinc-950"
+                    }`}
+                  >
+                    {st.val}
+                  </p>
+                  <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider mt-1.5 leading-tight">
+                    {st.label}
+                  </p>
+                </div>
+              ))}
             </div>
 
             {/* Localized CTA Button */}

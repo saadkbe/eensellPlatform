@@ -147,60 +147,72 @@ export function TransformationSection() {
           {/* Center Floating VS Orb (Desktop) */}
           <div
             aria-hidden="true"
-            className="hidden lg:flex items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-14 h-14 rounded-full bg-[#050508] border border-orange-500/45 shadow-[0_0_35px_rgba(249,115,22,0.4)] text-xs font-black tracking-widest text-orange-400 font-mono"
+            className="hidden lg:flex items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-16 h-16 rounded-full bg-[#050508] p-1.5 shadow-[0_0_45px_rgba(249,115,22,0.45)]"
           >
-            VS
+            <div className="w-full h-full rounded-full bg-gradient-to-br from-[#1A1A26] to-[#09090D] border border-orange-500/50 flex items-center justify-center text-xs font-black tracking-widest text-orange-400 font-mono shadow-inner">
+              VS
+            </div>
           </div>
 
-          {/* ── BEFORE CARD (Dimmed Smoky Glass) ── */}
+          {/* ── BEFORE CARD (Refined Smoked Obsidian Glass) ── */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="rounded-[28px] bg-white/[0.025] border border-white/[0.08] p-7 sm:p-10 flex flex-col justify-between text-start"
+            className="relative rounded-[30px] p-[1px] bg-gradient-to-b from-rose-500/25 via-white/[0.08] to-white/[0.03] shadow-[0_24px_65px_-15px_rgba(0,0,0,0.75)]"
           >
-            <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/25 text-rose-300 font-extrabold text-[11px] uppercase tracking-wider mb-7">
-                <XCircle className="w-3.5 h-3.5 text-rose-400" />
-                <span>
+            <div className="relative h-full rounded-[29px] bg-gradient-to-b from-[#110D11] via-[#0A0A0F] to-[#08080C] p-6 sm:p-9 flex flex-col justify-between text-start overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-20 -left-20 w-52 h-52 rounded-full bg-rose-500/10 blur-3xl"
+              />
+
+              <div className="relative z-10">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/12 border border-rose-500/25 text-rose-300 font-extrabold text-[11px] uppercase tracking-wider mb-6">
+                  <XCircle className="w-3.5 h-3.5 text-rose-400" />
+                  <span>
+                    {language === "ar"
+                      ? "قبل الانضمام: كابوس العمل التقليدي"
+                      : language === "fr"
+                      ? "Avant : Le Freelance Traditionnel"
+                      : "The Traditional Freelance Nightmare"}
+                  </span>
+                </div>
+
+                <h3 className="text-xl sm:text-2xl font-black text-zinc-100 mb-6 tracking-tight">
                   {language === "ar"
-                    ? "قبل الانضمام: كابوس العمل التقليدي"
+                    ? "تشتت، عمل يدوي مجهد، ونتائج غير مضمونة"
                     : language === "fr"
-                    ? "Avant : Le Freelance Traditionnel"
-                    : "The Traditional Freelance Nightmare"}
-                </span>
+                    ? "Dispersé, Manuel & Imprévisible"
+                    : "Scattered, Manual & Unpredictable"}
+                </h3>
+
+                <ul className="space-y-3">
+                  {beforeItems.map((item, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/[0.025] border border-white/[0.05] text-xs sm:text-[13.5px] text-zinc-400 font-medium leading-relaxed"
+                    >
+                      <div className="w-6 h-6 rounded-xl bg-rose-500/12 border border-rose-500/25 flex items-center justify-center shrink-0 mt-0.5 text-rose-400">
+                        <XCircle className="w-3.5 h-3.5" />
+                      </div>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-black text-zinc-200 mb-6 tracking-tight">
-                {language === "ar"
-                  ? "تشتت، عمل يدوي مجهد، ونتائج غير مضمونة"
-                  : language === "fr"
-                  ? "Dispersé, Manuel & Imprévisible"
-                  : "Scattered, Manual & Unpredictable"}
-              </h3>
-
-              <ul className="space-y-4">
-                {beforeItems.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-3 text-xs sm:text-sm text-zinc-400 font-medium leading-relaxed"
-                  >
-                    <div className="w-5 h-5 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center shrink-0 mt-0.5 text-rose-400">
-                      <XCircle className="w-3.5 h-3.5" />
-                    </div>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-8 pt-5 border-t border-white/[0.07] text-xs font-semibold text-rose-300/90">
-              {language === "ar"
-                ? "النتيجة: إرهاق مستمر، عقود ضعيفة، وتخبط مالي دائم."
-                : language === "fr"
-                ? "Résultat : Épuisement, petits forfaits et instabilité financière."
-                : "Result: Exhaustion, low retainers, constant feast or famine cycle."}
+              <div className="relative z-10 mt-7 p-4 rounded-2xl bg-rose-500/[0.07] border border-rose-500/20 text-xs font-semibold text-rose-200/90 flex items-center gap-2.5">
+                <span className="w-2 h-2 rounded-full bg-rose-400 shrink-0" />
+                <span>
+                  {language === "ar"
+                    ? "النتيجة: إرهاق مستمر، عقود ضعيفة، وتخبط مالي دائم."
+                    : language === "fr"
+                    ? "Résultat : Épuisement, petits forfaits et instabilité financière."
+                    : "Result: Exhaustion, low retainers, constant feast or famine cycle."}
+                </span>
+              </div>
             </div>
           </motion.div>
 
@@ -210,16 +222,16 @@ export function TransformationSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="relative rounded-[28px] p-[2.5px] bg-gradient-to-b from-[#FF6B4A] via-[#F97316]/55 to-white/[0.1] shadow-[0_-6px_45px_-12px_rgba(249,115,22,0.45),0_30px_80px_rgba(0,0,0,0.8)]"
+            className="relative rounded-[30px] p-[2px] bg-gradient-to-b from-[#FF6B4A] via-[#F97316]/55 to-white/[0.1] shadow-[0_-8px_50px_-12px_rgba(249,115,22,0.45),0_32px_85px_rgba(0,0,0,0.85)]"
           >
-            <div className="relative h-full rounded-[25.5px] bg-[#0B0B10] p-7 sm:p-10 flex flex-col justify-between text-start overflow-hidden">
+            <div className="relative h-full rounded-[28px] bg-gradient-to-b from-[#141118] via-[#0B0B11] to-[#08080D] p-6 sm:p-9 flex flex-col justify-between text-start overflow-hidden">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 inset-x-0 h-48 bg-gradient-to-b from-orange-500/15 to-transparent blur-2xl"
+                className="pointer-events-none absolute -top-24 inset-x-0 h-52 bg-gradient-to-b from-orange-500/18 to-transparent blur-3xl"
               />
 
               <div className="relative z-10">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/15 border border-orange-500/35 text-orange-300 font-extrabold text-[11px] uppercase tracking-wider mb-7">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/15 border border-orange-500/35 text-orange-300 font-extrabold text-[11px] uppercase tracking-wider mb-6 shadow-[0_0_20px_-6px_rgba(249,115,22,0.5)]">
                   <CheckCircle2 className="w-3.5 h-3.5 text-orange-400" />
                   <span>
                     {language === "ar"
@@ -238,13 +250,13 @@ export function TransformationSection() {
                     : "Streamlined, Automated & Lucrative"}
                 </h3>
 
-                <ul className="space-y-4">
+                <ul className="space-y-3">
                   {afterItems.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-3 text-xs sm:text-sm text-zinc-200 font-medium leading-relaxed"
+                      className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/[0.035] border border-orange-500/15 hover:border-orange-500/35 hover:bg-white/[0.05] transition-colors text-xs sm:text-[13.5px] text-zinc-100 font-medium leading-relaxed"
                     >
-                      <div className="w-5 h-5 rounded-full bg-orange-500/20 border border-orange-500/35 flex items-center justify-center shrink-0 mt-0.5 text-orange-400">
+                      <div className="w-6 h-6 rounded-xl bg-gradient-to-br from-orange-500/25 to-amber-500/10 border border-orange-500/40 flex items-center justify-center shrink-0 mt-0.5 text-orange-400">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                       </div>
                       <span>{item}</span>
@@ -253,7 +265,7 @@ export function TransformationSection() {
                 </ul>
               </div>
 
-              <div className="relative z-10 mt-8 pt-5 border-t border-white/[0.08] text-xs font-bold text-orange-300 flex items-center gap-2">
+              <div className="relative z-10 mt-7 p-4 rounded-2xl bg-gradient-to-r from-orange-500/15 via-amber-500/10 to-transparent border border-orange-500/30 text-xs font-bold text-orange-200 flex items-center gap-2.5">
                 <span className="flex h-2 w-2 rounded-full bg-orange-400 animate-pulse shrink-0" />
                 <span>
                   {language === "ar"

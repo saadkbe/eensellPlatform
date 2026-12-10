@@ -52,16 +52,23 @@ export function CertificateSection() {
               {t("cert_sub")}
             </p>
 
-            <ul className="space-y-4">
+            <ul className="space-y-3.5">
               {features.map((featKey, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.07]"
+                  className="group relative rounded-2xl p-[1px] bg-gradient-to-r from-white/[0.12] via-white/[0.05] to-transparent hover:from-orange-500/50 hover:via-amber-500/20 transition-all duration-300"
                 >
-                  <CheckCircle2 className="w-5 h-5 text-orange-400 shrink-0 mt-0.5 drop-shadow-[0_0_8px_rgba(249,115,22,0.65)]" />
-                  <span className="text-zinc-200 text-xs sm:text-sm font-semibold leading-relaxed">
-                    {t(featKey as TranslationKey)}
-                  </span>
+                  <div className="flex items-center gap-3.5 p-4 rounded-[15px] bg-gradient-to-r from-[#12121A] to-[#0A0A0F] relative overflow-hidden">
+                    <div className="w-9 h-9 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center shrink-0 text-orange-400 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 shadow-[0_0_20px_-6px_rgba(249,115,22,0.45)]">
+                      <CheckCircle2 className="w-4.5 h-4.5" />
+                    </div>
+                    <span className="flex-1 text-zinc-100 text-xs sm:text-sm font-semibold leading-relaxed">
+                      {t(featKey as TranslationKey)}
+                    </span>
+                    <span className="font-mono text-[10px] font-black text-zinc-600 group-hover:text-orange-400/80 transition-colors shrink-0">
+                      0{idx + 1}
+                    </span>
+                  </div>
                 </li>
               ))}
             </ul>

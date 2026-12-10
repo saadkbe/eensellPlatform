@@ -42,11 +42,11 @@ export function Footer() {
             <a href="#vsl-player" className="hover:text-white transition-colors">
               {t("nav_vsl")}
             </a>
-            <a href="#workspace" className="hover:text-white transition-colors">
-              {t("nav_workspace_os")}
-            </a>
             <a href="#university" className="hover:text-white transition-colors">
               {t("nav_university")}
+            </a>
+            <a href="#workspace" className="hover:text-white transition-colors">
+              {t("nav_workspace_os")}
             </a>
             <a href="#pricing" className="hover:text-white transition-colors">
               {t("nav_pricing")}

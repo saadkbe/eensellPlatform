@@ -219,37 +219,55 @@ export function PricingSection() {
                 </ul>
               </div>
 
-              <div className="mt-8 space-y-3">
-                {/* BYOK Clarity */}
-                <div className="p-4 rounded-2xl bg-[#FAFAFB] border border-zinc-200/85 space-y-1">
-                  <div className="flex items-center gap-2 text-xs font-bold text-zinc-950">
-                    <Key className="w-3.5 h-3.5 text-orange-500 shrink-0" />
-                    <span>{t("ws_byo_title")}</span>
+              <div className="mt-8 space-y-3.5">
+                {/* BYOK Clarity Card */}
+                <div className="relative rounded-2xl p-4 sm:p-4.5 bg-gradient-to-br from-[#FAFAFB] to-white border border-zinc-200/85 shadow-[0_4px_16px_-6px_rgba(9,9,11,0.05),inset_0_1px_0_rgba(255,255,255,1)] overflow-hidden">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-3 ltr:left-0 rtl:right-0 w-1 rounded-full bg-gradient-to-b from-zinc-400 to-zinc-300"
+                  />
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-xl bg-white border border-zinc-200/90 shadow-2xs flex items-center justify-center text-orange-500 shrink-0 mt-0.5">
+                      <Key className="w-3.5 h-3.5" />
+                    </div>
+                    <div className="space-y-1 min-w-0">
+                      <div className="text-xs font-extrabold text-zinc-950 tracking-tight">
+                        {t("ws_byo_title")}
+                      </div>
+                      <p className="text-[11.5px] text-zinc-500 leading-relaxed">
+                        {t("pricing_v2_byo_note")}
+                      </p>
+                    </div>
                   </div>
-                  <p className="text-[11.5px] text-zinc-500 leading-relaxed">
-                    {t("pricing_v2_byo_note")}
-                  </p>
                 </div>
 
-                {/* Workspace OS Renewal Clarity */}
-                <div className="p-4 rounded-2xl bg-orange-50/55 border border-orange-200/60 space-y-1">
-                  <div className="flex items-center gap-2 text-xs font-bold text-zinc-950">
-                    <Clock className="w-3.5 h-3.5 text-orange-600 shrink-0" />
-                    <span>
-                      {language === "ar"
-                        ? "مساحة العمل Eensell Workspace وباقات التجديد"
-                        : language === "fr"
-                        ? "Eensell Workspace OS & Options de Renouvellement"
-                        : "Eensell Workspace OS & Renewal Options"}
-                    </span>
+                {/* Workspace OS Renewal Clarity Card */}
+                <div className="relative rounded-2xl p-4 sm:p-4.5 bg-gradient-to-br from-orange-50/75 via-amber-50/40 to-white border border-orange-200/75 shadow-[0_6px_20px_-8px_rgba(249,115,22,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] overflow-hidden">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-3 ltr:left-0 rtl:right-0 w-1 rounded-full bg-gradient-to-b from-orange-500 to-amber-400"
+                  />
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-[0_4px_14px_-4px_rgba(249,115,22,0.5)] flex items-center justify-center shrink-0 mt-0.5">
+                      <Clock className="w-3.5 h-3.5" />
+                    </div>
+                    <div className="space-y-1 min-w-0">
+                      <div className="text-xs font-extrabold text-zinc-950 tracking-tight">
+                        {language === "ar"
+                          ? "مساحة العمل Eensell Workspace وباقات التجديد"
+                          : language === "fr"
+                          ? "Eensell Workspace OS & Options de Renouvellement"
+                          : "Eensell Workspace OS & Renewal Options"}
+                      </div>
+                      <p className="text-[11.5px] text-zinc-600 leading-relaxed">
+                        {language === "ar"
+                          ? "عرض الـ 499 درهم خاص بتحدي الـ 60 يوماً الكامل ويتضمن شهراً مجانياً في نظام مساحة العمل (Workspace OS). بعد انتهاء الشهر، يمكنك تجديد مساحة العمل باختيارك بين 3 أشهر (499 درهم)، 6 أشهر (799 درهم)، أو سنة كاملة (1,299 درهم). وعند نهاية تحدي الـ 60 يوماً يتم إطلاق نسخة جديدة."
+                          : language === "fr"
+                          ? "L'offre à 499 MAD est dédiée au Challenge 60 Jours et inclut 1 mois gratuit sur Workspace OS. Après ce mois, vous pouvez renouveler : 3 mois (499 MAD), 6 mois (799 MAD) ou 1 an (1 299 MAD). À la fin du challenge, une nouvelle version sera lancée."
+                          : "The 499 MAD enrollment is for the full 60-Day Challenge and includes 1 month free on Workspace OS. Afterward, renew via: 3 months (499 MAD), 6 months (799 MAD), or 1 year (1,299 MAD). When the 60-day challenge ends, a new version launches."}
+                      </p>
+                    </div>
                   </div>
-                  <p className="text-[11.5px] text-zinc-600 leading-relaxed">
-                    {language === "ar"
-                      ? "عرض الـ 499 درهم خاص بتحدي الـ 60 يوماً الكامل ويتضمن شهراً مجانياً في نظام مساحة العمل (Workspace OS). بعد انتهاء الشهر، يمكنك تجديد مساحة العمل باختيارك بين 3 أشهر (499 درهم)، 6 أشهر (799 درهم)، أو سنة كاملة (1,299 درهم). وعند نهاية تحدي الـ 60 يوماً يتم إطلاق نسخة جديدة."
-                      : language === "fr"
-                      ? "L'offre à 499 MAD est dédiée au Challenge 60 Jours et inclut 1 mois gratuit sur Workspace OS. Après ce mois, vous pouvez renouveler : 3 mois (499 MAD), 6 mois (799 MAD) ou 1 an (1 299 MAD). À la fin du challenge, une nouvelle version sera lancée."
-                      : "The 499 MAD enrollment is for the full 60-Day Challenge and includes 1 month free on Workspace OS. Afterward, renew via: 3 months (499 MAD), 6 months (799 MAD), or 1 year (1,299 MAD). When the 60-day challenge ends, a new version launches."}
-                  </p>
                 </div>
               </div>
             </div>

@@ -194,35 +194,49 @@ export function SocialProofSection() {
                 <div
                   key={idx}
                   dir={dir}
-                  className="min-w-[330px] max-w-[365px] mx-3.5 p-7 rounded-3xl bg-[#0B0B10] border border-white/[0.09] hover:border-orange-500/45 shadow-[0_18px_45px_rgba(0,0,0,0.55)] hover:-translate-y-1 transition-all duration-300 flex flex-col group relative overflow-hidden text-start"
+                  className="min-w-[335px] max-w-[370px] mx-3.5 p-[1px] rounded-[28px] bg-gradient-to-b from-white/[0.12] via-white/[0.04] to-white/[0.02] hover:from-orange-500/55 hover:via-amber-500/20 hover:to-white/[0.05] shadow-[0_22px_55px_-12px_rgba(0,0,0,0.65)] hover:-translate-y-1 transition-all duration-300 group"
                 >
-                  <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-orange-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="h-full p-6 sm:p-7 rounded-[27px] bg-gradient-to-b from-[#12121B] via-[#0B0B11] to-[#08080D] flex flex-col relative overflow-hidden text-start">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-14 -right-14 w-32 h-32 rounded-full bg-orange-500/15 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    />
+                    <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-white/20 group-hover:via-orange-400/80 to-transparent transition-colors" />
 
-                  <span className="text-orange-300 font-bold text-xs bg-orange-500/12 px-3.5 py-1.5 rounded-full w-fit border border-orange-500/30 mb-5 inline-flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
-                    {t(test.incomeKey as TranslationKey)}
-                  </span>
-
-                  <p className="text-zinc-200 leading-relaxed text-[15px] font-medium flex-1 mb-7">
-                    “{t(test.contentKey as TranslationKey)}”
-                  </p>
-
-                  <div className="flex items-center gap-3.5 mt-auto pt-5 border-t border-white/[0.07]">
-                    <div className="relative w-11 h-11 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0 select-none">
-                      <span className="font-black text-xs tracking-wider text-orange-400">
-                        {test.initials}
+                    <div className="flex items-center justify-between gap-2 mb-5 relative z-10">
+                      <span className="text-orange-300 font-bold text-xs bg-orange-500/12 px-3.5 py-1.5 rounded-full w-fit border border-orange-500/30 inline-flex items-center gap-2 shadow-[0_0_20px_-6px_rgba(249,115,22,0.45)]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
+                        {t(test.incomeKey as TranslationKey)}
                       </span>
-                      <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-orange-500 border-2 border-[#0B0B10] flex items-center justify-center">
-                        <Check className="w-2 h-2 text-white stroke-[3]" />
-                      </span>
+                      <div className="flex items-center gap-0.5 text-orange-400/90">
+                        {[1, 2, 3, 4, 5].map((s) => (
+                          <Star key={s} className="w-3 h-3 fill-orange-400 text-orange-400" />
+                        ))}
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-bold text-white text-sm">
-                        {t(test.nameKey as TranslationKey)}
-                      </h4>
-                      <p className="text-xs text-zinc-400 font-medium mt-0.5">
-                        {t(test.roleKey as TranslationKey)}
-                      </p>
+
+                    <p className="relative z-10 text-zinc-200 leading-relaxed text-[14.5px] font-medium flex-1 mb-6">
+                      “{t(test.contentKey as TranslationKey)}”
+                    </p>
+
+                    <div className="relative z-10 flex items-center gap-3.5 mt-auto pt-4 border-t border-white/[0.08]">
+                      <div className="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500/20 to-white/[0.04] border border-white/12 flex items-center justify-center shrink-0 select-none shadow-inner">
+                        <span className="font-black text-xs tracking-wider text-orange-300">
+                          {test.initials}
+                        </span>
+                        <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-[#0B0B11] flex items-center justify-center">
+                          <Check className="w-2.5 h-2.5 text-white stroke-[3]" />
+                        </span>
+                      </div>
+                      <div className="min-w-0">
+                        <h4 className="font-bold text-white text-sm flex items-center gap-1.5 truncate">
+                          <span>{t(test.nameKey as TranslationKey)}</span>
+                          <BadgeCheck className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+                        </h4>
+                        <p className="text-xs text-zinc-400 font-medium mt-0.5 truncate">
+                          {t(test.roleKey as TranslationKey)}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>

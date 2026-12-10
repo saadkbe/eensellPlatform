@@ -101,38 +101,43 @@ export function UniversitySection() {
         <div
           key={`${trackPrefix}-${idx}`}
           dir={dir}
-          className="w-[280px] sm:w-[320px] md:w-[340px] shrink-0 rounded-3xl bg-[#0B0B10] border border-white/[0.09] hover:border-orange-500/45 shadow-[0_20px_50px_rgba(0,0,0,0.6)] hover:shadow-[0_24px_60px_-10px_rgba(249,115,22,0.22)] transition-all duration-300 flex flex-col justify-between overflow-hidden group select-none cursor-pointer relative"
+          className="w-[285px] sm:w-[325px] md:w-[345px] shrink-0 rounded-[28px] bg-gradient-to-b from-[#13131C] via-[#0C0C12] to-[#08080D] border border-white/[0.09] hover:border-orange-500/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_22px_55px_-12px_rgba(0,0,0,0.75)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_28px_65px_-12px_rgba(249,115,22,0.22)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group select-none cursor-pointer relative"
         >
           {/* Radiant top edge accent on hover */}
           <span
             aria-hidden="true"
-            className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-orange-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"
+            className="absolute top-0 inset-x-8 h-[2px] rounded-full bg-gradient-to-r from-transparent via-orange-400 to-transparent opacity-40 group-hover:opacity-100 transition-opacity duration-300 z-20"
+          />
+          {/* Subtle internal corner glow on hover */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-16 -right-16 w-40 h-40 rounded-full bg-orange-500/15 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"
           />
 
           <div>
             {/* 1:1 Uncropped Artwork Showcase */}
-            <div className="relative aspect-square w-full overflow-hidden bg-[#060609] border-b border-white/[0.07]">
+            <div className="relative aspect-square w-full overflow-hidden bg-gradient-to-b from-[#0A0A10] to-[#06060A] border-b border-white/[0.07]">
               <Image
                 src={course.image}
                 alt={course.title}
                 fill
-                sizes="(max-width: 640px) 280px, 340px"
-                className="object-contain p-2.5 group-hover:scale-105 transition-transform duration-500"
+                sizes="(max-width: 640px) 285px, 345px"
+                className="object-contain p-3 group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B10] via-transparent to-black/20 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0C0C12] via-transparent to-black/25 pointer-events-none" />
 
               {/* Top Badges */}
-              <div className="absolute top-3 inset-x-3 flex items-center justify-between pointer-events-none z-10">
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-black bg-orange-500/90 text-white font-mono shadow-[0_0_16px_rgba(249,115,22,0.5)]">
+              <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between pointer-events-none z-10">
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-black bg-gradient-to-r from-orange-500 to-amber-500 text-white font-mono shadow-[0_4px_16px_rgba(249,115,22,0.45)] border border-white/20">
                   {course.code}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-black/75 backdrop-blur-md text-zinc-200 border border-white/15">
+                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-black/70 backdrop-blur-xl text-zinc-200 border border-white/15">
                   {course.tag}
                 </span>
               </div>
 
               {/* Bottom Duration Pill */}
-              <div className="absolute bottom-3 ltr:left-3 rtl:right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md text-zinc-200 text-[11px] font-semibold border border-white/10 z-10 pointer-events-none">
+              <div className="absolute bottom-3.5 ltr:left-3.5 rtl:right-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/75 backdrop-blur-xl text-zinc-100 text-[11px] font-semibold border border-white/12 z-10 pointer-events-none shadow-lg">
                 <Play className="w-3 h-3 fill-orange-400 text-orange-400" />
                 <span>{course.lessons}</span>
               </div>
@@ -150,12 +155,12 @@ export function UniversitySection() {
           </div>
 
           {/* Bottom Card Footer */}
-          <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs font-semibold">
-            <span className="inline-flex items-center gap-1.5 text-orange-400 font-bold">
-              <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+          <div className="mx-5 sm:mx-6 mb-5 pt-3.5 border-t border-white/[0.07] flex items-center justify-between text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-300 font-bold text-[11px]">
+              <CheckCircle2 className="w-3.5 h-3.5 text-orange-400 shrink-0" />
               <span>{language === "ar" ? "وصول كامل" : "Full Access"}</span>
             </span>
-            <span className="text-[11px] text-zinc-500 group-hover:text-zinc-200 transition-colors font-mono">
+            <span className="text-[11px] text-zinc-500 group-hover:text-zinc-200 transition-colors font-mono px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06]">
               V2.0
             </span>
           </div>
@@ -213,8 +218,13 @@ export function UniversitySection() {
     <section
       id="university"
       dir={dir}
-      className="relative py-22 sm:py-32 bg-[#050508] text-white overflow-hidden"
+      className="relative py-22 sm:py-32 bg-[#050508] text-white overflow-hidden border-t border-white/[0.07]"
     >
+      {/* Subtle radiant top hairline separator from Hero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 max-w-2xl h-px bg-gradient-to-r from-transparent via-orange-500/50 to-transparent"
+      />
       {/* Glowing Grid + Radiant Top Ambient */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
@@ -295,54 +305,73 @@ export function UniversitySection() {
         </div>
       </div>
 
-      {/* ── UNIFIED 3-PILLAR ARCHITECTURAL DARK DOCK ── */}
+      {/* ── MODERN 3-PILLAR GLASS BENTO CARDS ── */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="rounded-3xl bg-white/[0.03] border border-white/[0.09] backdrop-blur-md overflow-hidden mb-12 sm:mb-14">
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x md:rtl:divide-x-reverse divide-white/[0.08]">
-            {universityPillars.map((pillar, idx) => {
-              const Icon = pillar.icon;
-              return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1 }}
-                  className="p-6 sm:p-7 flex flex-col justify-between text-start hover:bg-white/[0.03] transition-colors"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="w-10 h-10 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400">
-                        <Icon className="w-4 h-4" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-12 sm:mb-14">
+          {universityPillars.map((pillar, idx) => {
+            const Icon = pillar.icon;
+            return (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1, duration: 0.5 }}
+                className="group relative rounded-[26px] p-[1px] bg-gradient-to-b from-white/[0.14] via-white/[0.05] to-white/[0.02] hover:from-orange-500/60 hover:via-amber-500/20 hover:to-white/[0.04] transition-all duration-300 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.7)] hover:-translate-y-1"
+              >
+                <div className="relative h-full rounded-[25px] bg-gradient-to-b from-[#111119] via-[#0B0B11] to-[#08080D] p-6 sm:p-7 flex flex-col justify-between text-start overflow-hidden">
+                  {/* Ambient corner glow */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-14 -right-14 w-36 h-36 rounded-full bg-orange-500/15 blur-2xl opacity-40 group-hover:opacity-100 transition-opacity duration-500"
+                  />
+                  {/* Specular top rim */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-white/25 group-hover:via-orange-400/70 to-transparent transition-colors duration-300"
+                  />
+
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between gap-3 mb-6">
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500/25 via-amber-500/10 to-transparent border border-orange-500/35 flex items-center justify-center text-orange-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_25px_-8px_rgba(249,115,22,0.4)] group-hover:scale-105 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300">
+                        <Icon className="w-5 h-5" />
                       </div>
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/[0.06] text-zinc-300 border border-white/10 font-mono">
-                        {pillar.badge}
-                      </span>
+
+                      <div className="flex items-center gap-2">
+                        <span className="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/[0.06] text-zinc-200 border border-white/10 font-mono group-hover:border-orange-500/35 group-hover:text-orange-200 transition-colors">
+                          {pillar.badge}
+                        </span>
+                      </div>
                     </div>
 
-                    <h4 className="text-base font-black text-white mb-2 leading-snug">
+                    <h4 className="text-lg font-black text-white mb-2.5 leading-snug tracking-tight group-hover:text-orange-100 transition-colors">
                       {pillar.title}
                     </h4>
 
-                    <p className="text-xs sm:text-[13px] text-zinc-400 leading-relaxed">
+                    <p className="text-xs sm:text-[13.5px] text-zinc-400 leading-relaxed group-hover:text-zinc-300 transition-colors">
                       {pillar.desc}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-3.5 border-t border-white/[0.07] flex items-center gap-1.5 text-[11px] font-bold text-orange-300">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-orange-400 shrink-0" />
-                    <span>
-                      {language === "ar"
-                        ? "مشمول في برنامج V2"
-                        : language === "fr"
-                        ? "Inclus dans le programme V2"
-                        : "Included with V2 Program"}
+                  <div className="relative z-10 mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-2 text-[11px] font-bold">
+                    <span className="inline-flex items-center gap-1.5 text-orange-300">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+                      <span>
+                        {language === "ar"
+                          ? "مشمول في برنامج V2"
+                          : language === "fr"
+                          ? "Inclus dans le programme V2"
+                          : "Included with V2 Program"}
+                      </span>
+                    </span>
+                    <span className="font-mono text-[11px] font-black text-zinc-600 group-hover:text-orange-400/80 transition-colors">
+                      0{idx + 1}
                     </span>
                   </div>
-                </motion.div>
-              );
-            })}
-          </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
         {/* Luminous Glowing CTA Pill (Echoing Hero) */}

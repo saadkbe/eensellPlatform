@@ -61,15 +61,9 @@ export default function HomePage() {
 
       <main>
         <HeroSection />
-        <div id="workspace">
-          <WorkspaceShowcaseSection />
-        </div>
+        {/* ── 1. COMMUNITY DETAILS ── */}
         <div id="university">
           <UniversitySection />
-        </div>
-        <OpportunitySection />
-        <div id="how-it-works">
-          <TransformationSection />
         </div>
         <div id="founder">
           <FounderSection />
@@ -77,16 +71,27 @@ export default function HomePage() {
         <div id="testimonials">
           <SocialProofSection />
         </div>
-        <div id="pricing">
-          <PricingSection />
+
+        {/* ── 2. EENSELL WORKSPACE DETAILS ── */}
+        <div id="workspace">
+          <WorkspaceShowcaseSection />
         </div>
+        <div id="how-it-works">
+          <TransformationSection />
+        </div>
+
+        {/* ── 3. MARKET OPPORTUNITY, CREDENTIAL & OFFER ── */}
+        <OpportunitySection />
         <div id="certificate">
           <CertificateSection />
         </div>
-        <MotivationSection />
+        <div id="pricing">
+          <PricingSection />
+        </div>
         <div id="faq">
           <FaqSection />
         </div>
+        <MotivationSection />
         <FinalCtaSection />
       </main>
 

@@ -228,47 +228,53 @@ export function FaqSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
-          className="mt-10 p-6 rounded-3xl bg-white/[0.03] border border-white/[0.09] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-start"
+          className="mt-10 relative rounded-[26px] p-[1px] bg-gradient-to-r from-orange-500/45 via-white/[0.12] to-white/[0.06] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.65)]"
         >
-          <div className="flex flex-col sm:flex-row items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400 shrink-0">
-              <MessageCircle className="w-5 h-5" />
+          <div className="relative p-6 sm:p-7 rounded-[25px] bg-gradient-to-r from-[#13111A] via-[#0B0B11] to-[#09090E] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-start overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-12 -left-12 w-36 h-36 rounded-full bg-orange-500/18 blur-3xl"
+            />
+            <div className="relative z-10 flex flex-col sm:flex-row items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500/25 to-amber-500/10 border border-orange-500/35 flex items-center justify-center text-orange-400 shrink-0 shadow-[0_8px_24px_-6px_rgba(249,115,22,0.4)]">
+                <MessageCircle className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-sm sm:text-base font-black text-white tracking-tight">
+                  {language === "ar"
+                    ? "ما زال عندك سؤال ما لقيتيهش هنا؟"
+                    : language === "fr"
+                    ? "Vous avez encore une question ?"
+                    : "Still have a question?"}
+                </p>
+                <p className="text-xs sm:text-[13px] text-zinc-400 font-medium mt-0.5">
+                  {language === "ar"
+                    ? "تواصل معنا مباشرة عبر الواتساب وسنجيبك في أقرب وقت."
+                    : language === "fr"
+                    ? "Écrivez-nous directement sur WhatsApp pour une réponse rapide."
+                    : "Chat directly with us on WhatsApp for a quick answer."}
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="text-sm font-bold text-white">
-                {language === "ar"
-                  ? "ما زال عندك سؤال ما لقيتيهش هنا؟"
-                  : language === "fr"
-                  ? "Vous avez encore une question ?"
-                  : "Still have a question?"}
-              </p>
-              <p className="text-xs text-zinc-400 font-medium mt-0.5">
-                {language === "ar"
-                  ? "تواصل معنا مباشرة عبر الواتساب وسنجيبك في أقرب وقت."
-                  : language === "fr"
-                  ? "Écrivez-nous directement sur WhatsApp pour une réponse rapide."
-                  : "Chat directly with us on WhatsApp for a quick answer."}
-              </p>
-            </div>
-          </div>
 
-          <a
-            href="https://wa.me/212666065608?text=Bonjour%20Saad,%20j'ai%20une%20question%20avant%20de%20rejoindre%20Eensell%20University"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto group"
-          >
-            <span className="w-full sm:w-auto h-11 px-5 text-xs font-bold bg-white/[0.07] hover:bg-white/[0.14] text-white border border-white/15 rounded-full transition-all inline-flex items-center justify-center gap-2">
-              <span>{language === "ar" ? "تواصل على الواتساب" : "Chat on WhatsApp"}</span>
-              <ArrowRight
-                className={`w-3.5 h-3.5 transition-transform ${
-                  isRTL
-                    ? "rotate-180 group-hover:-translate-x-0.5"
-                    : "group-hover:translate-x-0.5"
-                }`}
-              />
-            </span>
-          </a>
+            <a
+              href="https://wa.me/212666065608?text=Bonjour%20Saad,%20j'ai%20une%20question%20avant%20de%20rejoindre%20Eensell%20University"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative z-10 w-full sm:w-auto group"
+            >
+              <span className="w-full sm:w-auto h-11 px-6 text-xs font-bold bg-white hover:bg-zinc-100 text-zinc-950 rounded-full shadow-[0_8px_24px_-8px_rgba(255,255,255,0.3)] hover:-translate-y-0.5 transition-all inline-flex items-center justify-center gap-2">
+                <span>{language === "ar" ? "تواصل على الواتساب" : "Chat on WhatsApp"}</span>
+                <ArrowRight
+                  className={`w-3.5 h-3.5 transition-transform ${
+                    isRTL
+                      ? "rotate-180 group-hover:-translate-x-0.5"
+                      : "group-hover:translate-x-0.5"
+                  }`}
+                />
+              </span>
+            </a>
+          </div>
         </motion.div>
       </div>
     </section>

@@ -213,81 +213,105 @@ export function WorkspaceShowcaseSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.06 }}
-                className={`group relative rounded-3xl p-6 text-start transition-all duration-300 flex flex-col justify-between cursor-pointer border ${
+                className={`group relative rounded-[26px] p-[1.5px] text-start transition-all duration-300 cursor-pointer ${
                   isActive
-                    ? "bg-[#09090D] text-white border-orange-500/50 shadow-[0_20px_50px_-15px_rgba(9,9,11,0.35),0_0_0_1px_rgba(249,115,22,0.2)] -translate-y-1"
-                    : "bg-white text-zinc-950 border-zinc-200/90 shadow-[0_4px_20px_rgba(9,9,11,0.03)] hover:border-zinc-300"
+                    ? "bg-gradient-to-b from-[#FF6B4A] via-orange-500/50 to-zinc-800 shadow-[0_24px_60px_-15px_rgba(249,115,22,0.28),0_18px_40px_-12px_rgba(9,9,11,0.3)] -translate-y-1.5"
+                    : "bg-gradient-to-b from-zinc-200/95 via-zinc-200/70 to-zinc-200/50 hover:from-orange-300/80 hover:via-zinc-200/80 hover:to-zinc-200/60 shadow-[0_6px_24px_-8px_rgba(9,9,11,0.06)] hover:-translate-y-0.5"
                 }`}
               >
-                {/* Top glow accent bar when active */}
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0 inset-x-6 h-[2px] rounded-full bg-gradient-to-r from-transparent via-orange-400 to-transparent"
-                  />
-                )}
-
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-5">
-                    <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 ${
-                        isActive
-                          ? "bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-[0_0_20px_rgba(249,115,22,0.45)]"
-                          : "bg-zinc-100 border border-zinc-200/80 text-zinc-800"
-                      }`}
-                    >
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <span
-                      className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider font-mono transition-colors ${
-                        isActive
-                          ? "bg-white/10 text-orange-300 border border-white/10"
-                          : "bg-zinc-100 text-zinc-600 border border-zinc-200/80"
-                      }`}
-                    >
-                      {tool.tag}
-                    </span>
-                  </div>
-
-                  <h3
-                    className={`text-base font-black mb-2 leading-snug transition-colors ${
-                      isActive ? "text-white" : "text-zinc-950"
-                    }`}
-                  >
-                    {tool.name}
-                  </h3>
-
-                  <p
-                    className={`text-xs sm:text-[13px] leading-relaxed transition-colors ${
-                      isActive ? "text-zinc-300" : "text-zinc-500"
-                    }`}
-                  >
-                    {tool.desc}
-                  </p>
-                </div>
-
                 <div
-                  className={`mt-5 pt-3.5 border-t flex items-center justify-between gap-2 text-[11px] font-bold transition-colors ${
+                  className={`relative h-full rounded-[24.5px] p-6 sm:p-6.5 flex flex-col justify-between overflow-hidden transition-colors duration-300 ${
                     isActive
-                      ? "border-white/10 text-orange-300"
-                      : "border-zinc-100 text-zinc-700"
+                      ? "bg-gradient-to-b from-[#14141E] via-[#0B0B11] to-[#08080D] text-white"
+                      : "bg-white text-zinc-950"
                   }`}
                 >
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2
-                      className={`w-3.5 h-3.5 shrink-0 ${
-                        isActive ? "text-orange-400" : "text-emerald-600"
-                      }`}
+                  {/* Ambient radial glow when active */}
+                  {isActive && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-16 -right-16 w-44 h-44 rounded-full bg-orange-500/20 blur-3xl"
                     />
-                    <span>{tool.metric}</span>
-                  </span>
+                  )}
+
+                  {/* Top specular line */}
                   <span
-                    className={`text-[10px] font-mono ${
-                      isActive ? "text-zinc-400" : "text-zinc-400"
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute top-0 inset-x-8 h-px transition-opacity duration-300 ${
+                      isActive
+                        ? "bg-gradient-to-r from-transparent via-orange-300/80 to-transparent opacity-100"
+                        : "bg-gradient-to-r from-transparent via-white to-transparent opacity-80"
+                    }`}
+                  />
+
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between gap-2 mb-5">
+                      <div
+                        className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-300 ${
+                          isActive
+                            ? "bg-gradient-to-br from-[#FF7A45] via-orange-500 to-amber-500 text-white shadow-[0_8px_24px_-4px_rgba(249,115,22,0.55),inset_0_1px_0_rgba(255,255,255,0.35)] scale-105"
+                            : "bg-zinc-50 border border-zinc-200/90 text-zinc-800 shadow-[inset_0_1px_0_rgba(255,255,255,1)] group-hover:border-orange-200 group-hover:bg-orange-50/50 group-hover:text-orange-600"
+                        }`}
+                      >
+                        <Icon className="w-4.5 h-4.5" />
+                      </div>
+                      <span
+                        className={`px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider font-mono transition-colors ${
+                          isActive
+                            ? "bg-orange-500/15 text-orange-300 border border-orange-500/30"
+                            : "bg-zinc-100/90 text-zinc-600 border border-zinc-200/80"
+                        }`}
+                      >
+                        {tool.tag}
+                      </span>
+                    </div>
+
+                    <h3
+                      className={`text-base sm:text-[17px] font-black mb-2 leading-snug tracking-tight transition-colors ${
+                        isActive ? "text-white" : "text-zinc-950"
+                      }`}
+                    >
+                      {tool.name}
+                    </h3>
+
+                    <p
+                      className={`text-xs sm:text-[13.5px] leading-relaxed transition-colors ${
+                        isActive ? "text-zinc-300" : "text-zinc-500"
+                      }`}
+                    >
+                      {tool.desc}
+                    </p>
+                  </div>
+
+                  <div
+                    className={`relative z-10 mt-6 pt-4 border-t flex items-center justify-between gap-2 text-[11px] font-bold transition-colors ${
+                      isActive
+                        ? "border-white/10 text-orange-300"
+                        : "border-zinc-100 text-zinc-700"
                     }`}
                   >
-                    0{idx + 1}
-                  </span>
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full transition-colors ${
+                        isActive
+                          ? "bg-orange-500/12 border border-orange-500/25 text-orange-200"
+                          : "bg-emerald-50/80 border border-emerald-200/70 text-emerald-700"
+                      }`}
+                    >
+                      <CheckCircle2
+                        className={`w-3.5 h-3.5 shrink-0 ${
+                          isActive ? "text-orange-400" : "text-emerald-600"
+                        }`}
+                      />
+                      <span>{tool.metric}</span>
+                    </span>
+                    <span
+                      className={`text-[11px] font-mono font-black ${
+                        isActive ? "text-orange-400/80" : "text-zinc-300"
+                      }`}
+                    >
+                      0{idx + 1}
+                    </span>
+                  </div>
                 </div>
               </motion.button>
             );
