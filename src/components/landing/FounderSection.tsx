@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Sparkles, Flame, ArrowRight, BadgeCheck } from "lucide-react";
@@ -8,6 +9,15 @@ import { type TranslationKey } from "@/lib/translations";
 
 export function FounderSection() {
   const { dir, t, isRTL, language } = useLanguage();
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+  }, []);
 
   const ctaLabel =
     language === "ar"
@@ -78,13 +88,13 @@ export function FounderSection() {
             <div className="relative max-w-[360px] sm:max-w-[390px] mx-auto rounded-[28px] p-[2.5px] bg-gradient-to-b from-[#FF6B4A] via-[#F97316]/50 to-zinc-900 shadow-[0_32px_80px_-20px_rgba(9,9,11,0.32)] group">
               <div className="relative aspect-[9/16] w-full rounded-[25.5px] overflow-hidden bg-[#09090D]">
                 <video
-                  src="/selfvid.MOV"
-                  poster="/self-portrait-founder.webp"
+                  ref={videoRef}
+                  src="/selfvid.mp4"
                   autoPlay
                   loop
                   muted
                   playsInline
-                  preload="metadata"
+                  preload="auto"
                   aria-label="Saad Kaabouche - Founder of Eensell"
                   className="w-full h-full object-cover object-center"
                 />
