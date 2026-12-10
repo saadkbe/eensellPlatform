@@ -165,18 +165,24 @@ export function Navbar({ hideLinks: _hideLinks }: { hideLinks?: boolean } = {}) 
               {t("nav_signIn")}
             </Link>
 
-            {/* Sign Up Button */}
-            <Link
-              href="/sign-up"
-              className={`group inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-3.5 sm:px-5 rounded-full text-xs sm:text-[13px] font-semibold active:scale-[0.98] transition-all duration-200 whitespace-nowrap ${
-                isDarkHeroTop
-                  ? "bg-white hover:bg-zinc-100 text-zinc-950 shadow-[0_1px_2px_rgba(0,0,0,0.2),0_0_24px_rgba(255,255,255,0.12)]"
-                  : "bg-zinc-950 hover:bg-zinc-800 text-white shadow-[0_1px_2px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.14)] hover:shadow-[0_6px_20px_-4px_rgba(9,9,11,0.35)]"
-              }`}
-            >
-              <span>{t("nav_signUp")}</span>
-              <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 opacity-80" />
-            </Link>
+            {/* Sign Up Button — Orange Glowing Pill */}
+            <div className="relative group">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-1 rounded-full bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500 opacity-55 blur-md group-hover:opacity-90 transition-opacity duration-300"
+              />
+              <Link
+                href="/sign-up"
+                className="relative inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-4 sm:px-5 rounded-full text-xs sm:text-[13px] font-bold text-white bg-gradient-to-r from-[#FF8A5B] via-[#F97316] to-[#FFB347] border border-white/35 shadow-[0_0_24px_rgba(249,115,22,0.55),inset_0_1px_10px_rgba(255,255,255,0.4)] hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 whitespace-nowrap overflow-hidden"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                />
+                <span className="relative z-10 drop-shadow-xs">{t("nav_signUp")}</span>
+                <ArrowRight className="relative z-10 w-3.5 h-3.5 rtl:rotate-180 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>

@@ -3,9 +3,47 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Sparkles, Flame, ArrowRight, BadgeCheck } from "lucide-react";
+import { Sparkles, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/components/landing/LanguageProvider";
 import { type TranslationKey } from "@/lib/translations";
+
+function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`${className} shrink-0`} fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="ig-founder-grad" cx="30%" cy="107%" r="150%">
+          <stop offset="0%" stopColor="#FDF497" />
+          <stop offset="5%" stopColor="#FDF497" />
+          <stop offset="45%" stopColor="#FD5949" />
+          <stop offset="60%" stopColor="#D6249F" />
+          <stop offset="90%" stopColor="#285AEB" />
+        </radialGradient>
+      </defs>
+      <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig-founder-grad)" />
+      <rect x="6.5" y="6.5" width="11" height="11" rx="3.4" stroke="#FFFFFF" strokeWidth="1.7" />
+      <circle cx="12" cy="12" r="2.7" stroke="#FFFFFF" strokeWidth="1.7" />
+      <circle cx="15.7" cy="8.3" r="0.95" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+function BlueVerifiedBadge({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`${className} shrink-0`} fill="none" aria-hidden="true">
+      <path
+        d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"
+        fill="#0095F6"
+      />
+      <path
+        d="M9.7 12.2l1.6 1.6 3.5-3.8"
+        stroke="#FFFFFF"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export function FounderSection() {
   const { dir, t, isRTL, language } = useLanguage();
@@ -89,29 +127,38 @@ export function FounderSection() {
               <div className="relative aspect-[9/16] w-full rounded-[25.5px] overflow-hidden bg-[#09090D]">
                 <video
                   ref={videoRef}
-                  src="/selfvid.mp4"
+                  poster="/herovideobackground_frame0.jpg"
                   autoPlay
                   loop
                   muted
                   playsInline
                   preload="auto"
+                  onCanPlay={(e) => {
+                    const v = e.currentTarget;
+                    v.muted = true;
+                    v.play().catch(() => {});
+                  }}
                   aria-label="Saad Kaabouche - Founder of Eensell"
-                  className="w-full h-full object-cover object-center"
-                />
+                  className="absolute inset-0 w-full h-full object-cover object-center"
+                >
+                  <source src="/selfvid.mp4" type="video/mp4" />
+                  <source src="/herovideobackground.mp4" type="video/mp4" />
+                </video>
 
                 {/* Editorial vignette for clean HUD readability */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#09090D] via-[#09090D]/15 to-transparent pointer-events-none" />
 
-                {/* Contained Top Community Pill */}
+                {/* Contained Top Instagram Followers Pill */}
                 <div className="absolute top-4 inset-x-4 flex items-center justify-between gap-2 z-10">
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/70 border border-white/15 backdrop-blur-md text-white">
-                    <Flame className="w-3.5 h-3.5 text-orange-400 fill-orange-400 shrink-0" />
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/75 border border-white/15 backdrop-blur-md text-white shadow-lg">
+                    <InstagramIcon className="w-4 h-4" />
                     <span dir="ltr" className="text-xs font-black tabular-nums">
                       {t("founder_stat1_val" as TranslationKey)}
                     </span>
-                    <span className="text-[10px] font-semibold text-zinc-300 uppercase tracking-wider">
+                    <span className="text-[10.5px] font-semibold text-zinc-200 tracking-wide">
                       {t("founder_badge_community" as TranslationKey)}
                     </span>
+                    <BlueVerifiedBadge className="w-3.5 h-3.5" />
                   </div>
                 </div>
 
@@ -130,7 +177,7 @@ export function FounderSection() {
                       </p>
                     </div>
                   </div>
-                  <BadgeCheck className="w-5 h-5 text-orange-400 shrink-0" />
+                  <BlueVerifiedBadge className="w-5 h-5" />
                 </div>
               </div>
             </div>
@@ -202,16 +249,20 @@ export function FounderSection() {
                         : "bg-gradient-to-r from-transparent via-zinc-300 to-transparent opacity-50 group-hover:via-orange-400"
                     }`}
                   />
-                  <p
-                    dir="ltr"
-                    className={`text-xl sm:text-2xl font-black tabular-nums tracking-tight ${
-                      st.accent
-                        ? "text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-500"
-                        : "text-zinc-950"
-                    }`}
-                  >
-                    {st.val}
-                  </p>
+                  <div className="inline-flex items-center justify-center gap-1.5">
+                    {idx === 0 && <InstagramIcon className="w-4 h-4" />}
+                    <p
+                      dir="ltr"
+                      className={`text-xl sm:text-2xl font-black tabular-nums tracking-tight ${
+                        st.accent
+                          ? "text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-500"
+                          : "text-zinc-950"
+                      }`}
+                    >
+                      {st.val}
+                    </p>
+                    {idx === 0 && <BlueVerifiedBadge className="w-4 h-4" />}
+                  </div>
                   <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider mt-1.5 leading-tight">
                     {st.label}
                   </p>
