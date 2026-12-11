@@ -40,17 +40,17 @@ const CertificateSection = dynamic(() =>
     (mod) => mod.CertificateSection
   )
 );
-const MotivationSection = dynamic(() =>
-  import("@/components/landing/MotivationSection").then(
-    (mod) => mod.MotivationSection
-  )
-);
 const FaqSection = dynamic(() =>
   import("@/components/landing/FaqSection").then((mod) => mod.FaqSection)
 );
 const FinalCtaSection = dynamic(() =>
   import("@/components/landing/FinalCtaSection").then(
     (mod) => mod.FinalCtaSection
+  )
+);
+const StickyMobileCta = dynamic(() =>
+  import("@/components/landing/StickyMobileCta").then(
+    (mod) => mod.StickyMobileCta
   )
 );
 
@@ -91,11 +91,11 @@ export default function HomePage() {
         <div id="faq">
           <FaqSection />
         </div>
-        <MotivationSection />
         <FinalCtaSection />
       </main>
 
       <Footer />
+      <StickyMobileCta />
     </div>
   );
 }

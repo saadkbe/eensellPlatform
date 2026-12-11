@@ -50,32 +50,88 @@ export function FounderSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [isInView, setIsInView] = useState(false);
 
-  // Lazy-load the 6MB founder video only when approaching viewport so initial page load stays fast
+  const attemptPlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.defaultMuted = true;
+    video.muted = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    const p = video.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {});
+    }
+  };
+
+  // Enforce iOS Safari inline/muted attributes immediately on mount
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.defaultMuted = true;
+    video.muted = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+  }, []);
+
+  // Preload when approaching viewport, and play/pause cleanly as user scrolls into/out of section
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
-    const observer = new IntersectionObserver(
+
+    const preloadObserver = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
           setShouldLoadVideo(true);
-          observer.disconnect();
+          preloadObserver.disconnect();
         }
       },
-      { rootMargin: "350px 0px" }
+      { rootMargin: "400px 0px" }
     );
-    observer.observe(el);
-    return () => observer.disconnect();
+
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = Boolean(entries[0]?.isIntersecting);
+        setIsInView(visible);
+        if (visible) {
+          setShouldLoadVideo(true);
+          attemptPlay();
+        } else if (videoRef.current && !videoRef.current.paused) {
+          videoRef.current.pause();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    preloadObserver.observe(el);
+    visibilityObserver.observe(el);
+    return () => {
+      preloadObserver.disconnect();
+      visibilityObserver.disconnect();
+    };
   }, []);
 
+  // Trigger play whenever video loads or enters view, plus mobile touch/scroll fallback (iOS Safari)
   useEffect(() => {
-    const video = videoRef.current;
-    if (shouldLoadVideo && video) {
-      video.muted = true;
-      video.load();
-      video.play().catch(() => {});
-    }
-  }, [shouldLoadVideo]);
+    if (!shouldLoadVideo || !isInView) return;
+    attemptPlay();
+
+    const unlockPlayback = () => {
+      if (videoRef.current?.paused) {
+        attemptPlay();
+      }
+    };
+
+    window.addEventListener("touchstart", unlockPlayback, { passive: true });
+    window.addEventListener("scroll", unlockPlayback, { passive: true });
+    return () => {
+      window.removeEventListener("touchstart", unlockPlayback);
+      window.removeEventListener("scroll", unlockPlayback);
+    };
+  }, [shouldLoadVideo, isInView]);
 
   const ctaLabel =
     language === "ar"
@@ -148,27 +204,18 @@ export function FounderSection() {
               <div className="relative aspect-[9/16] w-full rounded-[25.5px] overflow-hidden bg-[#09090D]">
                 <video
                   ref={videoRef}
+                  src={shouldLoadVideo ? "/selfvid.mp4" : undefined}
                   poster="/herovideobackground_frame0.jpg"
-                  autoPlay={shouldLoadVideo}
+                  autoPlay
                   loop
                   muted
                   playsInline
                   preload={shouldLoadVideo ? "auto" : "none"}
-                  onCanPlay={(e) => {
-                    const v = e.currentTarget;
-                    v.muted = true;
-                    v.play().catch(() => {});
-                  }}
+                  onLoadedData={attemptPlay}
+                  onCanPlay={attemptPlay}
                   aria-label="Saad Kaabouche - Founder of Eensell"
                   className="absolute inset-0 w-full h-full object-cover object-center"
-                >
-                  {shouldLoadVideo && (
-                    <>
-                      <source src="/selfvid.mp4" type="video/mp4" />
-                      <source src="/herovideobackground.mp4" type="video/mp4" />
-                    </>
-                  )}
-                </video>
+                />
 
                 {/* Editorial vignette for clean HUD readability */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#09090D] via-[#09090D]/15 to-transparent pointer-events-none" />

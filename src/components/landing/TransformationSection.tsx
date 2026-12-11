@@ -56,7 +56,7 @@ export function TransformationSection() {
             icon: Wallet,
             topic: "العروض والأسعار",
             before: "مشاريع صغيرة وبأثمنة ضعيفة",
-            after: "عقود شهرية بين 10,000 و 30,000 درهم",
+            after: "عقود شهرية بين 4,000 و 10,000 درهم",
           },
           {
             icon: FileText,
@@ -89,7 +89,7 @@ export function TransformationSection() {
             icon: Wallet,
             topic: "Revenus",
             before: "Petits projets ponctuels mal payés",
-            after: "Contrats de 10 000 à 30 000 MAD/mois",
+            after: "Contrats de 4 000 à 10 000 MAD/mois",
           },
           {
             icon: FileText,
@@ -121,7 +121,7 @@ export function TransformationSection() {
             icon: Wallet,
             topic: "Pricing",
             before: "Low-paid one-off freelance gigs",
-            after: "10,000 – 30,000 MAD monthly retainers",
+            after: "4,000 – 10,000 MAD monthly retainers",
           },
           {
             icon: FileText,
@@ -323,10 +323,10 @@ export function TransformationSection() {
                 <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse shrink-0" />
                 <span>
                   {language === "ar"
-                    ? "النتيجة: نظام جاهز يوصلك لعقود 15,000 – 30,000 درهم/شهر."
+                    ? "النتيجة: نظام جاهز يوصلك لعقود 4,000 – 10,000 درهم/شهر."
                     : language === "fr"
-                    ? "Résultat : un système prêt pour signer 15 000 – 30 000 MAD/mois."
-                    : "Result: a complete system built for 15K–30K MAD/month retainers."}
+                    ? "Résultat : un système prêt pour signer 4 000 – 10 000 MAD/mois."
+                    : "Result: a complete system built for 4,000 – 10,000 MAD/month retainers."}
                 </span>
               </div>
 

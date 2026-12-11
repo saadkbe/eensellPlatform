@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import {
   Check,
   ShieldCheck,
@@ -11,6 +12,9 @@ import {
   Key,
   Flame,
   CheckCircle2,
+  UserPlus,
+  Landmark,
+  ArrowRight,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/components/landing/LanguageProvider";
@@ -268,6 +272,213 @@ export function PricingSection() {
                       </p>
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* ── ULTRA-HIGH-END 3-STEP PAYMENT FLOW + ALL MOROCCAN BANKS ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55, delay: 0.1 }}
+          className="mt-8 sm:mt-10 rounded-[28px] p-[1.5px] bg-gradient-to-b from-zinc-200/95 via-zinc-200/70 to-zinc-200/50 shadow-[0_24px_65px_-20px_rgba(9,9,11,0.08)]"
+        >
+          <div className="rounded-[26.5px] bg-white overflow-hidden">
+            {/* Top: Compact Luxury 3-Step Payment Stepper */}
+            <div className="p-6 sm:p-8 bg-gradient-to-b from-[#0E0E15] via-[#09090E] to-[#07070B] text-white relative overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[520px] h-[180px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(249,115,22,0.2),transparent_70%)] blur-2xl"
+              />
+
+              <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 text-start">
+                <div className="inline-flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
+                  <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-orange-300">
+                    {language === "ar"
+                      ? "طريقة الانضمام في 3 خطوات بسيطة"
+                      : language === "fr"
+                      ? "Activation en 3 Étapes Simples"
+                      : "3-Step Instant Enrollment"}
+                  </span>
+                </div>
+                <span className="text-[11px] font-semibold text-zinc-400">
+                  {language === "ar"
+                    ? "تفعيل فوري في أقل من ساعة"
+                    : language === "fr"
+                    ? "Accès activé en moins d'1 heure"
+                    : "Account activated in under 1 hour"}
+                </span>
+              </div>
+
+              {/* 3 Horizontal Steps */}
+              <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4">
+                {[
+                  {
+                    num: "01",
+                    icon: UserPlus,
+                    title:
+                      language === "ar"
+                        ? "إنشاء حسابك"
+                        : language === "fr"
+                        ? "Créer votre compte"
+                        : "Create Your Account",
+                    desc:
+                      language === "ar"
+                        ? "سجّل في المنصة في 30 ثانية."
+                        : language === "fr"
+                        ? "Inscription rapide en 30 secondes."
+                        : "Quick 30-second sign up.",
+                  },
+                  {
+                    num: "02",
+                    icon: Landmark,
+                    title:
+                      language === "ar"
+                        ? "تحويل بنكي (499 درهم)"
+                        : language === "fr"
+                        ? "Virement Bancaire (499 MAD)"
+                        : "Bank Transfer (499 MAD)",
+                    desc:
+                      language === "ar"
+                        ? "من تطبيق أي بنك مغربي أو وكالة."
+                        : language === "fr"
+                        ? "Depuis n'importe quelle banque marocaine."
+                        : "From any Moroccan bank app or branch.",
+                  },
+                  {
+                    num: "03",
+                    icon: MessageCircle,
+                    title:
+                      language === "ar"
+                        ? "تأكيد عبر واتساب"
+                        : language === "fr"
+                        ? "Confirmation WhatsApp"
+                        : "WhatsApp Confirmation",
+                    desc:
+                      language === "ar"
+                        ? "أرسل الوصل وادخل مباشرة للمجتمع."
+                        : language === "fr"
+                        ? "Envoyez le reçu et accédez au cercle."
+                        : "Send your receipt & unlock instant access.",
+                  },
+                ].map((step, idx) => {
+                  const Icon = step.icon;
+                  return (
+                    <div
+                      key={step.num}
+                      className="relative rounded-2xl p-4 sm:p-5 bg-white/[0.035] border border-white/[0.08] hover:border-orange-500/35 transition-colors text-start flex items-start gap-3.5"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500/25 via-amber-500/10 to-transparent border border-orange-500/35 flex items-center justify-center text-orange-400 shrink-0 shadow-[0_6px_20px_-6px_rgba(249,115,22,0.45)]">
+                        <Icon className="w-4.5 h-4.5" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <span className="text-[10px] font-mono font-black text-orange-400 tracking-widest">
+                            STEP {step.num}
+                          </span>
+                          {idx < 2 && (
+                            <ArrowRight
+                              className={`hidden md:block w-3.5 h-3.5 text-zinc-600 ${
+                                isRTL ? "rotate-180" : ""
+                              }`}
+                            />
+                          )}
+                        </div>
+                        <h5 className="text-xs sm:text-[13.5px] font-black text-white leading-snug mb-1">
+                          {step.title}
+                        </h5>
+                        <p className="text-[11.5px] text-zinc-400 leading-relaxed">
+                          {step.desc}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Bottom: All Moroccan Banks Accepted Strip */}
+            <div className="px-6 sm:px-8 py-5 sm:py-6 bg-[#FAFAFB] border-t border-zinc-200/80">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-2 mb-4 text-center sm:text-start">
+                <div className="inline-flex items-center gap-2 text-xs font-extrabold text-zinc-900">
+                  <Landmark className="w-4 h-4 text-orange-500 shrink-0" />
+                  <span>
+                    {language === "ar"
+                      ? "يمكنك الدفع عبر التحويل البنكي من جميع البنوك المغربية"
+                      : language === "fr"
+                      ? "Paiement par virement bancaire accepté depuis toutes les banques marocaines"
+                      : "Pay via bank transfer from ANY Moroccan bank"}
+                  </span>
+                </div>
+                <span className="text-[11px] font-semibold text-zinc-500">
+                  {language === "ar"
+                    ? "بدون الحاجة لبطاقة دولية"
+                    : language === "fr"
+                    ? "Aucune carte internationale requise"
+                    : "No international card required"}
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                {/* Real Image Logos */}
+                <div className="inline-flex items-center gap-2 h-10 px-3.5 rounded-xl bg-white border border-zinc-200/90 shadow-2xs">
+                  <Image
+                    src="/Cih-bank.png"
+                    alt="CIH Bank"
+                    width={64}
+                    height={24}
+                    className="h-5 w-auto object-contain"
+                  />
+                  <span className="text-[11px] font-bold text-zinc-800">CIH Bank</span>
+                </div>
+
+                {/* Stylized Authentic Moroccan Bank Badges */}
+                {[
+                  { name: "Attijariwafa", abbr: "AWB", bg: "bg-gradient-to-br from-[#F59E0B] to-[#DC2626]" },
+                  { name: "Banque Populaire", abbr: "BP", bg: "bg-gradient-to-br from-[#EA580C] to-[#B45309]" },
+                  { name: "Bank of Africa", abbr: "BMCE", bg: "bg-gradient-to-br from-[#1D4ED8] to-[#0F172A]" },
+                  { name: "CFG Bank", abbr: "CFG", bg: "bg-gradient-to-br from-[#0F172A] to-[#334155]" },
+                  { name: "Société Générale", abbr: "SG", bg: "bg-gradient-to-br from-[#DC2626] to-[#18181B]" },
+                  { name: "Crédit Agricole", abbr: "CAM", bg: "bg-gradient-to-br from-[#059669] to-[#065F46]" },
+                  { name: "Al Barid Bank", abbr: "ABB", bg: "bg-gradient-to-br from-[#CA8A04] to-[#78350F]" },
+                ].map((bank) => (
+                  <div
+                    key={bank.name}
+                    className="inline-flex items-center gap-2 h-10 px-3 rounded-xl bg-white border border-zinc-200/90 shadow-2xs"
+                  >
+                    <span
+                      className={`px-1.5 py-0.5 rounded-md ${bank.bg} text-white text-[9.5px] font-black tracking-tight font-mono`}
+                    >
+                      {bank.abbr}
+                    </span>
+                    <span className="text-[11px] font-bold text-zinc-800 whitespace-nowrap">
+                      {bank.name}
+                    </span>
+                  </div>
+                ))}
+
+                <div className="inline-flex items-center gap-2 h-10 px-3.5 rounded-xl bg-white border border-zinc-200/90 shadow-2xs">
+                  <Image
+                    src="/wafacash-logo-png_seeklogo-251985.png"
+                    alt="Wafacash"
+                    width={64}
+                    height={22}
+                    className="h-4.5 w-auto object-contain"
+                  />
+                </div>
+
+                <div className="inline-flex items-center gap-2 h-10 px-3.5 rounded-xl bg-white border border-zinc-200/90 shadow-2xs">
+                  <Image
+                    src="/cashplus-logo-png_seeklogo-384674.png"
+                    alt="Cash Plus"
+                    width={64}
+                    height={22}
+                    className="h-4.5 w-auto object-contain"
+                  />
                 </div>
               </div>
             </div>

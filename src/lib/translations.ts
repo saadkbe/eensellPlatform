@@ -214,12 +214,12 @@ export const translations = {
     fcta_badge: "التسجيل في الدفعة التأسيسية • وصول فوري",
     fcta_title_1: "وكالتك الذكية للذكاء الاصطناعي",
     fcta_title_2: "تبدأ رحلتها اليوم.",
-    fcta_sub: "توقف عن انتظار 'الوقت المثالي'. أكثر من 350 رائد أعمال مغربي يستخدمون المنصة لاستخراج العملاء، إرسال رسائل الواتساب بالدارجة، وتوقيع عقود بمبالغ ممتازة.",
+    fcta_sub: "توقف عن انتظار 'الوقت المثالي'. أكثر من 1,370 عضو ورائد أعمال مغربي داخل المجتمع يتعلمون ويبنون أنظمة ذكاء اصطناعي ويوقعون عقوداً بين 4,000 و 10,000 درهم.",
     fcta_cta_primary: "ادخل للمجتمع الخاص — 499 درهم",
     fcta_cta_secondary: "تواصل معنا مباشرة عبر الواتساب",
     fcta_trust_1: "دفع آمن 100%",
     fcta_trust_2: "مفاتيح API خاصة بك",
-    fcta_trust_3: "مجتمع 350+ مؤسس",
+    fcta_trust_3: "مجتمع +1,370 عضو",
 
     // ── V2 Footer ──
     footer_tagline: "المنظومة الأولى بالمغرب لمساحات العمل والتعليم العملي لرواد أعمال وكالات الذكاء الاصطناعي.",
@@ -1057,12 +1057,12 @@ export const translations = {
     fcta_badge: "Inscriptions Cohorte Fondatrice • Accès Immédiat",
     fcta_title_1: "Votre Agence IA Autonome",
     fcta_title_2: "Commence Dès Aujourd'hui.",
-    fcta_sub: "N'attendez plus le 'moment idéal'. Plus de 350 fondateurs marocains utilisent déjà l'espace pour extraire des prospects, envoyer des messages en Darija et signer des contrats à 15 000 MAD.",
+    fcta_sub: "N'attendez plus le 'moment idéal'. Plus de 1 370 membres marocains construisent déjà leurs systèmes IA, prospectent en Darija et signent des contrats entre 4 000 et 10 000 MAD.",
     fcta_cta_primary: "Intégrer le Cercle Privé — 499 MAD",
     fcta_cta_secondary: "Discuter avec le Support WhatsApp",
     fcta_trust_1: "Paiement Sécurisé 100%",
     fcta_trust_2: "Vos Propres Clés API",
-    fcta_trust_3: "Communauté de 350+ Fondateurs",
+    fcta_trust_3: "Communauté de 1 370+ Membres",
 
     // ── V2 Footer ──
     footer_tagline: "L'écosystème de référence au Maroc pour la formation pratique et les outils des fondateurs d'agences IA.",
@@ -1900,12 +1900,12 @@ export const translations = {
     fcta_badge: "FOUNDING COHORT ENROLLMENT • INSTANT ACCESS",
     fcta_title_1: "Your Autonomous AI Agency",
     fcta_title_2: "Starts Right Now.",
-    fcta_sub: "Stop waiting for the 'perfect moment.' Over 350 Moroccan agency founders are already using the Workspace to extract leads, launch Darija WhatsApp pitches, and close 15,000 MAD retainers.",
+    fcta_sub: "Stop waiting for the 'perfect moment.' Over 1,370 Moroccan members are already inside building AI systems, launching Darija outreach, and closing 4,000 – 10,000 MAD client retainers.",
     fcta_cta_primary: "Enter the Private Circle — 499 MAD",
     fcta_cta_secondary: "Chat on WhatsApp Support",
     fcta_trust_1: "100% Secure Checkout",
     fcta_trust_2: "BYO API Keys",
-    fcta_trust_3: "350+ Founder Community",
+    fcta_trust_3: "1,370+ Member Community",
 
     // ── V2 Footer ──
     footer_tagline: "The premier autonomous AI agency workspace & ecosystem for Moroccan entrepreneurs and agency founders.",

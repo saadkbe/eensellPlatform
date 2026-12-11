@@ -50,6 +50,48 @@ export function FaqSection() {
           ? "كتاخد وصول كامل لتحدي الـ 60 يوماً مع 9 وحدات تطبيقية، قوالب Make.com الجاهزة، وشهر كامل مجاناً في نظام Eensell Workspace OS لاستخراج العملاء وإدارة الصفقات. هاد 499 درهم مخصصة لتحدي الـ 60 يوماً، وملي كيسالي كيبدا إصدار جديد. وبالنسبة لمساحة العمل Workspace كتقدر تجددها باختيارك بين 3 أشهر (499 درهم)، 6 أشهر (799 درهم)، أو سنة كاملة (1,299 درهم)."
           : t("faq_a4"),
     },
+    {
+      q:
+        language === "ar"
+          ? "أنا خدام أو كنقرا في الجامعة — شحال ديال الوقت كنحتاج يومياً؟"
+          : language === "fr"
+          ? "J'ai les études ou un emploi 9h–17h — combien de temps par jour faut-il ?"
+          : "I have university or a 9–5 job — how much time per day do I need?",
+      a:
+        language === "ar"
+          ? "ساعة إلى ساعتين يومياً كافية تماماً. جميع الدروس مسجلة ومقسمة لخطوات قصيرة وتطبيقية، وحتى اللقاءات الأسبوعية المباشرة كتبقى مسجلة في الأرشيف باش تقدر تتفرج فيها في أي وقت يناسبك."
+          : language === "fr"
+          ? "1 à 2 heures par jour suffisent largement. Toutes les leçons sont enregistrées en modules courts et actionnables, et chaque session live hebdomadaire est disponible en replay 24h/24."
+          : "1 to 2 hours per day is more than enough. All lessons are bite-sized and on-demand, and every weekly live call is recorded and added to the replay vault so you never miss anything.",
+    },
+    {
+      q:
+        language === "ar"
+          ? "واش ضروري نكون كنهضر بالفرنسية أو الإنجليزية بطلاقة؟"
+          : language === "fr"
+          ? "Faut-il parler parfaitement français ou anglais ?"
+          : "Do I need to be fluent in French or English?",
+      a:
+        language === "ar"
+          ? "لا أبداً. التكوين كامل مشروح بالدارجة المغربية وبأسلوب بسيط، والرسائل الصوتية للزبائن بالدارجة. وبالنسبة للإيميلات والعروض الرسمية بالفرنسية أو الإنجليزية، أدوات الذكاء الاصطناعي داخل Workspace كتكتبها ليك باحترافية في ثواني."
+          : language === "fr"
+          ? "Pas du tout. La formation est expliquée clairement en Darija, les scripts vocaux WhatsApp sont prêts en Darija, et l'IA intégrée dans le Workspace rédige tous vos emails et devis professionnels en français ou en anglais en quelques secondes."
+          : "Not at all. The training is explained simply in Darija, the WhatsApp outreach scripts are ready in Darija, and the built-in AI inside Workspace writes professional French or English emails and proposals for you in seconds.",
+    },
+    {
+      q:
+        language === "ar"
+          ? "واش خاصني تكون عندي شركة (SARL أو المقاول الذاتي) باش نبدا؟"
+          : language === "fr"
+          ? "Faut-il déjà avoir une entreprise (Auto-Entrepreneur ou SARL) pour commencer ?"
+          : "Do I need a registered company (Auto-Entrepreneur / SARL) to start?",
+      a:
+        language === "ar"
+          ? "لا، ما تحتاجش شركة باش تبدا تتعلم أو تجيب أول زبون. تقدر تبدا دابا، وبمجرد ما تبدأ توقع أول عقودك تقدر تصاوب بطاقة المقاول الذاتي (Auto-Entrepreneur) فالمغرب بسهولة وبشكل مجاني."
+          : language === "fr"
+          ? "Non, vous n'avez besoin d'aucun statut juridique pour démarrer et décrocher vos premiers clients. Dès vos premiers contrats, vous pourrez obtenir le statut Auto-Entrepreneur au Maroc très simplement et gratuitement."
+          : "No — you don't need a registered company to start learning or sign your first client. Once your first deals come in, you can easily register as an Auto-Entrepreneur in Morocco for free.",
+    },
   ];
 
   const toggleFaq = (idx: number) => {
