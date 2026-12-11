@@ -423,20 +423,22 @@ export function PricingSection() {
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                {/* Real Image Logos */}
-                <div className="inline-flex items-center gap-2 h-10 px-3.5 rounded-xl bg-white border border-zinc-200/90 shadow-2xs">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                {/* Real Image Logo: CIH Bank */}
+                <div className="flex items-center justify-center gap-2.5 h-14 px-4 rounded-2xl bg-white border border-zinc-200/90 shadow-xs hover:border-orange-300/80 transition-colors">
                   <Image
                     src="/Cih-bank.png"
                     alt="CIH Bank"
-                    width={64}
-                    height={24}
-                    className="h-5 w-auto object-contain"
+                    width={110}
+                    height={36}
+                    className="h-8 w-auto object-contain"
                   />
-                  <span className="text-[11px] font-bold text-zinc-800">CIH Bank</span>
+                  <span className="text-xs sm:text-[13px] font-extrabold text-zinc-900 whitespace-nowrap">
+                    CIH Bank
+                  </span>
                 </div>
 
-                {/* Stylized Authentic Moroccan Bank Badges */}
+                {/* Authentic Moroccan Bank Cards */}
                 {[
                   { name: "Attijariwafa", abbr: "AWB", bg: "bg-gradient-to-br from-[#F59E0B] to-[#DC2626]" },
                   { name: "Banque Populaire", abbr: "BP", bg: "bg-gradient-to-br from-[#EA580C] to-[#B45309]" },
@@ -448,36 +450,38 @@ export function PricingSection() {
                 ].map((bank) => (
                   <div
                     key={bank.name}
-                    className="inline-flex items-center gap-2 h-10 px-3 rounded-xl bg-white border border-zinc-200/90 shadow-2xs"
+                    className="flex items-center justify-center gap-2.5 h-14 px-3.5 rounded-2xl bg-white border border-zinc-200/90 shadow-xs hover:border-orange-300/80 transition-colors"
                   >
                     <span
-                      className={`px-1.5 py-0.5 rounded-md ${bank.bg} text-white text-[9.5px] font-black tracking-tight font-mono`}
+                      className={`px-2 py-1 rounded-lg ${bank.bg} text-white text-[11px] font-black tracking-tight font-mono shadow-xs shrink-0`}
                     >
                       {bank.abbr}
                     </span>
-                    <span className="text-[11px] font-bold text-zinc-800 whitespace-nowrap">
+                    <span className="text-xs sm:text-[13px] font-extrabold text-zinc-900 truncate">
                       {bank.name}
                     </span>
                   </div>
                 ))}
 
-                <div className="inline-flex items-center gap-2 h-10 px-3.5 rounded-xl bg-white border border-zinc-200/90 shadow-2xs">
+                {/* Real Image Logo: Wafacash */}
+                <div className="flex items-center justify-center h-14 px-4 rounded-2xl bg-white border border-zinc-200/90 shadow-xs hover:border-orange-300/80 transition-colors">
                   <Image
                     src="/wafacash-logo-png_seeklogo-251985.png"
                     alt="Wafacash"
-                    width={64}
-                    height={22}
-                    className="h-4.5 w-auto object-contain"
+                    width={130}
+                    height={38}
+                    className="h-8 w-auto object-contain"
                   />
                 </div>
 
-                <div className="inline-flex items-center gap-2 h-10 px-3.5 rounded-xl bg-white border border-zinc-200/90 shadow-2xs">
+                {/* Real Image Logo: Cash Plus */}
+                <div className="flex items-center justify-center h-14 px-4 rounded-2xl bg-white border border-zinc-200/90 shadow-xs hover:border-orange-300/80 transition-colors">
                   <Image
                     src="/cashplus-logo-png_seeklogo-384674.png"
                     alt="Cash Plus"
-                    width={64}
-                    height={22}
-                    className="h-4.5 w-auto object-contain"
+                    width={130}
+                    height={38}
+                    className="h-8 w-auto object-contain"
                   />
                 </div>
               </div>
