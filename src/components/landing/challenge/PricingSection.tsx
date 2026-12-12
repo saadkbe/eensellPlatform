@@ -55,7 +55,7 @@ export function PricingSection() {
               </p>
               <ul className="space-y-3.5 text-sm text-[#F7F8FA]">
                 {[
-                  "9 dyal les modules d'formation (vidéos over-the-shoulder)",
+                  "7 dyal les modules d'formation + modules jdad kol simana (vidéos over-the-shoulder)",
                   "Make.com workflows wajdin l'telechargement",
                   "Roadmap 60 youm m9ssma nhar b nhar",
                   "Replays dyal les sessions live",

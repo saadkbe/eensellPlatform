@@ -2,7 +2,7 @@ import { Check, ShieldCheck, XCircle } from "lucide-react";
 import { SectionHeading, cardSurface } from "./primitives";
 
 const INCLUDED = [
-  "Accès kamel l 9 dyal les modules d'formation (dourous video step-by-step)",
+  "Accès kamel l 7 dyal les modules d'formation + modules jdad kol simana (dourous video step-by-step)",
   "Workflows Make.com téléchargeables w wajdin direct l'tatbiq",
   "Feuille de route dyal 60 youm m9ssma nhar b nhar",
   "Accès l les sessions d'Live replays msejlin f platforme",

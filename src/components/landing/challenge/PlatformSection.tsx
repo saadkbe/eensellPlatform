@@ -6,7 +6,7 @@ import { LiveCommunityWidget } from "./LiveCommunityWidget";
 const PLATFORM_FEATURES = [
   {
     icon: BookOpen,
-    title: "Programme dial 60 Yom (9 Modules)",
+    title: "Programme dial 60 Yom (7 Modules + Ajouts Chaque Semaine)",
     desc: "Vidéos over-the-shoulder. Choufni kifach kan-cliki, kan-bni, w kan-deployi étape par étape.",
   },
   {

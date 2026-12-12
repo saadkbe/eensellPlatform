@@ -12,6 +12,7 @@ import {
   Play,
   Sparkles,
   ChevronRight,
+  Clock,
 } from "lucide-react";
 import { useLanguage } from "@/components/landing/LanguageProvider";
 
@@ -55,7 +56,7 @@ export function UniversitySection() {
       code: "M5",
       title: t("uni_m5_title"),
       desc: t("uni_m5_desc"),
-      image: "/modules/mod13_video.webp",
+      image: "/modules/mod3_content.webp",
       lessons: t("uni_m5_lessons"),
       tag: t("uni_m5_tag"),
     },
@@ -74,22 +75,6 @@ export function UniversitySection() {
       image: "/modules/mod9_client.webp",
       lessons: t("uni_m7_lessons"),
       tag: t("uni_m7_tag"),
-    },
-    {
-      code: "M8",
-      title: t("uni_m8_title"),
-      desc: t("uni_m8_desc"),
-      image: "/modules/mod15_money.webp",
-      lessons: t("uni_m8_lessons"),
-      tag: t("uni_m8_tag"),
-    },
-    {
-      code: "M9",
-      title: t("uni_m9_title"),
-      desc: t("uni_m9_desc"),
-      image: "/modules/mod18_prompt.webp",
-      lessons: t("uni_m9_lessons"),
-      tag: t("uni_m9_tag"),
     },
   ];
 
@@ -164,6 +149,126 @@ export function UniversitySection() {
           </div>
         </div>
       ))}
+
+      {/* Upcoming Weekly Modules Card */}
+      <div
+        key={`${trackPrefix}-upcoming`}
+        dir={dir}
+        className="w-[285px] sm:w-[325px] md:w-[345px] shrink-0 rounded-[28px] bg-gradient-to-b from-[#171210] via-[#0E0B0A] to-[#08080D] border border-dashed border-orange-500/35 hover:border-orange-400/70 shadow-[inset_0_1px_0_rgba(249,115,22,0.14),0_22px_55px_-12px_rgba(0,0,0,0.75)] hover:shadow-[inset_0_1px_0_rgba(249,115,22,0.22),0_28px_65px_-12px_rgba(249,115,22,0.25)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group select-none cursor-pointer relative"
+      >
+        <span
+          aria-hidden="true"
+          className="absolute top-0 inset-x-8 h-[2px] rounded-full bg-gradient-to-r from-transparent via-orange-400 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-300 z-20"
+        />
+
+        <div>
+          {/* 1:1 Upcoming Visual Showcase */}
+          <div className="relative aspect-square w-full overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(249,115,22,0.18)_0%,rgba(12,10,14,0.95)_68%,#06060A_100%)] border-b border-white/[0.07] flex flex-col items-center justify-center p-6 text-center">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[linear-gradient(to_right,rgba(249,115,22,0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(249,115,22,0.07)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none"
+            />
+
+            {/* Top Badges */}
+            <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between pointer-events-none z-10">
+              <span className="px-2.5 py-1 rounded-full text-[11px] font-black bg-gradient-to-r from-orange-500 to-amber-500 text-white font-mono shadow-[0_4px_16px_rgba(249,115,22,0.45)] border border-white/20">
+                M8+
+              </span>
+              <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-orange-500/15 backdrop-blur-xl text-orange-300 border border-orange-500/30">
+                {language === "ar"
+                  ? "كل أسبوع"
+                  : language === "fr"
+                  ? "Chaque Semaine"
+                  : "Weekly Drops"}
+              </span>
+            </div>
+
+            <div className="relative z-10 flex flex-col items-center">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500/25 via-amber-500/15 to-transparent border border-orange-400/40 flex items-center justify-center text-orange-400 shadow-[0_0_40px_rgba(249,115,22,0.3)] group-hover:scale-110 transition-transform duration-500 mb-5">
+                <Sparkles className="w-8 h-8" />
+              </div>
+              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-orange-400/90 font-bold mb-2">
+                {language === "ar"
+                  ? "تحديثات مستمرة"
+                  : language === "fr"
+                  ? "AJOUTS CONTINUS"
+                  : "ALWAYS EXPANDING"}
+              </span>
+              <p className="text-2xl sm:text-[26px] font-black tracking-tight text-white leading-tight">
+                {language === "ar" ? (
+                  <>
+                    وحدات جديدة
+                    <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">
+                      كل أسبوع
+                    </span>
+                  </>
+                ) : language === "fr" ? (
+                  <>
+                    NOUVEAUX MODULES
+                    <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">
+                      CHAQUE SEMAINE
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    NEW MODULES
+                    <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">
+                      EVERY WEEK
+                    </span>
+                  </>
+                )}
+              </p>
+            </div>
+
+            {/* Bottom Pill */}
+            <div className="absolute bottom-3.5 ltr:left-3.5 rtl:right-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/75 backdrop-blur-xl text-orange-200 text-[11px] font-semibold border border-orange-500/25 z-10 pointer-events-none shadow-lg">
+              <Clock className="w-3 h-3 text-orange-400" />
+              <span>
+                {language === "ar"
+                  ? "إصدارات أسبوعية"
+                  : language === "fr"
+                  ? "Sorties hebdomadaires"
+                  : "Dropping Weekly"}
+              </span>
+            </div>
+          </div>
+
+          {/* Course Content */}
+          <div className="p-5 sm:p-6 text-start">
+            <h3 className="text-base sm:text-[17px] font-black text-white mb-2 leading-snug group-hover:text-orange-300 transition-colors line-clamp-2">
+              {language === "ar"
+                ? "وحدات وتدريبات جديدة كل أسبوع"
+                : language === "fr"
+                ? "Modules & Playbooks Ajoutés Chaque Semaine"
+                : "Upcoming Modules Dropping Every Week"}
+            </h3>
+            <p className="text-xs sm:text-[13px] text-zinc-400 leading-relaxed line-clamp-3">
+              {language === "ar"
+                ? "المكتبة لا تتوقف عند 7 وحدات — نضيف كل أسبوع وحدات، قوالب أتمتة، واستراتيجيات ذكاء اصطناعي جديدة مجاناً لجميع الأعضاء."
+                : language === "fr"
+                ? "La bibliothèque ne s'arrête pas à 7 modules : de nouveaux modules, workflows IA et playbooks clients sont ajoutés chaque semaine sans frais supplémentaires."
+                : "The library doesn't stop at 7 modules — fresh AI playbooks, workflows, and new deep-dive modules drop every single week at no extra cost."}
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom Card Footer */}
+        <div className="mx-5 sm:mx-6 mb-5 pt-3.5 border-t border-white/[0.07] flex items-center justify-between text-xs font-semibold">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-300 font-bold text-[11px]">
+            <Sparkles className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+            <span>
+              {language === "ar"
+                ? "مشمول مجاناً"
+                : language === "fr"
+                ? "Inclus Gratuitement"
+                : "Included Free"}
+            </span>
+          </span>
+          <span className="text-[11px] text-orange-300/80 font-mono px-2 py-0.5 rounded-md bg-orange-500/10 border border-orange-500/20">
+            +WEEKLY
+          </span>
+        </div>
+      </div>
     </div>
   );
 
@@ -283,10 +388,10 @@ export function UniversitySection() {
             <Sparkles className="w-3.5 h-3.5 text-orange-400 animate-pulse" />
             <span>
               {isRTL
-                ? "تصفح المكتبة بالكامل • مرر الفأرة للإيقاف المؤقت"
+                ? "7 وحدات أساسية + وحدات جديدة كل أسبوع • مرر الفأرة للإيقاف المؤقت"
                 : language === "fr"
-                ? "Bibliothèque complète • Survolez une formation pour mettre en pause"
-                : "Continuous AI Library • Hover over any course to pause"}
+                ? "7 Modules + Nouveaux chaque semaine • Survolez une formation pour mettre en pause"
+                : "7 Core Modules + New Drops Every Week • Hover over any course to pause"}
             </span>
           </motion.div>
         </div>
@@ -383,10 +488,10 @@ export function UniversitySection() {
               <span className="relative inline-flex items-center justify-center gap-2 h-13 px-8 sm:px-10 rounded-full bg-gradient-to-r from-[#FF8A5B] via-[#F97316] to-[#FFB347] text-white text-xs sm:text-sm font-black tracking-tight border border-white/35 shadow-[0_0_30px_rgba(249,115,22,0.55),inset_0_1px_12px_rgba(255,255,255,0.4)] hover:brightness-110 hover:-translate-y-0.5 transition-all duration-200">
                 <span>
                   {language === "ar"
-                    ? "افتح جميع الوحدات الـ 9 مع Eensell V2 — 499 درهم"
+                    ? "افتح الوحدات الـ 7 + التحديثات الأسبوعية مع Eensell V2 — 499 درهم"
                     : language === "fr"
-                    ? "Débloquer les 9 Modules avec Eensell V2 — 499 MAD"
-                    : "Unlock All 9 Modules with Eensell V2 — 499 MAD"}
+                    ? "Débloquer les 7 Modules + Ajouts Hebdo avec Eensell V2 — 499 MAD"
+                    : "Unlock All 7 Modules + Weekly Drops with Eensell V2 — 499 MAD"}
                 </span>
                 <ChevronRight
                   className={`w-4 h-4 stroke-[3] transition-transform duration-200 ${
