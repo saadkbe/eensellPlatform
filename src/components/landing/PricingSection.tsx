@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/components/landing/LanguageProvider";
+import { FounderVoiceNote } from "@/components/landing/FounderVoiceNote";
 
 export function PricingSection() {
   const { dir, t, isRTL, language } = useLanguage();
@@ -137,7 +138,7 @@ export function PricingSection() {
                 </p>
 
                 {/* Monumental Price Box */}
-                <div className="mb-7 p-5 rounded-2xl bg-white/[0.04] border border-white/10">
+                <div className="mb-5 p-5 rounded-2xl bg-white/[0.04] border border-white/10">
                   <div dir="ltr" className="flex items-baseline gap-2 rtl:justify-end">
                     <span className="text-5xl font-black text-white font-mono tracking-tight tabular-nums">
                       {t("pricing_v2_price")}
@@ -153,6 +154,11 @@ export function PricingSection() {
                     <CheckCircle2 className="w-3.5 h-3.5 text-orange-400 shrink-0" />
                     <span>{t("pricing_v2_frequency")}</span>
                   </p>
+                </div>
+
+                {/* 20s WhatsApp-Style Founder Voice Note */}
+                <div className="mb-6">
+                  <FounderVoiceNote />
                 </div>
               </div>
 
