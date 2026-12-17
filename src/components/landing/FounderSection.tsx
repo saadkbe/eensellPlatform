@@ -168,7 +168,7 @@ export function FounderSection() {
       ref={sectionRef}
       id="founder"
       dir={dir}
-      className="relative py-22 sm:py-32 bg-[#FAFAFB] text-zinc-950 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-28 bg-[#FAFAFB] text-zinc-950 overflow-hidden"
     >
       {/* Subtle porcelain grid + soft warm aura */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">

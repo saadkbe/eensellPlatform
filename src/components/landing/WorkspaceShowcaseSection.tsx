@@ -1,70 +1,110 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   MapPin,
   MessageSquare,
   Mail,
-  FileText,
-  Layers,
+  Users,
+  Receipt,
   Key,
-  ShieldCheck,
   Sparkles,
   ArrowRight,
   CheckCircle2,
-  BookmarkCheck,
+  Check,
 } from "lucide-react";
 import { useLanguage } from "@/components/landing/LanguageProvider";
+import {
+  ScraperLiveAnimation,
+  WhatsappLiveAnimation,
+  EmailDrafterLiveAnimation,
+  CrmLiveAnimation,
+  InvoicesLiveAnimation,
+} from "@/components/landing/workspace-animations";
 
 export function WorkspaceShowcaseSection() {
   const { dir, t, isRTL, language } = useLanguage();
-  const [activeTool, setActiveTool] = useState(0);
 
-  const workspaceTools = [
+  const scraperHighlights =
+    language === "ar"
+      ? [
+          "استخراج أرقام واتساب، تقييمات، وعناوين حقيقية في أي مدينة مغربية",
+          "تصنيف تلقائي للعملاء الساخنين (HOT Leads) على خريطة تفاعلية",
+          "إضافة بنقرة واحدة للـ CRM أو فتح محادثة واتساب مباشرة",
+        ]
+      : language === "fr"
+      ? [
+          "Numéros WhatsApp, notes Google et adresses vérifiées par ville",
+          "Détection automatique des prospects chauds (HOT) sur carte live",
+          "Enregistrement 1-clic dans le CRM ou lancement WhatsApp direct",
+        ]
+      : [
+          "Verified WhatsApp numbers, Google ratings & addresses in any city",
+          "Automatic HOT lead scoring pinned live on an interactive map",
+          "1-click Save to CRM or launch a personalized WhatsApp pitch",
+        ];
+
+  const secondaryCards = [
     {
-      icon: MapPin,
-      name: t("ws_tool1_name"),
-      tag: t("ws_tool1_step"),
-      desc: t("ws_tool1_desc"),
-      metric: language === "ar" ? "+200 عميل / 3 دقائق" : "200+ Leads / 3 Min",
-    },
-    {
-      icon: Layers,
-      name: t("ws_tool2_name"),
-      tag: t("ws_tool2_step"),
-      desc: t("ws_tool2_desc"),
-      metric: language === "ar" ? "تتبع فوري بالدرهم" : "Live MAD Pipeline",
-    },
-    {
+      step: "02",
       icon: MessageSquare,
+      accent: "emerald",
       name: t("ws_tool3_name"),
       tag: t("ws_tool3_step"),
       desc: t("ws_tool3_desc"),
-      metric: language === "ar" ? "84.6% نسبة تجاوب" : "84.6% Reply Rate",
+      metric:
+        language === "ar"
+          ? "نصوص + صوتيات بالدارجة"
+          : language === "fr"
+          ? "Scripts + Vocaux Darija"
+          : "Darija Scripts + Voice Notes",
+      preview: <WhatsappLiveAnimation />,
     },
     {
+      step: "03",
       icon: Mail,
+      accent: "purple",
       name: t("ws_tool4_name"),
       tag: t("ws_tool4_step"),
       desc: t("ws_tool4_desc"),
-      metric: language === "ar" ? "GPT-4o + إرسال مباشر" : "GPT-4o + 1-Click Send",
+      metric:
+        language === "ar"
+          ? "فحص السبام + إرسال Gmail"
+          : language === "fr"
+          ? "Anti-Spam + Envoi Gmail"
+          : "Spam Check + 1-Click Gmail",
+      preview: <EmailDrafterLiveAnimation />,
     },
     {
-      icon: FileText,
+      step: "04",
+      icon: Users,
+      accent: "indigo",
+      name: t("ws_tool2_name"),
+      tag: t("ws_tool2_step"),
+      desc: t("ws_tool2_desc"),
+      metric:
+        language === "ar"
+          ? "تتبع الصفقات والـ RDV بالدرهم"
+          : language === "fr"
+          ? "Suivi RDV & Deals en MAD"
+          : "Live MAD Pipeline & Bookings",
+      preview: <CrmLiveAnimation />,
+    },
+    {
+      step: "05",
+      icon: Receipt,
+      accent: "teal",
       name: t("ws_tool5_name"),
       tag: t("ws_tool5_step"),
       desc: t("ws_tool5_desc"),
-      metric: language === "ar" ? "Devis + PDF بالدرهم" : "Moroccan MAD PDF",
-    },
-    {
-      icon: BookmarkCheck,
-      name: t("ws_tool6_name"),
-      tag: t("ws_tool6_step"),
-      desc: t("ws_tool6_desc"),
-      metric: language === "ar" ? "حفظ سحابي تلقائي" : "Auto Cloud Sync",
+      metric:
+        language === "ar"
+          ? "Devis + فواتير PDF بالدرهم"
+          : language === "fr"
+          ? "Devis & Factures PDF (MAD)"
+          : "1-Click Moroccan MAD PDF",
+      preview: <InvoicesLiveAnimation />,
     },
   ];
 
@@ -72,41 +112,44 @@ export function WorkspaceShowcaseSection() {
     <section
       id="workspace"
       dir={dir}
-      className="relative py-22 sm:py-32 bg-[#FAFAFB] text-zinc-950 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-28 bg-[#FAFAFB] text-zinc-950 overflow-hidden"
     >
       {/* Subtle porcelain architectural grid */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
         <div
-          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(9,9,11,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(9,9,11,0.035)_1px,transparent_1px)] bg-[size:64px_64px]"
+          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(9,9,11,0.032)_1px,transparent_1px),linear-gradient(to_bottom,rgba(9,9,11,0.032)_1px,transparent_1px)] bg-[size:56px_56px]"
           style={{
             maskImage:
-              "radial-gradient(ellipse 85% 65% at 50% 15%, #000 30%, transparent 100%)",
+              "radial-gradient(ellipse 85% 65% at 50% 18%, #000 30%, transparent 100%)",
             WebkitMaskImage:
-              "radial-gradient(ellipse 85% 65% at 50% 15%, #000 30%, transparent 100%)",
+              "radial-gradient(ellipse 85% 65% at 50% 18%, #000 30%, transparent 100%)",
           }}
         />
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(249,115,22,0.09)_0%,rgba(251,191,36,0.04)_45%,transparent_75%)] blur-3xl" />
+        <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(16,185,129,0.08)_0%,rgba(249,115,22,0.06)_48%,transparent_75%)] blur-3xl" />
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* ── EDITORIAL HEADER ── */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-zinc-200/90 shadow-[0_2px_10px_rgba(9,9,11,0.04)] mb-5 text-[11px] sm:text-xs font-bold text-zinc-800 tracking-wide uppercase"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-emerald-200/90 shadow-[0_2px_10px_rgba(9,9,11,0.04)] mb-4 text-[11px] sm:text-xs font-extrabold text-zinc-800 tracking-wide uppercase"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>{t("ws_badge")}</span>
           </motion.div>
 
           <motion.h2
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.08 }}
-            className="text-center text-3xl sm:text-4xl md:text-[3.25rem] font-black text-zinc-950 tracking-[-0.03em] leading-[1.1] mb-4"
+            transition={{ delay: 0.06 }}
+            className="text-center text-[1.85rem] sm:text-4xl md:text-[3.1rem] font-black text-zinc-950 tracking-[-0.03em] leading-[1.12] mb-3.5 text-balance"
           >
             {t("ws_title_1")}{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#D97706]">
@@ -115,216 +158,172 @@ export function WorkspaceShowcaseSection() {
           </motion.h2>
 
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.14 }}
-            className="text-center text-sm sm:text-base text-zinc-500 font-medium max-w-2xl mx-auto leading-relaxed"
+            transition={{ delay: 0.12 }}
+            className="text-center text-xs sm:text-base text-zinc-600 font-medium max-w-2xl mx-auto leading-relaxed"
           >
-            {t("ws_sub")}
+            {language === "ar"
+              ? "شاهد أدوات Eensell Workspace الحقيقية وهي تشتغل أمامك مباشرة — من استخراج الشركات من خرائط جوجل حتى إرسال الفاتورة بالدرهم."
+              : language === "fr"
+              ? "Découvrez les 5 vrais outils d'Eensell Workspace en action — de l'extraction Google Maps jusqu'à la facture PDF en MAD."
+              : "Watch all 5 real Eensell Workspace tools in live action — from Google Maps lead scraping all the way to Moroccan MAD invoicing."}
           </motion.p>
         </div>
 
-        {/* ── SIGNATURE OBSIDIAN RADIANT-RIM DASHBOARD STAGE ── */}
+        {/* ── CARD 1 (FEATURED WIDE): GOOGLE MAPS LEAD SCRAPER ── */}
         <motion.div
-          initial={{ opacity: 0, y: 26 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="relative max-w-5xl mx-auto mb-12 sm:mb-16"
+          transition={{ duration: 0.5 }}
+          className="mb-5 sm:mb-6 rounded-[24px] sm:rounded-[30px] p-[1.5px] bg-gradient-to-b from-emerald-500/45 via-zinc-200/90 to-zinc-200/70 shadow-[0_24px_65px_-22px_rgba(9,9,11,0.14)]"
         >
-          {/* Ambient glow behind dark chassis */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-4 rounded-[36px] bg-gradient-to-b from-orange-500/20 via-amber-400/10 to-zinc-950/15 blur-2xl opacity-75"
-          />
-
-          {/* Signature Radiant Top-Border Obsidian Bezel (Echoing Hero VSL) */}
-          <div className="relative rounded-[24px] sm:rounded-[32px] p-[2.5px] sm:p-[3px] bg-gradient-to-b from-[#FF6B4A] via-[#F97316]/50 to-zinc-800 shadow-[0_35px_95px_-22px_rgba(9,9,11,0.34)]">
-            <div className="relative rounded-[21.5px] sm:rounded-[29px] bg-[#09090D] overflow-hidden">
-              {/* Sleek Dark Browser Bar */}
-              <div className="px-4 sm:px-6 h-11 sm:h-12 bg-[#0D0D12] border-b border-white/[0.08] flex items-center justify-between gap-4">
-                <div dir="ltr" className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-orange-500/80" />
-                </div>
-
-                <div
-                  dir="ltr"
-                  className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/[0.08] text-[11px] font-mono text-zinc-300"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5 text-orange-400 shrink-0" />
-                  <span className="truncate">workspace.eensell.agency</span>
-                </div>
-
-                <div className="inline-flex items-center gap-2">
-                  <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-[11px] font-semibold text-zinc-300 hidden sm:inline">
-                    {language === "ar"
-                      ? "نسخة سحابية مباشرة"
-                      : language === "fr"
-                      ? "Cloud Direct"
-                      : "Live Cloud OS"}
+          <div className="rounded-[22.5px] sm:rounded-[28.5px] bg-white p-4 sm:p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center overflow-hidden">
+            {/* Left Copy */}
+            <div className="lg:col-span-5 flex flex-col justify-between space-y-4 text-start min-w-0">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2">
+                    <div className="w-10 h-10 rounded-xl bg-slate-950 text-white flex items-center justify-center shadow-md shrink-0">
+                      <MapPin className="w-4.5 h-4.5 text-emerald-400" />
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      01 • {t("ws_tool1_step")}
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-[10px] font-bold text-zinc-700">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span>LIVE UI</span>
                   </span>
                 </div>
+
+                <h3 className="text-xl sm:text-2xl font-black text-zinc-950 tracking-tight leading-snug">
+                  {t("ws_tool1_name")}
+                </h3>
+
+                <p className="text-xs sm:text-[14px] text-zinc-600 leading-relaxed font-medium">
+                  {t("ws_tool1_desc")}
+                </p>
+
+                <ul className="space-y-2 pt-1">
+                  {scraperHighlights.map((point, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2 text-xs sm:text-[13px] text-zinc-800 font-semibold leading-snug"
+                    >
+                      <span className="w-4.5 h-4.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                        <Check className="w-2.5 h-2.5 stroke-[3]" />
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              {/* Real Dashboard Screenshot */}
-              <div className="relative bg-zinc-950">
-                <Image
-                  src="/images/eensell-workspace.webp"
-                  alt="Eensell Workspace Full Dashboard"
-                  width={1657}
-                  height={980}
-                  sizes="(max-width: 1024px) 100vw, 1024px"
-                  className="w-full h-auto object-cover"
-                />
+              <div className="pt-3 border-t border-zinc-100 flex items-center justify-between gap-2 text-[11px] font-bold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <span>
+                    {language === "ar"
+                      ? "+200 شركة في 3 دقائق"
+                      : language === "fr"
+                      ? "200+ entreprises en 3 min"
+                      : "200+ Verified Leads / 3 Min"}
+                  </span>
+                </span>
+                <span className="font-mono text-[11px] font-black text-zinc-300">
+                  01 / 05
+                </span>
               </div>
+            </div>
 
-              {/* Integrated Dark Bottom Telemetry Strip (BYOK Transparency) */}
-              <div className="px-4 sm:px-7 py-3.5 bg-[#09090D] border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-                <div className="flex items-center gap-2 text-zinc-200 text-center sm:text-start">
-                  <Key className="w-4 h-4 text-orange-400 shrink-0" />
-                  <span className="font-bold text-white">{t("ws_byo_title")}:</span>
-                  <span className="text-zinc-400 hidden md:inline">{t("ws_byo_desc")}</span>
-                </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-[11px] font-bold text-emerald-300 shrink-0">
-                  <Sparkles className="w-3 h-3 shrink-0" />
-                  <span>{t("ws_byo_subnote")}</span>
-                </div>
-              </div>
+            {/* Right Live 2D Animated Real Dashboard UI */}
+            <div className="lg:col-span-7 min-w-0 w-full">
+              <ScraperLiveAnimation />
             </div>
           </div>
         </motion.div>
 
-        {/* ── INTERACTIVE 6-STEP PIPELINE BENTO GRID ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {workspaceTools.map((tool, idx) => {
-            const Icon = tool.icon;
-            const isActive = activeTool === idx;
+        {/* ── CARDS 2 TO 5: 2×2 RESPONSIVE BENTO GRID WITH LIVE 2D ANIMATIONS ── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          {secondaryCards.map((card, idx) => {
+            const Icon = card.icon;
             return (
-              <motion.button
-                key={idx}
-                type="button"
-                onClick={() => setActiveTool(idx)}
-                onMouseEnter={() => setActiveTool(idx)}
+              <motion.div
+                key={card.step}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.06 }}
-                className={`group relative rounded-[26px] p-[1.5px] text-start transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? "bg-gradient-to-b from-[#FF6B4A] via-orange-500/50 to-zinc-800 shadow-[0_24px_60px_-15px_rgba(249,115,22,0.28),0_18px_40px_-12px_rgba(9,9,11,0.3)] -translate-y-1.5"
-                    : "bg-gradient-to-b from-zinc-200/95 via-zinc-200/70 to-zinc-200/50 hover:from-orange-300/80 hover:via-zinc-200/80 hover:to-zinc-200/60 shadow-[0_6px_24px_-8px_rgba(9,9,11,0.06)] hover:-translate-y-0.5"
-                }`}
+                transition={{ delay: idx * 0.06, duration: 0.45 }}
+                className="group rounded-[24px] sm:rounded-[28px] p-[1.5px] bg-gradient-to-b from-zinc-200/95 via-zinc-200/75 to-zinc-200/50 hover:from-emerald-400/60 hover:via-zinc-200/80 hover:to-zinc-200/60 shadow-[0_14px_40px_-16px_rgba(9,9,11,0.08)] transition-all duration-300"
               >
-                <div
-                  className={`relative h-full rounded-[24.5px] p-6 sm:p-6.5 flex flex-col justify-between overflow-hidden transition-colors duration-300 ${
-                    isActive
-                      ? "bg-gradient-to-b from-[#14141E] via-[#0B0B11] to-[#08080D] text-white"
-                      : "bg-white text-zinc-950"
-                  }`}
-                >
-                  {/* Ambient radial glow when active */}
-                  {isActive && (
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -top-16 -right-16 w-44 h-44 rounded-full bg-orange-500/20 blur-3xl"
-                    />
-                  )}
+                <div className="h-full rounded-[22.5px] sm:rounded-[26.5px] bg-white p-4 sm:p-5.5 flex flex-col justify-between gap-4 overflow-hidden">
+                  {/* Live 2D Animated UI Stage */}
+                  <div className="w-full min-w-0">{card.preview}</div>
 
-                  {/* Top specular line */}
-                  <span
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute top-0 inset-x-8 h-px transition-opacity duration-300 ${
-                      isActive
-                        ? "bg-gradient-to-r from-transparent via-orange-300/80 to-transparent opacity-100"
-                        : "bg-gradient-to-r from-transparent via-white to-transparent opacity-80"
-                    }`}
-                  />
-
-                  <div className="relative z-10">
-                    <div className="flex items-center justify-between gap-2 mb-5">
-                      <div
-                        className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-300 ${
-                          isActive
-                            ? "bg-gradient-to-br from-[#FF7A45] via-orange-500 to-amber-500 text-white shadow-[0_8px_24px_-4px_rgba(249,115,22,0.55),inset_0_1px_0_rgba(255,255,255,0.35)] scale-105"
-                            : "bg-zinc-50 border border-zinc-200/90 text-zinc-800 shadow-[inset_0_1px_0_rgba(255,255,255,1)] group-hover:border-orange-200 group-hover:bg-orange-50/50 group-hover:text-orange-600"
-                        }`}
-                      >
-                        <Icon className="w-4.5 h-4.5" />
+                  {/* Concise Feature Copy */}
+                  <div className="space-y-2.5 text-start px-0.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="inline-flex items-center gap-2 min-w-0">
+                        <div className="w-8 h-8 rounded-xl bg-zinc-950 text-white flex items-center justify-center shrink-0">
+                          <Icon className="w-4 h-4 text-emerald-400" />
+                        </div>
+                        <h3 className="text-base sm:text-lg font-black text-zinc-950 tracking-tight leading-snug truncate">
+                          {card.name}
+                        </h3>
                       </div>
-                      <span
-                        className={`px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider font-mono transition-colors ${
-                          isActive
-                            ? "bg-orange-500/15 text-orange-300 border border-orange-500/30"
-                            : "bg-zinc-100/90 text-zinc-600 border border-zinc-200/80"
-                        }`}
-                      >
-                        {tool.tag}
+                      <span className="font-mono text-[10.5px] font-black text-zinc-400 shrink-0">
+                        {card.step} / 05
                       </span>
                     </div>
 
-                    <h3
-                      className={`text-base sm:text-[17px] font-black mb-2 leading-snug tracking-tight transition-colors ${
-                        isActive ? "text-white" : "text-zinc-950"
-                      }`}
-                    >
-                      {tool.name}
-                    </h3>
-
-                    <p
-                      className={`text-xs sm:text-[13.5px] leading-relaxed transition-colors ${
-                        isActive ? "text-zinc-300" : "text-zinc-500"
-                      }`}
-                    >
-                      {tool.desc}
+                    <p className="text-xs sm:text-[13.5px] text-zinc-600 leading-relaxed font-medium">
+                      {card.desc}
                     </p>
-                  </div>
 
-                  <div
-                    className={`relative z-10 mt-6 pt-4 border-t flex items-center justify-between gap-2 text-[11px] font-bold transition-colors ${
-                      isActive
-                        ? "border-white/10 text-orange-300"
-                        : "border-zinc-100 text-zinc-700"
-                    }`}
-                  >
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full transition-colors ${
-                        isActive
-                          ? "bg-orange-500/12 border border-orange-500/25 text-orange-200"
-                          : "bg-emerald-50/80 border border-emerald-200/70 text-emerald-700"
-                      }`}
-                    >
-                      <CheckCircle2
-                        className={`w-3.5 h-3.5 shrink-0 ${
-                          isActive ? "text-orange-400" : "text-emerald-600"
-                        }`}
-                      />
-                      <span>{tool.metric}</span>
-                    </span>
-                    <span
-                      className={`text-[11px] font-mono font-black ${
-                        isActive ? "text-orange-400/80" : "text-zinc-300"
-                      }`}
-                    >
-                      0{idx + 1}
-                    </span>
+                    <div className="pt-2.5 border-t border-zinc-100 flex items-center justify-between gap-2 text-[11px] font-bold">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>{card.metric}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-zinc-400">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        <span>
+                          {language === "ar"
+                            ? "مشمول 1 شهر مجاناً"
+                            : language === "fr"
+                            ? "1 mois offert"
+                            : "1 Mo. Free"}
+                        </span>
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </motion.button>
+              </motion.div>
             );
           })}
         </div>
 
-        {/* ── CTA BAR ── */}
-        <div className="mt-12 sm:mt-14 text-center">
-          <Link href="/sign-up" className="inline-block group">
-            <span className="inline-flex items-center justify-center gap-2.5 h-13 px-8 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-xs sm:text-sm font-bold shadow-[0_14px_35px_-10px_rgba(9,9,11,0.38)] hover:-translate-y-0.5 transition-all duration-200">
+        {/* ── COMPACT BYOK TRANSPARENCY + CTA STRIP ── */}
+        <div className="mt-8 sm:mt-10 rounded-2xl bg-[#09090D] border border-zinc-800 px-4 sm:px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-start shadow-xl">
+          <div className="flex flex-col sm:flex-row items-center gap-2.5 text-xs text-zinc-200">
+            <div className="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+              <Key className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="font-extrabold text-white">{t("ws_byo_title")}: </span>
+              <span className="text-zinc-400">{t("ws_byo_subnote")}</span>
+            </div>
+          </div>
+
+          <Link href="#pricing" className="w-full md:w-auto shrink-0 group">
+            <span className="inline-flex w-full md:w-auto items-center justify-center gap-2 h-11 px-6 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs sm:text-[13px] font-black shadow-[0_0_24px_rgba(16,185,129,0.4)] hover:-translate-y-0.5 transition-all">
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span>{t("ws_cta_btn")}</span>
               <ArrowRight
-                className={`w-4 h-4 transition-transform duration-200 ${
+                className={`w-4 h-4 transition-transform ${
                   isRTL
                     ? "rotate-180 group-hover:-translate-x-0.5"
                     : "group-hover:translate-x-0.5"

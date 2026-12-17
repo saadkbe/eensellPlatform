@@ -4,6 +4,11 @@ import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 
 // Dynamically import below-the-fold sections
+const SocialProofSection = dynamic(() =>
+  import("@/components/landing/SocialProofSection").then(
+    (mod) => mod.SocialProofSection
+  )
+);
 const WorkspaceShowcaseSection = dynamic(() =>
   import("@/components/landing/WorkspaceShowcaseSection").then(
     (mod) => mod.WorkspaceShowcaseSection
@@ -14,30 +19,14 @@ const UniversitySection = dynamic(() =>
     (mod) => mod.UniversitySection
   )
 );
-const OpportunitySection = dynamic(() =>
-  import("@/components/landing/OpportunitySection").then(
-    (mod) => mod.OpportunitySection
-  )
-);
-const TransformationSection = dynamic(() =>
-  import("@/components/landing/TransformationSection").then(
-    (mod) => mod.TransformationSection
-  )
-);
 const FounderSection = dynamic(() =>
-  import("@/components/landing/FounderSection").then((mod) => mod.FounderSection)
+  import("@/components/landing/FounderSection").then(
+    (mod) => mod.FounderSection
+  )
 );
 const PricingSection = dynamic(() =>
-  import("@/components/landing/PricingSection").then((mod) => mod.PricingSection)
-);
-const SocialProofSection = dynamic(() =>
-  import("@/components/landing/SocialProofSection").then(
-    (mod) => mod.SocialProofSection
-  )
-);
-const CertificateSection = dynamic(() =>
-  import("@/components/landing/CertificateSection").then(
-    (mod) => mod.CertificateSection
+  import("@/components/landing/PricingSection").then(
+    (mod) => mod.PricingSection
   )
 );
 const FaqSection = dynamic(() =>
@@ -56,38 +45,39 @@ const StickyMobileCta = dynamic(() =>
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#050508] text-slate-900 relative overflow-x-hidden rtl-content selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#050508] text-slate-900 relative overflow-x-hidden rtl-content selection:bg-emerald-500 selection:text-white">
       <Navbar />
 
       <main>
+        {/* 1. HOOK & VSL */}
         <HeroSection />
-        {/* ── 1. COMMUNITY DETAILS ── */}
-        <div id="university">
-          <UniversitySection />
-        </div>
-        <div id="founder">
-          <FounderSection />
-        </div>
-        <div id="testimonials">
+
+        {/* 2. IMMEDIATE SOCIAL PROOF (Validates Hero right away) */}
+        <div id="testimonials" className="border-t border-white/[0.07]">
           <SocialProofSection />
         </div>
 
-        {/* ── 2. EENSELL WORKSPACE DETAILS ── */}
+        {/* 3. LIVE 2D ANIMATED EENSELL WORKSPACE OS (Show, don't tell) */}
         <div id="workspace">
           <WorkspaceShowcaseSection />
         </div>
-        <div id="how-it-works">
-          <TransformationSection />
+
+        {/* 4. UNIVERSITY CURRICULUM & 60-DAY CHALLENGE */}
+        <div id="university">
+          <UniversitySection />
         </div>
 
-        {/* ── 3. MARKET OPPORTUNITY, CREDENTIAL & OFFER ── */}
-        <OpportunitySection />
-        <div id="certificate">
-          <CertificateSection />
+        {/* 5. FOUNDER CREDIBILITY (Builds personal trust before checkout) */}
+        <div id="founder">
+          <FounderSection />
         </div>
+
+        {/* 6. CRYSTAL-CLEAR OFFER & ANY-BANK RIB PAYMENT */}
         <div id="pricing">
           <PricingSection />
         </div>
+
+        {/* 7. OBJECTION-CRUSHING FAQ & FINAL CTA */}
         <div id="faq">
           <FaqSection />
         </div>

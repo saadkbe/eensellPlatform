@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -10,39 +11,139 @@ import {
   MessageCircle,
   Clock,
   Key,
-  Flame,
   CheckCircle2,
   UserPlus,
   Landmark,
   ArrowRight,
+  Copy,
+  Award,
+  BadgeCheck,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/components/landing/LanguageProvider";
 import { FounderVoiceNote } from "@/components/landing/FounderVoiceNote";
 
+const RIB_NUMBER = "230825354630321100590031";
+const RIB_DISPLAY = "2308 2535 4630 3211 0059 0031";
+const BENEFICIARY_NAME = "MONSIEUR SAAD KAABOUCHE";
+
 export function PricingSection() {
   const { dir, t, isRTL, language } = useLanguage();
+  const [copiedField, setCopiedField] = useState<"rib" | "name" | null>(null);
 
-  const includedItems = [
-    t("pricing_v2_inc_1"),
-    t("pricing_v2_inc_2"),
-    t("pricing_v2_inc_3"),
-    t("pricing_v2_inc_4"),
-    t("pricing_v2_inc_5"),
-    t("pricing_v2_inc_6"),
-    t("pricing_v2_inc_7"),
-  ];
+  const handleCopy = async (value: string, field: "rib" | "name") => {
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      // Fallback for older / Instagram in-app webviews
+      const textarea = document.createElement("textarea");
+      textarea.value = value;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+    setCopiedField(field);
+    window.setTimeout(() => setCopiedField(null), 2200);
+  };
+
+  const includedHighlights =
+    language === "ar"
+      ? [
+          {
+            title: "تحدي الـ 60 يوماً العملي",
+            sub: "خطة يومية واضحة من الصفر حتى توقيع أول عميل بالدرهم.",
+          },
+          {
+            title: "7 وحدات تطبيقية + إضافات كل أسبوع",
+            sub: "قوالب Make.com الجاهزة + روبوتات واتساب + نصوص بالدارجة.",
+          },
+          {
+            title: "شهر مجاني في Eensell Workspace OS",
+            sub: "مستخرج خرائط جوجل، استوديو واتساب، كاتب الإيميلات، CRM، والفواتير.",
+          },
+          {
+            title: "المجتمع الخاص + لقاءات أسبوعية مباشرة",
+            sub: "جلسات مراجعة الصفقات مع سعد وأرشيف التسجيلات 24/7.",
+          },
+          {
+            title: "عقود و Devis مغربي جاهز",
+            sub: "نماذج عروض عمل قانونية بالدرهم + سكريبتات المكالمات.",
+          },
+          {
+            title: "شهادة نجاح معتمدة (Eensell Verified)",
+            sub: "شهادة رسمية قابلة للتحقق عند إتمام التحدي.",
+          },
+        ]
+      : language === "fr"
+      ? [
+          {
+            title: "Challenge Pratique 60 Jours",
+            sub: "Plan d'action jour par jour pour signer vos premiers clients.",
+          },
+          {
+            title: "7 Modules Complets + Ajouts Hebdo",
+            sub: "Blueprints Make.com, bots WhatsApp IA & scripts Darija/FR.",
+          },
+          {
+            title: "1 Mois Offert sur Eensell Workspace OS",
+            sub: "Google Maps Scraper, WhatsApp Studio, Email GPT-4o, CRM & Devis.",
+          },
+          {
+            title: "Cercle Privé + 2 Lives Zoom / Semaine",
+            sub: "Revue de vos offres en direct avec Saad + replays 24h/24.",
+          },
+          {
+            title: "Contrats & Devis Marocains Prêts",
+            sub: "Templates d'offres B2B en MAD + scripts d'appels de vente.",
+          },
+          {
+            title: "Certificat Officiel Vérifié",
+            sub: "Attestation vérifiable Eensell à la fin du challenge.",
+          },
+        ]
+      : [
+          {
+            title: "Full 60-Day Implementation Challenge",
+            sub: "Daily step-by-step roadmap to sign your first paying clients.",
+          },
+          {
+            title: "7 Core Modules + Weekly New Drops",
+            sub: "Plug-and-play Make.com blueprints, WhatsApp AI bots & scripts.",
+          },
+          {
+            title: "1 Month Free Eensell Workspace OS",
+            sub: "Google Maps Scraper, WhatsApp Studio, Email AI, CRM & Invoices.",
+          },
+          {
+            title: "Private Circle + Weekly Live Calls",
+            sub: "Live deal reviews with Saad plus full 24/7 replay vault.",
+          },
+          {
+            title: "Moroccan Devis, Contracts & Pitch Scripts",
+            sub: "Ready-to-send MAD proposals and proven Darija closing scripts.",
+          },
+          {
+            title: "Verified Eensell Certificate Included",
+            sub: "Official verifiable credential upon completing the challenge.",
+          },
+        ];
 
   return (
     <section
       id="pricing"
       dir={dir}
-      className="relative py-22 sm:py-32 bg-white text-zinc-950 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-28 bg-white text-zinc-950 overflow-hidden"
     >
-      {/* Porcelain architectural grid + subtle warm wash */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      {/* Clean Architectural Grid + Fresh Emerald Aura */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
         <div
-          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(9,9,11,0.032)_1px,transparent_1px),linear-gradient(to_bottom,rgba(9,9,11,0.032)_1px,transparent_1px)] bg-[size:64px_64px]"
+          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(9,9,11,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(9,9,11,0.03)_1px,transparent_1px)] bg-[size:56px_56px]"
           style={{
             maskImage:
               "radial-gradient(ellipse 85% 70% at 50% 45%, #000 30%, transparent 100%)",
@@ -50,127 +151,168 @@ export function PricingSection() {
               "radial-gradient(ellipse 85% 70% at 50% 45%, #000 30%, transparent 100%)",
           }}
         />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[560px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(249,115,22,0.1)_0%,rgba(251,191,36,0.04)_45%,transparent_75%)] blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[820px] h-[520px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(16,185,129,0.12)_0%,rgba(52,211,153,0.04)_48%,transparent_75%)] blur-3xl" />
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
+        {/* ── SECTION HEADER ── */}
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-50 border border-zinc-200/90 shadow-2xs mb-5 text-[11px] sm:text-xs font-bold text-zinc-800 tracking-wide uppercase"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/90 shadow-2xs mb-4 text-[11px] sm:text-xs font-extrabold text-emerald-800 tracking-wide uppercase"
           >
-            <Sparkles className="w-3.5 h-3.5 text-orange-500" />
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>{t("pricing_v2_badge")}</span>
           </motion.div>
 
           <motion.h2
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.08 }}
-            className="text-center text-3xl sm:text-4xl md:text-[3.25rem] font-black text-zinc-950 tracking-[-0.03em] leading-[1.1] mb-4"
+            transition={{ delay: 0.06 }}
+            className="text-center text-[1.9rem] sm:text-4xl md:text-[3.15rem] font-black text-zinc-950 tracking-[-0.03em] leading-[1.1] mb-3.5 text-balance"
           >
-            {t("pricing_v2_title_1")}{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#D97706]">
-              {t("pricing_v2_title_2")}
-            </span>
+            {language === "ar" ? (
+              <>
+                عرض واحد واضح.{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500">
+                  بدون تعقيد.
+                </span>
+              </>
+            ) : language === "fr" ? (
+              <>
+                Une Seule Offre Claire.{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500">
+                  Tout Est Inclus.
+                </span>
+              </>
+            ) : (
+              <>
+                One Simple Price.{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500">
+                  Everything Included.
+                </span>
+              </>
+            )}
           </motion.h2>
 
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.14 }}
-            className="text-center text-sm sm:text-base text-zinc-500 font-medium max-w-2xl mx-auto leading-relaxed"
+            transition={{ delay: 0.12 }}
+            className="text-center text-xs sm:text-base text-zinc-600 font-medium leading-relaxed"
           >
             {t("pricing_v2_sub")}
           </motion.p>
         </div>
 
-        {/* ── DUAL-TONE OBSIDIAN BLACK-CARD + PORCELAIN OFFER FRAME ── */}
+        {/* ── CRYSTAL-CLEAR EMERALD-ACCENTED PRICING CARD ── */}
         <motion.div
-          initial={{ opacity: 0, y: 26 }}
+          initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="relative rounded-[28px] sm:rounded-[34px] p-[2.5px] bg-gradient-to-b from-[#FF6B4A] via-[#F97316]/50 to-zinc-200 shadow-[0_32px_95px_-22px_rgba(9,9,11,0.22)]"
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="relative rounded-[26px] sm:rounded-[34px] p-[2.5px] bg-gradient-to-b from-emerald-400 via-emerald-500/60 to-zinc-200 shadow-[0_32px_90px_-22px_rgba(16,185,129,0.24)]"
         >
-          <div className="rounded-[25.5px] sm:rounded-[31.5px] bg-white overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-            {/* ── LEFT: OBSIDIAN VIP PRICING VAULT ── */}
-            <div className="lg:col-span-5 relative bg-[#07070B] text-white p-7 sm:p-10 flex flex-col justify-between overflow-hidden text-start">
-              {/* Ambient Ember Glow inside Black Card */}
+          <div className="rounded-[23.5px] sm:rounded-[31.5px] bg-white overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            {/* ── LEFT COLUMN: PRICE + VOICE NOTE + GREEN PRIMARY CTA ── */}
+            <div className="lg:col-span-5 relative bg-[#070B0A] text-white p-5 sm:p-8 lg:p-9 flex flex-col justify-between overflow-hidden text-start">
+              {/* Soft Emerald Top Spotlight */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 inset-x-0 h-56 bg-[radial-gradient(ellipse_at_top,rgba(249,115,22,0.28),transparent_72%)] blur-2xl"
+                className="pointer-events-none absolute -top-24 inset-x-0 h-56 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.32),transparent_72%)] blur-2xl"
               />
 
               <div className="relative z-10">
-                {/* Live Cohort Pill */}
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-7">
-                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-extrabold uppercase tracking-wider text-zinc-200">
-                    <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
+                {/* Top Status & Savings Pills */}
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     <span>
                       {language === "ar"
-                        ? "النسخة V2 • مفتوح"
+                        ? "التسجيل مفتوح • V2"
                         : language === "fr"
-                        ? "V2 • OUVERT"
-                        : "V2 • OPEN"}
+                        ? "OUVERT • V2"
+                        : "ENROLLMENT OPEN • V2"}
                     </span>
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-orange-500/20 text-orange-300 border border-orange-500/35">
-                    <Flame className="w-3 h-3 fill-orange-400 text-orange-400" />
-                    <span>50% OFF</span>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-500 text-zinc-950 shadow-[0_0_18px_rgba(16,185,129,0.45)]">
+                    <span>-50% OFF</span>
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-[1.75rem] font-black text-white tracking-tight leading-snug mb-2">
-                  {language === "ar" ? "جامعة إينسيل V2" : t("pricing_v2_card_title")}
-                </h3>
-                <p className="text-xs text-zinc-400 font-medium leading-relaxed mb-7">
+                <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-snug mb-1.5">
                   {language === "ar"
-                    ? "تحدي الـ 60 يوماً • شهر مجاني فـ Workspace OS"
+                    ? "جامعة إينسيل V2 + Workspace"
+                    : "Eensell University V2 + Workspace"}
+                </h3>
+                <p className="text-xs text-zinc-400 font-medium leading-relaxed mb-5">
+                  {language === "ar"
+                    ? "دفع مرة واحدة لتحدي 60 يوماً + شهر مجاني في Workspace OS"
                     : language === "fr"
-                    ? "Challenge 60 Jours • 1 Mois Offert Workspace OS"
-                    : "60-Day Challenge • 1 Month Free Workspace OS"}
+                    ? "Paiement unique Challenge 60 Jours + 1 mois Workspace OS offert"
+                    : "One-time 60-Day Challenge + 1 month Workspace OS free"}
                 </p>
 
-                {/* Monumental Price Box */}
-                <div className="mb-5 p-5 rounded-2xl bg-white/[0.04] border border-white/10">
-                  <div dir="ltr" className="flex items-baseline gap-2 rtl:justify-end">
-                    <span className="text-5xl font-black text-white font-mono tracking-tight tabular-nums">
+                {/* Ultra-Clear Price Box with Emerald Glow */}
+                <div className="mb-5 p-4 sm:p-5 rounded-2xl bg-emerald-500/[0.07] border border-emerald-400/30">
+                  <div
+                    dir="ltr"
+                    className="flex items-baseline gap-2 rtl:justify-end flex-wrap"
+                  >
+                    <span className="text-5xl sm:text-[3.4rem] font-black text-white font-mono tracking-tight tabular-nums leading-none">
                       {t("pricing_v2_price")}
                     </span>
-                    <span className="text-xl font-black text-orange-400">
+                    <span className="text-xl font-black text-emerald-400">
                       {t("pricing_v2_currency")}
                     </span>
                     <span className="text-sm font-bold text-zinc-500 line-through ml-1">
                       {t("pricing_v2_old_price")}
                     </span>
                   </div>
-                  <p className="text-[11px] text-orange-300 font-bold flex items-center gap-1.5 mt-3">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-orange-400 shrink-0" />
-                    <span>{t("pricing_v2_frequency")}</span>
-                  </p>
+
+                  <div className="mt-3 pt-3 border-t border-white/10 space-y-1.5">
+                    <p className="text-[11.5px] text-emerald-300 font-bold flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span>
+                        {language === "ar"
+                          ? "لا يوجد اقتطاع شهري تلقائي — ادفع مرة واحدة فقط"
+                          : language === "fr"
+                          ? "Zéro prélèvement automatique — paiement unique"
+                          : "No auto-billing — one-time payment only"}
+                      </span>
+                    </p>
+                    <p className="text-[11px] text-zinc-300 font-medium flex items-center gap-1.5">
+                      <Landmark className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span>
+                        {language === "ar"
+                          ? "مقبول من جميع البنوك المغربية عبر الـ RIB"
+                          : language === "fr"
+                          ? "Accepté depuis n'importe quelle banque via le RIB"
+                          : "Pay from ANY bank account using the RIB below"}
+                      </span>
+                    </p>
+                  </div>
                 </div>
 
-                {/* 20s WhatsApp-Style Founder Voice Note */}
-                <div className="mb-6">
+                {/* Founder WhatsApp Voice Note */}
+                <div className="mb-5">
                   <FounderVoiceNote />
                 </div>
               </div>
 
-              {/* Luminous CTAs */}
-              <div className="relative z-10 space-y-3">
+              {/* Primary Emerald CTA + Secondary WhatsApp */}
+              <div className="relative z-10 space-y-2.5">
                 <div className="relative group">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -inset-1 rounded-full bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500 opacity-55 blur-lg group-hover:opacity-90 transition-opacity"
+                    className="pointer-events-none absolute -inset-1 rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-500 opacity-55 blur-lg group-hover:opacity-90 transition-opacity"
                   />
                   <Link href="/sign-up" className="relative block w-full">
-                    <span className="relative w-full h-13 px-6 rounded-full bg-gradient-to-r from-[#FF8A5B] via-[#F97316] to-[#FFB347] text-white text-xs sm:text-sm font-black tracking-tight border border-white/35 shadow-[0_0_28px_rgba(249,115,22,0.55),inset_0_1px_10px_rgba(255,255,255,0.4)] hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                    <span className="relative w-full h-13 px-5 rounded-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 text-zinc-950 text-xs sm:text-sm font-black tracking-tight border border-emerald-200/60 shadow-[0_0_28px_rgba(16,185,129,0.5),inset_0_1px_10px_rgba(255,255,255,0.45)] hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
                       <span>{t("pricing_v2_cta")}</span>
                       <ChevronRight
                         className={`w-4 h-4 stroke-[3] transition-transform ${
@@ -184,144 +326,267 @@ export function PricingSection() {
                 </div>
 
                 <a
-                  href="https://wa.me/212666065608?text=Bonjour%20Saad,%20je%20souhaite%20rejoindre%20Eensell%20University%20V2%20(499%20MAD)%20via%20virement%20bancaire%20(CIH)"
+                  href="https://wa.me/212666065608?text=Salam%20Saad,%20je%20souhaite%20rejoindre%20Eensell%20University%20V2%20(499%20MAD)%20via%20virement%20bancaire%20sur%20le%20RIB"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block w-full"
                 >
-                  <span className="w-full h-11 px-5 rounded-full text-xs font-bold bg-white/[0.06] hover:bg-white/[0.12] text-zinc-200 border border-white/10 transition-colors flex items-center justify-center gap-2">
-                    <MessageCircle className="w-4 h-4 text-orange-400 shrink-0" />
+                  <span className="w-full h-11 px-5 rounded-full text-xs font-bold bg-white/[0.06] hover:bg-white/[0.12] text-zinc-100 border border-white/12 transition-colors flex items-center justify-center gap-2">
+                    <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>
                       {language === "ar"
-                        ? "تحويل بنكي (CIH / التجاري) أو واتساب"
-                        : "CIH Bank / WhatsApp"}
+                        ? "أرسل وصل التحويل على واتساب"
+                        : language === "fr"
+                        ? "Envoyer le reçu sur WhatsApp"
+                        : "Send Transfer Receipt on WhatsApp"}
                     </span>
                   </span>
                 </a>
 
-                <div className="pt-2 flex items-center justify-center gap-1.5 text-[11px] text-zinc-400 font-medium text-center">
+                <div className="pt-1.5 flex items-center justify-center gap-1.5 text-[11px] text-zinc-400 font-medium text-center">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                   <span>{t("pricing_v2_guarantee")}</span>
                 </div>
               </div>
             </div>
 
-            {/* ── RIGHT: CRISP TRANSPARENT CHECKLIST & CLARITY ── */}
-            <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between bg-white text-start">
+            {/* ── RIGHT COLUMN: SCANNABLE 6-ITEM CHECKLIST + SIMPLE TRANSPARENCY ── */}
+            <div className="lg:col-span-7 p-5 sm:p-8 lg:p-9 flex flex-col justify-between bg-white text-start">
               <div>
-                <h4 className="text-xs font-extrabold uppercase tracking-[0.14em] text-zinc-900 mb-6 flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-orange-500" />
-                  <span>{t("pricing_v2_inc_heading")}</span>
-                </h4>
+                <div className="flex items-center justify-between gap-2 mb-5">
+                  <h4 className="text-xs font-extrabold uppercase tracking-[0.12em] text-zinc-900 flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>
+                      {language === "ar"
+                        ? "شنو كتاخد بالضبط بـ 499 درهم:"
+                        : language === "fr"
+                        ? "Tout ce que vous recevez pour 499 MAD :"
+                        : "Exactly what you get for 499 MAD:"}
+                    </span>
+                  </h4>
+                  <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-extrabold text-emerald-700">
+                    <Award className="w-3 h-3" />
+                    <span>ALL-IN-ONE</span>
+                  </span>
+                </div>
 
-                <ul className="space-y-3.5">
-                  {includedItems.map((item, idx) => (
+                {/* 6 Scannable 2-Line Rows */}
+                <ul className="space-y-3">
+                  {includedHighlights.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-3 text-xs sm:text-[13.5px] text-zinc-700 font-medium leading-relaxed"
+                      className="flex items-start gap-3 p-2.5 rounded-xl bg-zinc-50/75 border border-zinc-100 hover:border-emerald-200/80 transition-colors"
                     >
-                      <div className="w-5 h-5 rounded-full bg-orange-500/12 border border-orange-500/25 flex items-center justify-center shrink-0 mt-0.5 text-orange-600">
-                        <Check className="w-3 h-3 stroke-[2.8]" />
+                      <div className="w-5.5 h-5.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5 text-emerald-600">
+                        <Check className="w-3 h-3 stroke-[3]" />
                       </div>
-                      <span>{item}</span>
+                      <div className="min-w-0">
+                        <p className="text-xs sm:text-[13.5px] font-black text-zinc-950 leading-snug">
+                          {item.title}
+                        </p>
+                        <p className="text-[11.5px] text-zinc-500 font-medium leading-snug mt-0.5">
+                          {item.sub}
+                        </p>
+                      </div>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-8 space-y-3.5">
-                {/* BYOK Clarity Card */}
-                <div className="relative rounded-2xl p-4 sm:p-4.5 bg-gradient-to-br from-[#FAFAFB] to-white border border-zinc-200/85 shadow-[0_4px_16px_-6px_rgba(9,9,11,0.05),inset_0_1px_0_rgba(255,255,255,1)] overflow-hidden">
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-y-3 ltr:left-0 rtl:right-0 w-1 rounded-full bg-gradient-to-b from-zinc-400 to-zinc-300"
-                  />
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-white border border-zinc-200/90 shadow-2xs flex items-center justify-center text-orange-500 shrink-0 mt-0.5">
-                      <Key className="w-3.5 h-3.5" />
-                    </div>
-                    <div className="space-y-1 min-w-0">
-                      <div className="text-xs font-extrabold text-zinc-950 tracking-tight">
-                        {t("ws_byo_title")}
-                      </div>
-                      <p className="text-[11.5px] text-zinc-500 leading-relaxed">
-                        {t("pricing_v2_byo_note")}
-                      </p>
-                    </div>
+              {/* Super-Simple 2-Box Transparency Strip */}
+              <div className="mt-6 pt-5 border-t border-zinc-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {/* Workspace Optional Renewal */}
+                <div className="rounded-2xl p-3.5 bg-emerald-50/60 border border-emerald-200/80 space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-black text-emerald-950">
+                    <Clock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>
+                      {language === "ar"
+                        ? "تجديد Workspace (اختياري)"
+                        : language === "fr"
+                        ? "Renouvellement Workspace"
+                        : "Workspace Renewal (Optional)"}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-zinc-600 leading-relaxed">
+                    {language === "ar"
+                      ? "الشهر الأول مجاني. بعدها اختياري:"
+                      : language === "fr"
+                      ? "1er mois offert. Ensuite au choix :"
+                      : "Month 1 is free. After that (optional):"}
+                  </p>
+                  <div
+                    dir="ltr"
+                    className="flex flex-wrap gap-1 pt-0.5 text-[10px] font-mono font-bold text-emerald-800"
+                  >
+                    <span className="px-1.5 py-0.5 rounded bg-white border border-emerald-200">
+                      3m: 499
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded bg-white border border-emerald-200">
+                      6m: 799
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded bg-white border border-emerald-200">
+                      1y: 1,299 MAD
+                    </span>
                   </div>
                 </div>
 
-                {/* Workspace OS Renewal Clarity Card */}
-                <div className="relative rounded-2xl p-4 sm:p-4.5 bg-gradient-to-br from-orange-50/75 via-amber-50/40 to-white border border-orange-200/75 shadow-[0_6px_20px_-8px_rgba(249,115,22,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] overflow-hidden">
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-y-3 ltr:left-0 rtl:right-0 w-1 rounded-full bg-gradient-to-b from-orange-500 to-amber-400"
-                  />
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-[0_4px_14px_-4px_rgba(249,115,22,0.5)] flex items-center justify-center shrink-0 mt-0.5">
-                      <Clock className="w-3.5 h-3.5" />
-                    </div>
-                    <div className="space-y-1 min-w-0">
-                      <div className="text-xs font-extrabold text-zinc-950 tracking-tight">
-                        {language === "ar"
-                          ? "مساحة العمل Eensell Workspace وباقات التجديد"
-                          : language === "fr"
-                          ? "Eensell Workspace OS & Options de Renouvellement"
-                          : "Eensell Workspace OS & Renewal Options"}
-                      </div>
-                      <p className="text-[11.5px] text-zinc-600 leading-relaxed">
-                        {language === "ar"
-                          ? "عرض الـ 499 درهم خاص بتحدي الـ 60 يوماً الكامل ويتضمن شهراً مجانياً في نظام مساحة العمل (Workspace OS). بعد انتهاء الشهر، يمكنك تجديد مساحة العمل باختيارك بين 3 أشهر (499 درهم)، 6 أشهر (799 درهم)، أو سنة كاملة (1,299 درهم). وعند نهاية تحدي الـ 60 يوماً يتم إطلاق نسخة جديدة."
-                          : language === "fr"
-                          ? "L'offre à 499 MAD est dédiée au Challenge 60 Jours et inclut 1 mois gratuit sur Workspace OS. Après ce mois, vous pouvez renouveler : 3 mois (499 MAD), 6 mois (799 MAD) ou 1 an (1 299 MAD). À la fin du challenge, une nouvelle version sera lancée."
-                          : "The 499 MAD enrollment is for the full 60-Day Challenge and includes 1 month free on Workspace OS. Afterward, renew via: 3 months (499 MAD), 6 months (799 MAD), or 1 year (1,299 MAD). When the 60-day challenge ends, a new version launches."}
-                      </p>
-                    </div>
+                {/* BYOK Low Cost */}
+                <div className="rounded-2xl p-3.5 bg-zinc-50 border border-zinc-200/80 space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-black text-zinc-950">
+                    <Key className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>{t("ws_byo_title")}</span>
                   </div>
+                  <p className="text-[11px] text-zinc-600 leading-relaxed">
+                    {language === "ar"
+                      ? "تستعمل مفاتيح API الخاصة بك — التكلفة الحقيقية فقط 10 إلى 20 درهم شهرياً."
+                      : language === "fr"
+                      ? "Vous connectez vos propres clés API — coût réel d'environ 10 à 20 MAD/mois."
+                      : "Connect your own API keys — real usage costs only ~10 to 20 MAD/month."}
+                  </p>
                 </div>
               </div>
             </div>
           </div>
         </motion.div>
 
-        {/* ── ULTRA-HIGH-END 3-STEP PAYMENT FLOW + ALL MOROCCAN BANKS ── */}
+        {/* ── CRYSTAL-CLEAR ANY-BANK RIB PAYMENT BOX + 3 STEPS ── */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.55, delay: 0.1 }}
-          className="mt-8 sm:mt-10 rounded-[28px] p-[1.5px] bg-gradient-to-b from-zinc-200/95 via-zinc-200/70 to-zinc-200/50 shadow-[0_24px_65px_-20px_rgba(9,9,11,0.08)]"
+          transition={{ duration: 0.5, delay: 0.08 }}
+          className="mt-6 sm:mt-8 rounded-[24px] sm:rounded-[28px] p-[1.5px] bg-gradient-to-b from-emerald-400/70 via-emerald-200/80 to-zinc-200/70 shadow-[0_22px_60px_-20px_rgba(16,185,129,0.16)]"
         >
-          <div className="rounded-[26.5px] bg-white overflow-hidden">
-            {/* Top: Compact Luxury 3-Step Payment Stepper */}
-            <div className="p-6 sm:p-8 bg-gradient-to-b from-[#0E0E15] via-[#09090E] to-[#07070B] text-white relative overflow-hidden">
+          <div className="rounded-[22.5px] sm:rounded-[26.5px] bg-white overflow-hidden">
+            {/* TOP: BOLD ANY-BANK + COPYABLE RIB PANEL */}
+            <div className="p-5 sm:p-7 bg-gradient-to-br from-[#07110E] via-[#090F0D] to-[#08090C] text-white relative overflow-hidden">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[520px] h-[180px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(249,115,22,0.2),transparent_70%)] blur-2xl"
+                className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[520px] h-[180px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(16,185,129,0.24),transparent_70%)] blur-2xl"
               />
 
-              <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 text-start">
-                <div className="inline-flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
-                  <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-orange-300">
-                    {language === "ar"
-                      ? "طريقة الانضمام في 3 خطوات بسيطة"
-                      : language === "fr"
-                      ? "Activation en 3 Étapes Simples"
-                      : "3-Step Instant Enrollment"}
-                  </span>
+              {/* Unmistakable Any-Bank RIB Banner */}
+              <div className="relative z-10 rounded-2xl bg-emerald-500/12 border border-emerald-400/35 p-4 sm:p-5 mb-5 text-start">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-9 h-9 rounded-xl bg-emerald-500 text-zinc-950 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(16,185,129,0.45)]">
+                      <Landmark className="w-4.5 h-4.5 stroke-[2.4]" />
+                    </div>
+                    <div>
+                      <div className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-emerald-300">
+                        <BadgeCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <span>
+                          {language === "ar"
+                            ? "مهم • الدفع من أي بنك في المغرب"
+                            : language === "fr"
+                            ? "IMPORTANT • PAIEMENT DEPUIS TOUTE BANQUE"
+                            : "IMPORTANT • PAY FROM ANY BANK ACCOUNT"}
+                        </span>
+                      </div>
+                      <h4 className="text-sm sm:text-base font-black text-white leading-snug mt-0.5">
+                        {language === "ar"
+                          ? "يمكنك الدفع من أي حساب بنكي (CIH، التجاري، الشعبي، BMCE، البريد...) ما دمت تستعمل الـ RIB أسفله"
+                          : language === "fr"
+                          ? "Payez depuis n'importe quel compte bancaire (CIH, Attijari, BP, BMCE, Barid...) tant que vous utilisez le RIB ci-dessous"
+                          : "You can pay from ANY bank account (CIH, Attijariwafa, BP, BMCE, Al Barid, CFG...) as long as you use the RIB provided below"}
+                      </h4>
+                    </div>
+                  </div>
                 </div>
-                <span className="text-[11px] font-semibold text-zinc-400">
-                  {language === "ar"
-                    ? "تفعيل فوري في أقل من ساعة"
-                    : language === "fr"
-                    ? "Accès activé en moins d'1 heure"
-                    : "Account activated in under 1 hour"}
-                </span>
+
+                {/* Copyable RIB & Beneficiary Grid (Ultra Mobile Friendly) */}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+                  {/* RIB Box */}
+                  <div className="md:col-span-7 rounded-xl bg-black/50 border border-emerald-400/30 px-3.5 py-3 flex items-center justify-between gap-2.5">
+                    <div className="min-w-0">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-emerald-300/90">
+                        {language === "ar"
+                          ? "رقم الـ RIB (24 رقم • CIH Bank)"
+                          : language === "fr"
+                          ? "RIB (24 chiffres • CIH Bank)"
+                          : "Official RIB (24 Digits • CIH Bank)"}
+                      </span>
+                      <p
+                        dir="ltr"
+                        className="text-xs sm:text-sm md:text-[15px] font-mono font-black text-white tracking-wider select-all break-all mt-0.5"
+                      >
+                        {RIB_DISPLAY}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void handleCopy(RIB_NUMBER, "rib")}
+                      className={`shrink-0 h-9 px-3 rounded-lg text-[11px] font-black inline-flex items-center gap-1.5 transition-all cursor-pointer active:scale-95 ${
+                        copiedField === "rib"
+                          ? "bg-emerald-500 text-zinc-950"
+                          : "bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/35"
+                      }`}
+                    >
+                      {copiedField === "rib" ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 stroke-[3]" />
+                          <span>
+                            {language === "ar"
+                              ? "تم النسخ"
+                              : language === "fr"
+                              ? "Copié"
+                              : "Copied"}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>
+                            {language === "ar"
+                              ? "نسخ RIB"
+                              : language === "fr"
+                              ? "Copier"
+                              : "Copy RIB"}
+                          </span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  {/* Beneficiary Box */}
+                  <div className="md:col-span-5 rounded-xl bg-black/50 border border-white/12 px-3.5 py-3 flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                        {language === "ar"
+                          ? "الاسم (المستفيد)"
+                          : language === "fr"
+                          ? "Bénéficiaire"
+                          : "Account Holder"}
+                      </span>
+                      <p
+                        dir="ltr"
+                        className="text-xs sm:text-[13px] font-extrabold text-white truncate mt-0.5"
+                      >
+                        {BENEFICIARY_NAME}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void handleCopy(BENEFICIARY_NAME, "name")}
+                      aria-label="Copy beneficiary name"
+                      className={`shrink-0 h-9 px-2.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 transition-all cursor-pointer active:scale-95 ${
+                        copiedField === "name"
+                          ? "bg-emerald-500 text-zinc-950"
+                          : "bg-white/10 hover:bg-white/15 text-zinc-200 border border-white/15"
+                      }`}
+                    >
+                      {copiedField === "name" ? (
+                        <Check className="w-3.5 h-3.5 stroke-[3]" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+                  </div>
+                </div>
               </div>
 
-              {/* 3 Horizontal Steps */}
-              <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4">
+              {/* 3 Compact Horizontal Enrollment Steps */}
+              <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-3">
                 {[
                   {
                     num: "01",
@@ -344,46 +609,46 @@ export function PricingSection() {
                     icon: Landmark,
                     title:
                       language === "ar"
-                        ? "تحويل بنكي (499 درهم)"
+                        ? "حوّل 499 درهم على الـ RIB"
                         : language === "fr"
-                        ? "Virement Bancaire (499 MAD)"
-                        : "Bank Transfer (499 MAD)",
+                        ? "Virement 499 MAD sur le RIB"
+                        : "Transfer 499 MAD to the RIB",
                     desc:
                       language === "ar"
-                        ? "من تطبيق أي بنك مغربي أو وكالة."
+                        ? "من تطبيق أي بنك مغربي أو وكالة (Wafacash / Cash Plus)."
                         : language === "fr"
-                        ? "Depuis n'importe quelle banque marocaine."
-                        : "From any Moroccan bank app or branch.",
+                        ? "Depuis n'importe quelle banque marocaine ou agence."
+                        : "From ANY bank app or branch using the RIB above.",
                   },
                   {
                     num: "03",
                     icon: MessageCircle,
                     title:
                       language === "ar"
-                        ? "تأكيد عبر واتساب"
+                        ? "أرسل الوصل وادخل فوراً"
                         : language === "fr"
-                        ? "Confirmation WhatsApp"
-                        : "WhatsApp Confirmation",
+                        ? "Envoyez le reçu sur WhatsApp"
+                        : "Send Receipt & Instant Access",
                     desc:
                       language === "ar"
-                        ? "أرسل الوصل وادخل مباشرة للمجتمع."
+                        ? "تفعيل حسابك في الجامعة و Workspace في أقل من ساعة."
                         : language === "fr"
-                        ? "Envoyez le reçu et accédez au cercle."
-                        : "Send your receipt & unlock instant access.",
+                        ? "Activation complète en moins d'1 heure."
+                        : "Full account activated in under 1 hour.",
                   },
                 ].map((step, idx) => {
                   const Icon = step.icon;
                   return (
                     <div
                       key={step.num}
-                      className="relative rounded-2xl p-4 sm:p-5 bg-white/[0.035] border border-white/[0.08] hover:border-orange-500/35 transition-colors text-start flex items-start gap-3.5"
+                      className="rounded-xl p-3.5 sm:p-4 bg-white/[0.04] border border-white/[0.08] text-start flex items-start gap-3"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500/25 via-amber-500/10 to-transparent border border-orange-500/35 flex items-center justify-center text-orange-400 shrink-0 shadow-[0_6px_20px_-6px_rgba(249,115,22,0.45)]">
-                        <Icon className="w-4.5 h-4.5" />
+                      <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                        <Icon className="w-4 h-4" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className="text-[10px] font-mono font-black text-orange-400 tracking-widest">
+                        <div className="flex items-center justify-between gap-2 mb-0.5">
+                          <span className="text-[10px] font-mono font-black text-emerald-400 tracking-widest">
                             STEP {step.num}
                           </span>
                           {idx < 2 && (
@@ -394,10 +659,10 @@ export function PricingSection() {
                             />
                           )}
                         </div>
-                        <h5 className="text-xs sm:text-[13.5px] font-black text-white leading-snug mb-1">
+                        <h5 className="text-xs sm:text-[13px] font-black text-white leading-snug">
                           {step.title}
                         </h5>
-                        <p className="text-[11.5px] text-zinc-400 leading-relaxed">
+                        <p className="text-[11px] text-zinc-400 leading-relaxed mt-0.5">
                           {step.desc}
                         </p>
                       </div>
@@ -407,44 +672,41 @@ export function PricingSection() {
               </div>
             </div>
 
-            {/* Bottom: All Moroccan Banks Accepted Strip */}
-            <div className="px-6 sm:px-8 py-5 sm:py-6 bg-[#FAFAFB] border-t border-zinc-200/80">
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-2 mb-4 text-center sm:text-start">
-                <div className="inline-flex items-center gap-2 text-xs font-extrabold text-zinc-900">
-                  <Landmark className="w-4 h-4 text-orange-500 shrink-0" />
-                  <span>
-                    {language === "ar"
-                      ? "يمكنك الدفع عبر التحويل البنكي من جميع البنوك المغربية"
-                      : language === "fr"
-                      ? "Paiement par virement bancaire accepté depuis toutes les banques marocaines"
-                      : "Pay via bank transfer from ANY Moroccan bank"}
-                  </span>
-                </div>
-                <span className="text-[11px] font-semibold text-zinc-500">
+            {/* BOTTOM: ALL MOROCCAN BANKS ACCEPTED GRID */}
+            <div className="px-4 sm:px-7 py-5 bg-[#FAFAFB] border-t border-zinc-200/80">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-1.5 mb-3.5 text-center sm:text-start">
+                <span className="text-xs font-extrabold text-zinc-900">
                   {language === "ar"
-                    ? "بدون الحاجة لبطاقة دولية"
+                    ? "جميع البنوك ووكالات التحويل المغربية مقبولة عبر نفس الـ RIB:"
                     : language === "fr"
-                    ? "Aucune carte internationale requise"
-                    : "No international card required"}
+                    ? "Toutes les banques et agences marocaines acceptées avec ce RIB :"
+                    : "All Moroccan banks & cash agencies accepted using the RIB above:"}
+                </span>
+                <span className="text-[11px] font-bold text-emerald-700">
+                  {language === "ar"
+                    ? "بدون بطاقة دولية"
+                    : language === "fr"
+                    ? "Sans carte internationale"
+                    : "No international card needed"}
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-                {/* Real Image Logo: CIH Bank */}
-                <div className="flex items-center justify-center gap-2.5 h-14 px-4 rounded-2xl bg-white border border-zinc-200/90 shadow-xs hover:border-orange-300/80 transition-colors">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                {/* CIH Bank */}
+                <div className="flex items-center justify-center gap-2 h-12 px-3 rounded-xl bg-white border border-zinc-200/90 shadow-2xs">
                   <Image
                     src="/Cih-bank.png"
                     alt="CIH Bank"
-                    width={110}
-                    height={36}
-                    className="h-8 w-auto object-contain"
+                    width={96}
+                    height={30}
+                    className="h-6 w-auto object-contain"
                   />
-                  <span className="text-xs sm:text-[13px] font-extrabold text-zinc-900 whitespace-nowrap">
+                  <span className="text-[11.5px] font-extrabold text-zinc-900 whitespace-nowrap">
                     CIH Bank
                   </span>
                 </div>
 
-                {/* Authentic Moroccan Bank Cards */}
+                {/* Moroccan Banks */}
                 {[
                   { name: "Attijariwafa", abbr: "AWB", bg: "bg-gradient-to-br from-[#F59E0B] to-[#DC2626]" },
                   { name: "Banque Populaire", abbr: "BP", bg: "bg-gradient-to-br from-[#EA580C] to-[#B45309]" },
@@ -456,38 +718,38 @@ export function PricingSection() {
                 ].map((bank) => (
                   <div
                     key={bank.name}
-                    className="flex items-center justify-center gap-2.5 h-14 px-3.5 rounded-2xl bg-white border border-zinc-200/90 shadow-xs hover:border-orange-300/80 transition-colors"
+                    className="flex items-center justify-center gap-2 h-12 px-2.5 rounded-xl bg-white border border-zinc-200/90 shadow-2xs"
                   >
                     <span
-                      className={`px-2 py-1 rounded-lg ${bank.bg} text-white text-[11px] font-black tracking-tight font-mono shadow-xs shrink-0`}
+                      className={`px-1.5 py-0.5 rounded-md ${bank.bg} text-white text-[10px] font-black tracking-tight font-mono shrink-0`}
                     >
                       {bank.abbr}
                     </span>
-                    <span className="text-xs sm:text-[13px] font-extrabold text-zinc-900 truncate">
+                    <span className="text-[11.5px] font-extrabold text-zinc-900 truncate">
                       {bank.name}
                     </span>
                   </div>
                 ))}
 
-                {/* Real Image Logo: Wafacash */}
-                <div className="flex items-center justify-center h-14 px-4 rounded-2xl bg-white border border-zinc-200/90 shadow-xs hover:border-orange-300/80 transition-colors">
+                {/* Wafacash */}
+                <div className="flex items-center justify-center h-12 px-3 rounded-xl bg-white border border-zinc-200/90 shadow-2xs">
                   <Image
                     src="/wafacash-logo-png_seeklogo-251985.png"
                     alt="Wafacash"
-                    width={130}
-                    height={38}
-                    className="h-8 w-auto object-contain"
+                    width={110}
+                    height={32}
+                    className="h-6 w-auto object-contain"
                   />
                 </div>
 
-                {/* Real Image Logo: Cash Plus */}
-                <div className="flex items-center justify-center h-14 px-4 rounded-2xl bg-white border border-zinc-200/90 shadow-xs hover:border-orange-300/80 transition-colors">
+                {/* Cash Plus */}
+                <div className="flex items-center justify-center h-12 px-3 rounded-xl bg-white border border-zinc-200/90 shadow-2xs">
                   <Image
                     src="/cashplus-logo-png_seeklogo-384674.png"
                     alt="Cash Plus"
-                    width={130}
-                    height={38}
-                    className="h-8 w-auto object-contain"
+                    width={110}
+                    height={32}
+                    className="h-6 w-auto object-contain"
                   />
                 </div>
               </div>

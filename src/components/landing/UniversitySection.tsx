@@ -13,6 +13,7 @@ import {
   Sparkles,
   ChevronRight,
   Clock,
+  Award,
 } from "lucide-react";
 import { useLanguage } from "@/components/landing/LanguageProvider";
 
@@ -321,7 +322,7 @@ export function UniversitySection() {
     <section
       id="university"
       dir={dir}
-      className="relative py-22 sm:py-32 bg-[#050508] text-white overflow-hidden border-t border-white/[0.07]"
+      className="relative py-16 sm:py-24 lg:py-28 bg-[#050508] text-white overflow-hidden border-t border-white/[0.07]"
     >
       {/* Subtle radiant top hairline separator from Hero */}
       <div
@@ -477,15 +478,43 @@ export function UniversitySection() {
           })}
         </div>
 
+        {/* Compact Verified Certificate Bonus Strip (Replaces standalone section) */}
+        <div className="mb-10 sm:mb-12 rounded-2xl bg-white/[0.03] border border-emerald-500/25 px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-start">
+          <div className="flex flex-col sm:flex-row items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 shrink-0">
+              <Award className="w-4.5 h-4.5" />
+            </div>
+            <div>
+              <p className="text-xs sm:text-sm font-black text-white">
+                {language === "ar"
+                  ? "شهادة نجاح معتمدة مشمولة عند إتمام تحدي الـ 60 يوماً"
+                  : language === "fr"
+                  ? "Certificat Officiel Vérifié inclus à la fin du Challenge 60 Jours"
+                  : "Verified Eensell Certificate included upon completing the 60-Day Challenge"}
+              </p>
+              <p className="text-[11px] text-zinc-400 font-medium">
+                {language === "ar"
+                  ? "قابلة للتحقق رسمياً عبر eensell.com/verify لتعزيز مصداقيتك أمام الشركات المغربية."
+                  : language === "fr"
+                  ? "Vérifiable en ligne sur eensell.com/verify pour renforcer votre crédibilité B2B."
+                  : "Publicly verifiable on eensell.com/verify to boost your B2B agency credibility."}
+              </p>
+            </div>
+          </div>
+          <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-mono font-bold text-emerald-300 shrink-0">
+            VERIFIED • 2026
+          </span>
+        </div>
+
         {/* Luminous Glowing CTA Pill (Echoing Hero) */}
         <div className="text-center">
-          <div className="relative inline-block group">
+          <div className="relative inline-block w-full sm:w-auto group">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-1.5 rounded-full bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500 opacity-50 blur-xl group-hover:opacity-85 transition-opacity duration-300"
             />
-            <Link href="/sign-up" className="relative block">
-              <span className="relative inline-flex items-center justify-center gap-2 h-13 px-8 sm:px-10 rounded-full bg-gradient-to-r from-[#FF8A5B] via-[#F97316] to-[#FFB347] text-white text-xs sm:text-sm font-black tracking-tight border border-white/35 shadow-[0_0_30px_rgba(249,115,22,0.55),inset_0_1px_12px_rgba(255,255,255,0.4)] hover:brightness-110 hover:-translate-y-0.5 transition-all duration-200">
+            <Link href="/sign-up" className="relative block w-full sm:w-auto">
+              <span className="relative inline-flex w-full sm:w-auto items-center justify-center gap-2 min-h-13 py-3 px-6 sm:px-10 rounded-full bg-gradient-to-r from-[#FF8A5B] via-[#F97316] to-[#FFB347] text-white text-xs sm:text-sm font-black tracking-tight border border-white/35 shadow-[0_0_30px_rgba(249,115,22,0.55),inset_0_1px_12px_rgba(255,255,255,0.4)] hover:brightness-110 hover:-translate-y-0.5 transition-all duration-200 text-center">
                 <span>
                   {language === "ar"
                     ? "افتح الوحدات الـ 7 + التحديثات الأسبوعية مع Eensell V2 — 499 درهم"

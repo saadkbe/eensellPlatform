@@ -30,7 +30,7 @@ export function SocialProofSection() {
   return (
     <section
       dir={dir}
-      className="relative py-22 sm:py-32 bg-[#050508] text-white overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-28 bg-[#050508] text-white overflow-hidden"
     >
       {/* Glowing dark grid + ember aura matching Hero */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -189,7 +189,7 @@ export function SocialProofSection() {
                 <div
                   key={idx}
                   dir={dir}
-                  className="min-w-[335px] max-w-[370px] mx-3.5 p-[1px] rounded-[28px] bg-gradient-to-b from-white/[0.12] via-white/[0.04] to-white/[0.02] hover:from-orange-500/55 hover:via-amber-500/20 hover:to-white/[0.05] shadow-[0_22px_55px_-12px_rgba(0,0,0,0.65)] hover:-translate-y-1 transition-all duration-300 group"
+                  className="min-w-[285px] sm:min-w-[335px] max-w-[305px] sm:max-w-[370px] mx-2.5 sm:mx-3.5 p-[1px] rounded-[24px] sm:rounded-[28px] bg-gradient-to-b from-white/[0.12] via-white/[0.04] to-white/[0.02] hover:from-orange-500/55 hover:via-amber-500/20 hover:to-white/[0.05] shadow-[0_22px_55px_-12px_rgba(0,0,0,0.65)] hover:-translate-y-1 transition-all duration-300 group"
                 >
                   <div className="h-full p-6 sm:p-7 rounded-[27px] bg-gradient-to-b from-[#12121B] via-[#0B0B11] to-[#08080D] flex flex-col relative overflow-hidden text-start">
                     <div

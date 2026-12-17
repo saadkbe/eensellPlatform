@@ -27,8 +27,10 @@ export function FaqSection() {
           : t("faq_q2"),
       a:
         language === "ar"
-          ? "بمجرد إرسال التحويل البنكي (CIH أو Attijari) ورفع وصل الدفع في صفحة الترقية، كيتفعل حسابك الكامل في الجامعة و Eensell Workspace في أقل من ساعة."
-          : t("faq_a2"),
+          ? "يمكنك الدفع من أي حساب بنكي في المغرب (CIH، التجاري، الشعبي، BMCE، البريد بنك، CFG...) أو عبر Wafacash / Cash Plus ما دمت تحوّل المبلغ إلى الـ RIB الموجود في صفحة التسعير. بعد إرسال وصل الدفع على الواتساب، يتم تفعيل حسابك الكامل في الجامعة و Eensell Workspace في أقل من ساعة."
+          : language === "fr"
+          ? "Vous pouvez payer depuis n'importe quel compte bancaire marocain (CIH, Attijariwafa, Banque Populaire, BMCE, Al Barid, CFG...) ou via Wafacash / Cash Plus tant que vous utilisez le RIB fourni. Envoyez simplement votre reçu sur WhatsApp et votre accès complet est activé en moins d'1 heure."
+          : "You can pay from any Moroccan bank account (CIH, Attijariwafa, Banque Populaire, BMCE, Al Barid, CFG...) or via Wafacash / Cash Plus as long as you transfer to the RIB provided. Once you send your receipt on WhatsApp, your full University + Workspace access is activated in under 1 hour.",
     },
     {
       q:

@@ -16,7 +16,7 @@ export function Footer() {
   return (
     <footer
       dir={dir}
-      className="relative py-14 sm:py-20 bg-[#050508] border-t border-white/[0.08] text-zinc-400"
+      className="relative pt-14 pb-24 sm:py-20 bg-[#050508] border-t border-white/[0.08] text-zinc-400"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-white/[0.07]">
