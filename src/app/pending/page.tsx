@@ -267,10 +267,22 @@ function PendingContent() {
             {/* Bank Details Content */}
             {selectedMethod === "cih" ? (
               <div className="space-y-3">
+                {/* Explicit Any-Bank Notice on Private Payment Page */}
+                <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-start gap-2.5 text-xs text-emerald-950 dark:text-emerald-200">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                  <p className="font-semibold leading-relaxed">
+                    {tx(
+                      "يمكنك الدفع من أي حساب بنكي مغربي (CIH، التجاري، الشعبي، BMCE، البريد بنك، CFG...) ما دمت تحوّل المبلغ إلى الـ RIB الموضح أسفله.",
+                      "Vous pouvez payer depuis n'importe quelle banque marocaine (CIH, Attijariwafa, Banque Populaire, BMCE, Al Barid, CFG...) tant que vous utilisez le RIB ci-dessous.",
+                      "You can pay from ANY Moroccan bank account (CIH, Attijariwafa, Banque Populaire, BMCE, Al Barid, CFG...) as long as you transfer to the RIB provided below."
+                    )}
+                  </p>
+                </div>
+
                 <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-muted-foreground px-1">
-                  <span>{tx("معلومات التحويل البنكي (CIH)", "Coordonnées Bancaires CIH", "CIH Bank Details")}</span>
+                  <span>{tx("معلومات التحويل البنكي الرسمية (RIB)", "Coordonnées Bancaires Officielles (RIB)", "Official Bank Transfer Details (RIB)")}</span>
                   <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
-                    ✓ {tx("تحويل بنكي فوري من أي بنك مغربي", "Virement instantané depuis toute banque", "Instant transfer from any Moroccan bank")}
+                    ✓ {tx("مقبول من جميع البنوك", "Toutes banques acceptées", "All banks accepted")}
                   </span>
                 </div>
 

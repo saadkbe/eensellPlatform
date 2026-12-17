@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -15,39 +14,16 @@ import {
   UserPlus,
   Landmark,
   ArrowRight,
-  Copy,
   Award,
   BadgeCheck,
+  Lock,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/components/landing/LanguageProvider";
 import { FounderVoiceNote } from "@/components/landing/FounderVoiceNote";
 
-const RIB_NUMBER = "230825354630321100590031";
-const RIB_DISPLAY = "2308 2535 4630 3211 0059 0031";
-const BENEFICIARY_NAME = "MONSIEUR SAAD KAABOUCHE";
-
 export function PricingSection() {
   const { dir, t, isRTL, language } = useLanguage();
-  const [copiedField, setCopiedField] = useState<"rib" | "name" | null>(null);
-
-  const handleCopy = async (value: string, field: "rib" | "name") => {
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      // Fallback for older / Instagram in-app webviews
-      const textarea = document.createElement("textarea");
-      textarea.value = value;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
-    }
-    setCopiedField(field);
-    window.setTimeout(() => setCopiedField(null), 2200);
-  };
 
   const includedHighlights =
     language === "ar"
@@ -299,10 +275,10 @@ export function PricingSection() {
                       <Landmark className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                       <span>
                         {language === "ar"
-                          ? "مقبول من جميع البنوك المغربية عبر الـ RIB"
+                          ? "مقبول من أي حساب بنكي مغربي عبر الـ RIB في صفحة الدفع"
                           : language === "fr"
-                          ? "Accepté depuis n'importe quelle banque via le RIB"
-                          : "Pay from ANY bank account using the RIB below"}
+                          ? "Accepté depuis toute banque via le RIB sur la page de paiement"
+                          : "Pay from ANY bank account using the RIB on the payment page"}
                       </span>
                     </p>
                   </div>
@@ -465,7 +441,7 @@ export function PricingSection() {
           </div>
         </motion.div>
 
-        {/* ── CRYSTAL-CLEAR ANY-BANK RIB PAYMENT BOX + 3 STEPS ── */}
+        {/* ── CLEAR 3-STEP PAYMENT FLOW + ANY-BANK RIB STATEMENT (RIB SHOWN AFTER SIGN-UP) ── */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -474,134 +450,71 @@ export function PricingSection() {
           className="mt-6 sm:mt-8 rounded-[24px] sm:rounded-[28px] p-[1.5px] bg-gradient-to-b from-emerald-400/70 via-emerald-200/80 to-zinc-200/70 shadow-[0_22px_60px_-20px_rgba(16,185,129,0.16)]"
         >
           <div className="rounded-[22.5px] sm:rounded-[26.5px] bg-white overflow-hidden">
-            {/* TOP: BOLD ANY-BANK + COPYABLE RIB PANEL */}
+            {/* TOP: 3 CLEAR STEPS + ANY-BANK RIB NOTICE */}
             <div className="p-5 sm:p-7 bg-gradient-to-br from-[#07110E] via-[#090F0D] to-[#08090C] text-white relative overflow-hidden">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[520px] h-[180px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(16,185,129,0.24),transparent_70%)] blur-2xl"
               />
 
-              {/* Unmistakable Any-Bank RIB Banner */}
-              <div className="relative z-10 rounded-2xl bg-emerald-500/12 border border-emerald-400/35 p-4 sm:p-5 mb-5 text-start">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
-                  <div className="flex items-start gap-2.5">
-                    <div className="w-9 h-9 rounded-xl bg-emerald-500 text-zinc-950 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(16,185,129,0.45)]">
-                      <Landmark className="w-4.5 h-4.5 stroke-[2.4]" />
-                    </div>
-                    <div>
-                      <div className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-emerald-300">
-                        <BadgeCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                        <span>
-                          {language === "ar"
-                            ? "مهم • الدفع من أي بنك في المغرب"
-                            : language === "fr"
-                            ? "IMPORTANT • PAIEMENT DEPUIS TOUTE BANQUE"
-                            : "IMPORTANT • PAY FROM ANY BANK ACCOUNT"}
-                        </span>
-                      </div>
-                      <h4 className="text-sm sm:text-base font-black text-white leading-snug mt-0.5">
+              {/* Unmistakable Any-Bank Notice Banner (No public bank credentials exposed) */}
+              <div className="relative z-10 rounded-2xl bg-emerald-500/12 border border-emerald-400/35 p-4 sm:p-5 mb-5 text-start flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500 text-zinc-950 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(16,185,129,0.45)]">
+                    <Landmark className="w-5 h-5 stroke-[2.4]" />
+                  </div>
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-emerald-300">
+                      <BadgeCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span>
                         {language === "ar"
-                          ? "يمكنك الدفع من أي حساب بنكي (CIH، التجاري، الشعبي، BMCE، البريد...) ما دمت تستعمل الـ RIB أسفله"
+                          ? "الدفع من أي حساب بنكي في المغرب"
                           : language === "fr"
-                          ? "Payez depuis n'importe quel compte bancaire (CIH, Attijari, BP, BMCE, Barid...) tant que vous utilisez le RIB ci-dessous"
-                          : "You can pay from ANY bank account (CIH, Attijariwafa, BP, BMCE, Al Barid, CFG...) as long as you use the RIB provided below"}
-                      </h4>
+                          ? "PAIEMENT DEPUIS N'IMPORTE QUELLE BANQUE"
+                          : "PAY FROM ANY BANK ACCOUNT"}
+                      </span>
                     </div>
+                    <h4 className="text-sm sm:text-base font-black text-white leading-snug mt-0.5">
+                      {language === "ar"
+                        ? "يمكنك الدفع من أي حساب بنكي (CIH، التجاري، الشعبي، BMCE، البريد...) ما دمت تستعمل الـ RIB الذي يظهر لك في صفحة الدفع."
+                        : language === "fr"
+                        ? "Vous pouvez payer depuis n'importe quel compte bancaire (CIH, Attijari, BP, BMCE, Barid...) tant que vous utilisez le RIB affiché sur votre page de paiement."
+                        : "You can pay from ANY bank account (CIH, Attijariwafa, BP, BMCE, Al Barid, CFG...) as long as you use the RIB provided on the payment page."}
+                    </h4>
+                    <p className="text-[11.5px] text-zinc-300 mt-1 flex items-center gap-1.5">
+                      <Lock className="w-3 h-3 text-emerald-400 shrink-0" />
+                      <span>
+                        {language === "ar"
+                          ? "تظهر بيانات الـ RIB الرسمية مباشرة في خطوة الدفع بعد إنشاء حسابك (30 ثانية)."
+                          : language === "fr"
+                          ? "Les coordonnées RIB officielles s'affichent immédiatement sur votre page de paiement après création du compte (30 sec)."
+                          : "Official RIB transfer details appear immediately on your private payment page right after creating your account (30 sec)."}
+                      </span>
+                    </p>
                   </div>
                 </div>
 
-                {/* Copyable RIB & Beneficiary Grid (Ultra Mobile Friendly) */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
-                  {/* RIB Box */}
-                  <div className="md:col-span-7 rounded-xl bg-black/50 border border-emerald-400/30 px-3.5 py-3 flex items-center justify-between gap-2.5">
-                    <div className="min-w-0">
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-emerald-300/90">
-                        {language === "ar"
-                          ? "رقم الـ RIB (24 رقم • CIH Bank)"
-                          : language === "fr"
-                          ? "RIB (24 chiffres • CIH Bank)"
-                          : "Official RIB (24 Digits • CIH Bank)"}
-                      </span>
-                      <p
-                        dir="ltr"
-                        className="text-xs sm:text-sm md:text-[15px] font-mono font-black text-white tracking-wider select-all break-all mt-0.5"
-                      >
-                        {RIB_DISPLAY}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => void handleCopy(RIB_NUMBER, "rib")}
-                      className={`shrink-0 h-9 px-3 rounded-lg text-[11px] font-black inline-flex items-center gap-1.5 transition-all cursor-pointer active:scale-95 ${
-                        copiedField === "rib"
-                          ? "bg-emerald-500 text-zinc-950"
-                          : "bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/35"
+                <Link href="/sign-up" className="w-full md:w-auto shrink-0 group">
+                  <span className="w-full md:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-black shadow-[0_0_22px_rgba(16,185,129,0.4)] transition-all">
+                    <span>
+                      {language === "ar"
+                        ? "أنشئ حسابك واحصل على الـ RIB"
+                        : language === "fr"
+                        ? "Créer mon compte & voir le RIB"
+                        : "Create Account & View RIB"}
+                    </span>
+                    <ArrowRight
+                      className={`w-3.5 h-3.5 stroke-[2.8] transition-transform ${
+                        isRTL
+                          ? "rotate-180 group-hover:-translate-x-0.5"
+                          : "group-hover:translate-x-0.5"
                       }`}
-                    >
-                      {copiedField === "rib" ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 stroke-[3]" />
-                          <span>
-                            {language === "ar"
-                              ? "تم النسخ"
-                              : language === "fr"
-                              ? "Copié"
-                              : "Copied"}
-                          </span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5" />
-                          <span>
-                            {language === "ar"
-                              ? "نسخ RIB"
-                              : language === "fr"
-                              ? "Copier"
-                              : "Copy RIB"}
-                          </span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  {/* Beneficiary Box */}
-                  <div className="md:col-span-5 rounded-xl bg-black/50 border border-white/12 px-3.5 py-3 flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                        {language === "ar"
-                          ? "الاسم (المستفيد)"
-                          : language === "fr"
-                          ? "Bénéficiaire"
-                          : "Account Holder"}
-                      </span>
-                      <p
-                        dir="ltr"
-                        className="text-xs sm:text-[13px] font-extrabold text-white truncate mt-0.5"
-                      >
-                        {BENEFICIARY_NAME}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => void handleCopy(BENEFICIARY_NAME, "name")}
-                      aria-label="Copy beneficiary name"
-                      className={`shrink-0 h-9 px-2.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 transition-all cursor-pointer active:scale-95 ${
-                        copiedField === "name"
-                          ? "bg-emerald-500 text-zinc-950"
-                          : "bg-white/10 hover:bg-white/15 text-zinc-200 border border-white/15"
-                      }`}
-                    >
-                      {copiedField === "name" ? (
-                        <Check className="w-3.5 h-3.5 stroke-[3]" />
-                      ) : (
-                        <Copy className="w-3.5 h-3.5" />
-                      )}
-                    </button>
-                  </div>
-                </div>
+                    />
+                  </span>
+                </Link>
               </div>
 
-              {/* 3 Compact Horizontal Enrollment Steps */}
+              {/* 3 Crystal-Clear Enrollment Steps */}
               <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-3">
                 {[
                   {
@@ -609,32 +522,32 @@ export function PricingSection() {
                     icon: UserPlus,
                     title:
                       language === "ar"
-                        ? "إنشاء حسابك"
+                        ? "أنشئ حسابك في 30 ثانية"
                         : language === "fr"
-                        ? "Créer votre compte"
-                        : "Create Your Account",
+                        ? "Créez votre compte (30 sec)"
+                        : "Create Your Account (30s)",
                     desc:
                       language === "ar"
-                        ? "سجّل في المنصة في 30 ثانية."
+                        ? "اضغط على زر الانضمام وسجّل حسابك للوصول مباشرة لصفحة الدفع الخاصة بك."
                         : language === "fr"
-                        ? "Inscription rapide en 30 secondes."
-                        : "Quick 30-second sign up.",
+                        ? "Cliquez sur Rejoindre pour accéder immédiatement à votre page de paiement sécurisée."
+                        : "Click Join and create your account to unlock your private payment page.",
                   },
                   {
                     num: "02",
                     icon: Landmark,
                     title:
                       language === "ar"
-                        ? "حوّل 499 درهم على الـ RIB"
+                        ? "حوّل 499 درهم على الـ RIB المخصص"
                         : language === "fr"
-                        ? "Virement 499 MAD sur le RIB"
+                        ? "Virez 499 MAD sur le RIB fourni"
                         : "Transfer 499 MAD to the RIB",
                     desc:
                       language === "ar"
-                        ? "من تطبيق أي بنك مغربي أو وكالة (Wafacash / Cash Plus)."
+                        ? "انسخ الـ RIB من صفحة الدفع وحوّل من تطبيق أي بنك مغربي أو وكالة Wafacash / Cash Plus."
                         : language === "fr"
-                        ? "Depuis n'importe quelle banque marocaine ou agence."
-                        : "From ANY bank app or branch using the RIB above.",
+                        ? "Copiez le RIB sur la page de paiement et payez depuis n'importe quelle banque ou agence."
+                        : "Copy the official RIB on the payment page and send from any Moroccan bank app or agency.",
                   },
                   {
                     num: "03",
@@ -647,10 +560,10 @@ export function PricingSection() {
                         : "Send Receipt & Instant Access",
                     desc:
                       language === "ar"
-                        ? "تفعيل حسابك في الجامعة و Workspace في أقل من ساعة."
+                        ? "أرسل صورة الوصل على واتساب ويتفعّل حسابك الكامل + 3 أشهر Workspace في أقل من ساعة."
                         : language === "fr"
-                        ? "Activation complète en moins d'1 heure."
-                        : "Full account activated in under 1 hour.",
+                        ? "Envoyez la photo du reçu sur WhatsApp : accès complet + 3 mois Workspace activés en < 1h."
+                        : "Send your transfer receipt on WhatsApp for full University + 3-month Workspace activation in < 1h.",
                   },
                 ].map((step, idx) => {
                   const Icon = step.icon;
@@ -693,10 +606,10 @@ export function PricingSection() {
               <div className="flex flex-col sm:flex-row items-center justify-between gap-1.5 mb-3.5 text-center sm:text-start">
                 <span className="text-xs font-extrabold text-zinc-900">
                   {language === "ar"
-                    ? "جميع البنوك ووكالات التحويل المغربية مقبولة عبر نفس الـ RIB:"
+                    ? "جميع البنوك ووكالات التحويل المغربية مقبولة باستخدام الـ RIB المقدم في صفحة الدفع:"
                     : language === "fr"
-                    ? "Toutes les banques et agences marocaines acceptées avec ce RIB :"
-                    : "All Moroccan banks & cash agencies accepted using the RIB above:"}
+                    ? "Toutes les banques et agences marocaines acceptées via le RIB fourni au paiement :"
+                    : "All Moroccan banks & cash agencies accepted using the RIB provided at checkout:"}
                 </span>
                 <span className="text-[11px] font-bold text-emerald-700">
                   {language === "ar"
