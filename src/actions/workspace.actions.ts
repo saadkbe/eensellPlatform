@@ -278,7 +278,8 @@ export async function getWorkspaceTrialStatusAction() {
   const isPro = user.isPro || user.tier === "PRO" || user.role === "ADMIN";
   const expiresAt = user.workspaceExpiresAt ? new Date(user.workspaceExpiresAt) : null;
   const trialStartedAt = user.workspaceTrialStartedAt ? new Date(user.workspaceTrialStartedAt) : null;
-  
+  const hasStarted = Boolean(trialStartedAt);
+
   let daysRemaining = 0;
   let hoursRemaining = 0;
   let isExpired = false;
@@ -298,12 +299,61 @@ export async function getWorkspaceTrialStatusAction() {
   return {
     isPro,
     isAdmin: user.role === "ADMIN",
+    hasStarted,
     trialStartedAt,
     expiresAt,
     daysRemaining,
     hoursRemaining,
     isExpired,
     hasSeenTour: user.hasSeenWorkspaceTour,
+  };
+}
+
+const THREE_MONTHS_MS = 90 * 24 * 60 * 60 * 1000;
+
+export async function startWorkspaceThreeMonthAccessAction() {
+  const user = await getAuthUser();
+
+  if (user.role !== "ADMIN" && user.status !== "ACTIVE") {
+    throw new Error("Active membership required");
+  }
+
+  // Prevent resetting an already-started 3-month countdown
+  if (user.workspaceTrialStartedAt && user.workspaceExpiresAt) {
+    const now = new Date();
+    const expiresAt = new Date(user.workspaceExpiresAt);
+    const diffMs = expiresAt.getTime() - now.getTime();
+    return {
+      success: true,
+      alreadyStarted: true,
+      trialStartedAt: user.workspaceTrialStartedAt.toISOString(),
+      expiresAt: expiresAt.toISOString(),
+      daysRemaining: diffMs > 0 ? Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60 * 24))) : 0,
+      isExpired: diffMs <= 0,
+    };
+  }
+
+  const now = new Date();
+  const expiresAt = new Date(now.getTime() + THREE_MONTHS_MS);
+
+  await db.user.update({
+    where: { id: user.id },
+    data: {
+      workspaceTrialStartedAt: now,
+      workspaceExpiresAt: expiresAt,
+    },
+  });
+
+  revalidatePath("/workspace", "layout");
+  revalidatePath("/dashboard", "layout");
+
+  return {
+    success: true,
+    alreadyStarted: false,
+    trialStartedAt: now.toISOString(),
+    expiresAt: expiresAt.toISOString(),
+    daysRemaining: 90,
+    isExpired: false,
   };
 }
 

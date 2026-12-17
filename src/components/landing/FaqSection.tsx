@@ -49,8 +49,22 @@ export function FaqSection() {
           : t("faq_q4"),
       a:
         language === "ar"
-          ? "كتاخد وصول كامل لتحدي الـ 60 يوماً مع 7 وحدات تطبيقية أساسية بالإضافة لوحدات جديدة كتتزاد كل أسبوع، قوالب Make.com الجاهزة، وشهر كامل مجاناً في نظام Eensell Workspace OS لاستخراج العملاء وإدارة الصفقات. هاد 499 درهم مخصصة لتحدي الـ 60 يوماً، وملي كيسالي كيبدا إصدار جديد. وبالنسبة لمساحة العمل Workspace كتقدر تجددها باختيارك بين 3 أشهر (499 درهم)، 6 أشهر (799 درهم)، أو سنة كاملة (1,299 درهم)."
+          ? "مقابل 499 درهم (مرة واحدة) كتاخد منظومة بناء وكالة الذكاء الاصطناعي كاملة: تحدي 60 يوماً العملي، 7 وحدات تطبيقية + إضافات كل أسبوع، قوالب Make.com الجاهزة للبيع، لقاءين مباشرين أسبوعياً مع سعد، ومجتمع المؤسسين — بالإضافة إلى 3 أشهر مجانية كاملة في Eensell Workspace OS (شهران يغطيان التحدي كاملاً + الشهر الثالث هدية باش تركز فقط على إغلاق الصفقات). كتقدر تصدّر جميع عملاءك لملف CSV في أي وقت بدون أي احتكار، والتجديد بعد 3 أشهر اختياري 100% (3 أشهر: 499 درهم، 6 أشهر: 799 درهم، أو سنة: 1,299 درهم)."
           : t("faq_a4"),
+    },
+    {
+      q:
+        language === "ar"
+          ? "واش خاصني نخلص على API Keys ولا كاين خطر البان في واتساب؟"
+          : language === "fr"
+          ? "Faut-il payer des clés API ? Y a-t-il un risque de blocage WhatsApp ?"
+          : "Do I have to pay for API keys, and is there any WhatsApp spam/ban risk?",
+      a:
+        language === "ar"
+          ? "أدوات الـ CRM، إنشاء الـ Devis والفواتير بالدرهم، وقوالب رسائل الواتساب والإيميلات كتخدم بـ 0 درهم بدون أي API key. فقط إذا بغيتي البحث المباشر في خرائط جوجل أو التوليد بـ GPT-4o كتربط مفتاحك الخاص بالتكلفة الخام (~10 إلى 20 درهم شهرياً بدون أي عمولة علينا). وبالنسبة للواتساب، الاستوديو مصمم للتواصل الشخصي 1-لـ-1 والرسائل الصوتية بالدارجة بفتح يدوي مباشر — ماشي إرسال عشوائي جماعي (Spam)، وبالتالي رقمك كيبقى آمن 100%."
+          : language === "fr"
+          ? "Le CRM, les Devis/Factures MAD et les scripts WhatsApp/Email fonctionnent gratuitement sans aucune clé API. Vos clés personnelles ne servent que pour la génération IA live ou le scraping en direct au prix coûtant brut (~10–20 MAD/mois, zéro marge). Côté WhatsApp, le studio lance des conversations manuelles 1-à-1 et notes vocales en Darija — aucun envoi de masse ni spam, votre numéro reste totalement protégé."
+          : "The CRM, Moroccan MAD Invoices, and built-in WhatsApp/Email templates work at 0 MAD with no API key required. You only plug in your own keys if you want live AI generation or live Google Maps scraping at raw wholesale cost (~10–20 MAD/month, zero SaaS markup). For WhatsApp, the studio launches personalized 1-to-1 chats and Darija voice notes manually — never bulk spam blasts — keeping your number safe.",
     },
     {
       q:

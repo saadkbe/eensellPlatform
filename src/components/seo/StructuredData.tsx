@@ -14,18 +14,18 @@ export function StructuredData() {
           "height": 512,
         },
         "description":
-          "Premium AI-powered education platform for Moroccan & international entrepreneurs mastering modern digital skills.",
+          "Moroccan AI agency training community and operating system teaching beginners how to build and sell No-Code AI automation services to local businesses.",
         "sameAs": [
           "https://www.instagram.com/eensell",
-          "https://www.youtube.com/@eensell"
+          "https://www.youtube.com/@eensell",
         ],
       },
       {
         "@type": "Course",
         "@id": "https://www.eensell.com/#course",
-        "name": "Eensell AI & Digital Mastery Program",
+        "name": "Eensell University V2 — 60-Day AI Agency Challenge",
         "description":
-          "Comprehensive training in modern AI tools, content creation, AI UGC, digital marketing, client acquisition, and online agency operations.",
+          "One-time 499 MAD 60-day implementation program including 7+ weekly-updated Darija modules, twice-weekly live coaching calls with Saad Kaabouche, plug-and-play Make.com client workflows, Moroccan Devis/contract templates, private founders community, and 3 full months free of Eensell Workspace OS (2 months for the full challenge plus Month 3 as a free closing bonus).",
         "provider": {
           "@id": "https://www.eensell.com/#organization",
         },
@@ -38,6 +38,7 @@ export function StructuredData() {
         "offers": {
           "@type": "Offer",
           "category": "Paid",
+          "price": "499",
           "priceCurrency": "MAD",
           "availability": "https://schema.org/InStock",
         },
@@ -48,47 +49,47 @@ export function StructuredData() {
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is Eensell University suitable for beginners?",
+            "name": "What exactly is included in the 499 MAD Eensell University V2 offer?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text":
-                "Absolutely. The platform is designed to take you from scratch, step by step, even if you have no prior online work or AI experience.",
+                "The 499 MAD one-time enrollment covers the complete 60-Day AI Agency Challenge: 7 core practical modules plus weekly new drops, twice-weekly live coaching and deal-review calls with Saad Kaabouche, ready-to-deploy Make.com client workflows, Moroccan B2B Devis and contract templates, private community access, a verified certificate, and 3 full months free on Eensell Workspace OS (2 months covering the entire 60-day challenge plus Month 3 as a free bonus month so members can focus purely on closing deals). All leads can be exported to CSV in 1 click at any time, and renewing Workspace after Month 3 is 100% optional.",
             },
           },
           {
             "@type": "Question",
-            "name": "How do the live calls work?",
+            "name": "Do I have to pay extra for AI API keys (BYOK) in Eensell Workspace?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text":
-                "We host live interactive calls twice a week to discuss strategy, conduct hands-on workshops, and answer individual student questions directly.",
+                "Core tools including the Moroccan CRM, MAD Devis & Invoice generator, and built-in WhatsApp Darija/French and Cold Email templates work at 0 MAD with no API key required. Bring Your Own API Keys (BYOK) only applies when running live AI generation or live public Google Maps queries, letting members pay direct wholesale provider costs (typically 10 to 20 MAD per month) with zero SaaS credit markups.",
             },
           },
           {
             "@type": "Question",
-            "name": "What skills will I learn in Eensell University?",
+            "name": "Does the WhatsApp Outreach Studio send bulk spam messages?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text":
-                "You master generative AI tools, prompt engineering, AI UGC video creation, client outreach systems, and high-income digital service delivery.",
+                "No. Eensell Workspace's WhatsApp Studio is built strictly for personalized 1-to-1 conversations and Darija/French voice notes opened manually via direct launch — never automated bulk spam blasts — keeping your WhatsApp number safe.",
             },
           },
           {
             "@type": "Question",
-            "name": "Is the program suitable for university and high school students?",
+            "name": "Which Moroccan banks are accepted for payment?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text":
-                "Yes. The program is flexible and self-paced with all live calls recorded so you can study alongside school or your job.",
+                "You can pay from any Moroccan bank account (CIH Bank, Attijariwafa Bank, Banque Populaire, Bank of Africa / BMCE, CFG Bank, Société Générale, Crédit Agricole, Al Barid Bank) or via Wafacash and Cash Plus, as long as you transfer 499 MAD to the official RIB provided and send your receipt on WhatsApp for activation in under 1 hour.",
             },
           },
           {
             "@type": "Question",
-            "name": "What payment methods are supported in Morocco?",
+            "name": "Is Eensell University suitable for beginners and students with no coding skills?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text":
-                "We support Moroccan local bank transfer (CIH Bank), CashPlus, Wafacash, as well as international cards and PayPal.",
+                "Yes. The program is 100% No-Code, explained in Moroccan Darija, and self-paced with all weekly live calls recorded so university students and 9-to-5 employees can follow along in 1 to 2 hours per day.",
             },
           },
         ],

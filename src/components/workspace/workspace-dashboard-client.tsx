@@ -136,6 +136,19 @@ export function WorkspaceDashboardClient({ initialData }: WorkspaceDashboardProp
   const activeRetainersCount = retainers.filter((r) => r.status === "active").length;
   const completedTasksCount = tasks.filter((t) => t.done).length;
 
+  const expiresAtDate = initialData?.trialInfo?.expiresAt
+    ? new Date(initialData.trialInfo.expiresAt)
+    : null;
+  const remainingDays = expiresAtDate
+    ? Math.max(0, Math.ceil((expiresAtDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24)))
+    : 90;
+  const formattedExpiryDate = expiresAtDate
+    ? expiresAtDate.toLocaleDateString(
+        language === "ar" ? "ar-MA" : language === "fr" ? "fr-FR" : "en-US",
+        { day: "numeric", month: "short", year: "numeric" }
+      )
+    : null;
+
   const account = initialData?.account;
   const stats = initialData?.stats;
 
@@ -265,32 +278,38 @@ export function WorkspaceDashboardClient({ initialData }: WorkspaceDashboardProp
 
   return (
     <div className="w-full px-3 sm:px-5 lg:px-6 py-4 sm:py-5 space-y-7 select-text">
-      {/* ── 0. 7-Day Free Trial Notice Banner (Active Students) ── */}
-      {!initialData?.trialInfo?.isPro && (
-        <div className="relative overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-amber-500/5 p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+      {/* ── 0. 3-Month Free Premium Access Countdown Banner (Active Students) ── */}
+      {!initialData?.trialInfo?.isPro && initialData?.trialInfo?.trialStartedAt && (
+        <div className="relative overflow-hidden rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-emerald-500/5 p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-500 shrink-0">
-              <Clock className="w-5 h-5 animate-pulse" />
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-500 shrink-0">
+              <Clock className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-sm font-black text-slate-900 dark:text-white">
                   {language === "ar"
-                    ? "فترة التجربة المجانية نشطة (7 أيام) ⏳"
+                    ? `وصولك المجاني لـ 3 أشهر نشط — متبقي ${remainingDays} يوماً`
                     : language === "fr"
-                    ? "Période d'essai gratuite active (7 jours) ⏳"
-                    : "7-Day Free Trial Active ⏳"}
+                    ? `Accès Premium 3 Mois Actif — ${remainingDays} jours restants`
+                    : `3 Months Premium Access Active — ${remainingDays} Days Left`}
                 </span>
-                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-mono">
-                  {language === "ar" ? "وصول كامل" : "Full Access"}
+                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-mono">
+                  {formattedExpiryDate
+                    ? language === "ar"
+                      ? `حتى ${formattedExpiryDate}`
+                      : language === "fr"
+                      ? `Jusqu'au ${formattedExpiryDate}`
+                      : `Ends ${formattedExpiryDate}`
+                    : "90 DAYS"}
                 </span>
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
                 {language === "ar"
-                  ? "استغل الـ 7 أيام لاستخراج العملاء، إرسال رسائل الواتساب بالدارجة، وتوقيع أول عقد. يمكنك الترقية إلى باقات 3 أشهر، 6 أشهر، أو سنة كاملة للاستمرار بدون انقطاع."
+                  ? "شهران لتحدي الـ 60 يوماً + الشهر الثالث هدية للتركيز فقط على إغلاق الصفقات. بعد 3 أشهر تبقى جميع بياناتك وعملاءك محفوظة 100% ويمكنك الترقية في أي وقت."
                   : language === "fr"
-                  ? "Profitez des 7 jours pour scraper vos leads et closer des contrats. Prolongez avec nos forfaits 3 mois, 6 mois ou 1 an."
-                  : "Leverage your 7 days to extract leads and sign clients. Upgrade with our 3-month, 6-month, or 1-year options."}
+                  ? "2 mois Challenge + 3e mois bonus pour focus 100% closing. Après 3 mois, toutes vos données restent 100% sauvegardées jusqu'à votre renouvellement."
+                  : "2 months Challenge + Month 3 bonus to focus purely on closing. After 3 months, all your leads & CRM data remain 100% safely saved until you upgrade."}
               </p>
             </div>
           </div>
@@ -301,17 +320,17 @@ export function WorkspaceDashboardClient({ initialData }: WorkspaceDashboardProp
               onClick={() => window.dispatchEvent(new CustomEvent("start-workspace-tour"))}
               className="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-white/15 bg-white/50 dark:bg-white/5 text-slate-800 dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-all cursor-pointer inline-flex items-center gap-1.5"
             >
-              <Compass className="w-3.5 h-3.5 text-amber-500" />
+              <Compass className="w-3.5 h-3.5 text-emerald-500" />
               <span>{language === "ar" ? "جولة تعريفية باللوحة" : "Visite guidée"}</span>
             </button>
 
             <Button
               type="button"
               onClick={() => setProModalOpen(true)}
-              className="px-4 py-2 h-9 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 font-black text-xs shadow-sm cursor-pointer transition-transform hover:scale-[1.02] inline-flex items-center gap-1.5"
+              className="px-4 py-2 h-9 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs shadow-sm cursor-pointer transition-transform hover:scale-[1.02] inline-flex items-center gap-1.5"
             >
               <Zap className="w-3.5 h-3.5 fill-slate-950 text-slate-950" />
-              <span>{language === "ar" ? "ترقية الباقة الآن (3M/6M/1Y)" : "Pass Pro (3M/6M/1Y)"}</span>
+              <span>{language === "ar" ? "باقات الترقية (3M/6M/1Y)" : "Upgrade (3M/6M/1Y)"}</span>
             </Button>
           </div>
         </div>
@@ -1233,6 +1252,9 @@ export function WorkspaceDashboardClient({ initialData }: WorkspaceDashboardProp
       {/* ── 7. Interactive Guided Walkthrough Onboarding ── */}
       <WorkspaceDashboardWalkthrough
         hasSeenTourInitial={initialData?.trialInfo?.hasSeenTour}
+        canAutoOpen={Boolean(
+          initialData?.trialInfo?.isPro || initialData?.trialInfo?.trialStartedAt
+        )}
         onOpenProModal={() => setProModalOpen(true)}
       />
 

@@ -2,6 +2,7 @@ import { WorkspaceSidebar } from "@/components/workspace/workspace-sidebar";
 import { WorkspaceTopBar } from "@/components/workspace/workspace-topbar";
 import { WorkspaceThemeInit } from "@/components/workspace/workspace-theme-init";
 import { WorkspaceLayoutWrapper, WorkspaceMainWrapper } from "@/components/workspace/workspace-layout-wrapper";
+import { WorkspaceAccessGate } from "@/components/workspace/workspace-access-gate";
 import { Metadata } from "next";
 import { getOrCreateUser } from "@/actions/user.actions";
 import { redirect } from "next/navigation";
@@ -30,48 +31,61 @@ export default async function WorkspaceLayout({
     redirect("/pending");
   }
 
-  // 2. Only Admins, explicit PRO, or ACTIVE users within their 7-day trial or active pass get access
+  // 2. Determine 3-Month Premium Access Gate State
+  // Admins & explicit PRO users always have unrestricted access.
   const isAdmin = dbUser.role === "ADMIN";
   const isExplicitPro = dbUser.isPro || dbUser.tier === "PRO";
-  let hasActiveWorkspace = isAdmin || isExplicitPro;
 
-  if (!hasActiveWorkspace && dbUser.status === "ACTIVE") {
-    // 7-day free trial countdown starts when the student first lands on the workspace dashboard
+  let gateMode: "start" | "expired" | null = null;
+  let savedCounts = { leads: 0, retainers: 0, invoices: 0 };
+
+  if (!isAdmin && !isExplicitPro && dbUser.status === "ACTIVE") {
     if (!dbUser.workspaceTrialStartedAt) {
-      const now = new Date();
-      const sevenDaysFromNow = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
-
-      await db.user.update({
-        where: { id: dbUser.id },
-        data: {
-          workspaceTrialStartedAt: now,
-          workspaceExpiresAt: sevenDaysFromNow,
-        },
-      });
-
-      dbUser.workspaceTrialStartedAt = now;
-      dbUser.workspaceExpiresAt = sevenDaysFromNow;
-      hasActiveWorkspace = true;
-    } else if (dbUser.workspaceExpiresAt) {
-      hasActiveWorkspace = new Date() <= new Date(dbUser.workspaceExpiresAt);
+      // First visit: show popup to explicitly start the 3-month (90-day) premium countdown
+      gateMode = "start";
+    } else if (
+      dbUser.workspaceExpiresAt &&
+      new Date() > new Date(dbUser.workspaceExpiresAt)
+    ) {
+      // After 3 months: all student data stays 100% saved in DB, but upgrade is required to unlock
+      gateMode = "expired";
+      const [leads, retainers, invoices] = await Promise.all([
+        db.workspaceLead.count({ where: { userId: dbUser.id } }),
+        db.workspaceRetainer.count({ where: { userId: dbUser.id } }),
+        db.workspaceInvoice.count({ where: { userId: dbUser.id } }),
+      ]);
+      savedCounts = { leads, retainers, invoices };
     }
-  }
-
-  if (!hasActiveWorkspace) {
-    redirect("/dashboard?workspace_expired=true");
   }
 
   return (
     <WorkspaceLayoutWrapper>
       <WorkspaceThemeInit />
+
+      {gateMode && (
+        <WorkspaceAccessGate
+          mode={gateMode}
+          studentName={dbUser.firstName || "Founder"}
+          savedCounts={savedCounts}
+        />
+      )}
+
       {/* Left / Right Sidebar */}
-      <WorkspaceSidebar />
+      <div className={gateMode ? "pointer-events-none select-none" : undefined}>
+        <WorkspaceSidebar />
+      </div>
 
       {/* Main Viewport with sticky topbar */}
       <WorkspaceMainWrapper>
-        <WorkspaceTopBar />
-        <div className="flex-1 min-w-0">
-          {children}
+        <div
+          className={
+            gateMode
+              ? "pointer-events-none select-none overflow-hidden max-h-screen"
+              : "flex-1 flex flex-col min-w-0"
+          }
+        >
+          <WorkspaceTopBar />
+          <div className="flex-1 min-w-0">{children}</div>
         </div>
       </WorkspaceMainWrapper>
     </WorkspaceLayoutWrapper>

@@ -28,6 +28,7 @@ import { completeWorkspaceTourAction } from "@/actions/workspace.actions";
 
 interface WorkspaceDashboardWalkthroughProps {
   hasSeenTourInitial?: boolean;
+  canAutoOpen?: boolean;
   onOpenProModal?: () => void;
 }
 
@@ -184,16 +185,16 @@ const TOUR_STEPS: TourStep[] = [
   },
   {
     id: 7,
-    badge: { ar: "المحطة 7 • فترة التجربة والترقية", fr: "Étape 7 • Essai 7 Jours & Pass", en: "Step 7 • 7-Day Trial & Plans" },
+    badge: { ar: "المحطة 7 • 3 أشهر مجانية والترقية", fr: "Étape 7 • 3 Mois Offerts & Pass", en: "Step 7 • 3 Months Free & Plans" },
     title: {
-      ar: "تجربتك المجانية (7 أيام) وخيارات الترقية",
-      fr: "Votre Essai Gratuit de 7 Jours & Forfaits",
-      en: "Your 7-Day Free Trial & Recharge Plans",
+      ar: "وصولك المجاني لـ 3 أشهر (الشهر 3 هدية) والترقية",
+      fr: "Vos 3 Mois Premium Offerts (3e Mois Bonus) & Forfaits",
+      en: "Your 3 Months Premium Access (Month 3 Bonus) & Plans",
     },
     desc: {
-      ar: "العداد التنازلي بدأ الآن عند أول دخول لك للمنصة! استغل الـ 7 أيام لتطبيق الدروس، استخراج العملاء، وتوقيع أول عقد. يمكنك الترقية في أي وقت بين 3 أشهر، 6 أشهر، أو سنة كاملة.",
-      fr: "Le compte à rebours de 7 jours a démarré dès votre arrivée ! Profitez-en pour prospecter et closer vos premiers clients. Vous pouvez prolonger à tout moment avec les options 3 mois, 6 mois ou 1 an.",
-      en: "Your 7-day countdown started the moment you landed on this dashboard! Capitalize on these 7 days to sign clients. You can upgrade anytime with our 3-month, 6-month, or 1-year plans.",
+      ar: "شهران لتحدي الـ 60 يوماً + الشهر الثالث هدية مجانية لتتفرغ فقط لإغلاق الصفقات! بعد 3 أشهر تبقى جميع بياناتك وعملاءك محفوظة 100% في حسابك ويمكنك الترقية في أي وقت (3 أشهر، 6 أشهر، أو سنة).",
+      fr: "2 mois pour le Challenge 60 Jours + 3e mois bonus pour vous concentrer 100% sur le closing ! Après 3 mois, toutes vos données restent 100% sauvegardées jusqu'à votre renouvellement (3 mois, 6 mois ou 1 an).",
+      en: "2 months for the 60-Day Challenge + Month 3 free bonus to focus purely on closing! After 3 months, all your leads & CRM data remain 100% safely saved until you choose to upgrade (3m, 6m, or 1y).",
     },
     tip: {
       ar: "🔥 باقة 6 أشهر توفر لك 200 درهم، وباقة السنة تمنحك جلسة استراتيجية خاصة مع سعد!",
@@ -209,6 +210,7 @@ const TOUR_STEPS: TourStep[] = [
 
 export function WorkspaceDashboardWalkthrough({
   hasSeenTourInitial = false,
+  canAutoOpen = true,
   onOpenProModal,
 }: WorkspaceDashboardWalkthroughProps) {
   const { language, dir, isRTL } = useLanguage();
@@ -218,8 +220,9 @@ export function WorkspaceDashboardWalkthrough({
   const isAr = language === "ar";
   const isFr = language === "fr";
 
-  // Check initial state from props and localStorage
+  // Check initial state from props and localStorage (only auto-open once 3-month access is started)
   useEffect(() => {
+    if (!canAutoOpen) return;
     const localDismissed = localStorage.getItem("eensell-workspace-tour-seen");
     if (!hasSeenTourInitial && localDismissed !== "true") {
       // Auto open tour after small delay on first visit
@@ -228,7 +231,7 @@ export function WorkspaceDashboardWalkthrough({
       }, 1200);
       return () => clearTimeout(timer);
     }
-  }, [hasSeenTourInitial]);
+  }, [hasSeenTourInitial, canAutoOpen]);
 
   // Listen to global tour trigger event from topbar
   useEffect(() => {

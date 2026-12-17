@@ -61,8 +61,8 @@ export function PricingSection() {
             sub: "قوالب Make.com الجاهزة + روبوتات واتساب + نصوص بالدارجة.",
           },
           {
-            title: "شهر مجاني في Eensell Workspace OS",
-            sub: "مستخرج خرائط جوجل، استوديو واتساب، كاتب الإيميلات، CRM، والفواتير.",
+            title: "3 أشهر مجانية كاملة في Eensell Workspace OS",
+            sub: "شهران يغطيان التحدي كاملاً + الشهر الثالث هدية لتتفرغ فقط لإغلاق الصفقات (مع تصدير CSV في أي وقت).",
           },
           {
             title: "المجتمع الخاص + لقاءات أسبوعية مباشرة",
@@ -88,8 +88,8 @@ export function PricingSection() {
             sub: "Blueprints Make.com, bots WhatsApp IA & scripts Darija/FR.",
           },
           {
-            title: "1 Mois Offert sur Eensell Workspace OS",
-            sub: "Google Maps Scraper, WhatsApp Studio, Email GPT-4o, CRM & Devis.",
+            title: "3 Mois Complets Offerts sur Workspace OS",
+            sub: "2 mois pour tout le challenge + 3e mois bonus pour vous concentrer uniquement sur le closing (export CSV inclus).",
           },
           {
             title: "Cercle Privé + 2 Lives Zoom / Semaine",
@@ -114,8 +114,8 @@ export function PricingSection() {
             sub: "Plug-and-play Make.com blueprints, WhatsApp AI bots & scripts.",
           },
           {
-            title: "1 Month Free Eensell Workspace OS",
-            sub: "Google Maps Scraper, WhatsApp Studio, Email AI, CRM & Invoices.",
+            title: "3 Full Months Free Eensell Workspace OS",
+            sub: "2 months for the full challenge + Month 3 free bonus so you focus purely on closing (1-click CSV export anytime).",
           },
           {
             title: "Private Circle + Weekly Live Calls",
@@ -251,10 +251,10 @@ export function PricingSection() {
                 </h3>
                 <p className="text-xs text-zinc-400 font-medium leading-relaxed mb-5">
                   {language === "ar"
-                    ? "دفع مرة واحدة لتحدي 60 يوماً + شهر مجاني في Workspace OS"
+                    ? "تحدي 60 يوماً + 3 أشهر مجانية في Workspace OS (الشهر 3 هدية لتتفرغ للإغلاق)"
                     : language === "fr"
-                    ? "Paiement unique Challenge 60 Jours + 1 mois Workspace OS offert"
-                    : "One-time 60-Day Challenge + 1 month Workspace OS free"}
+                    ? "Challenge 60 Jours + 3 mois Workspace OS offerts (3e mois bonus closing)"
+                    : "60-Day Challenge + 3 months Workspace OS free (Month 3 closing bonus)"}
                 </p>
 
                 {/* Ultra-Clear Price Box with Emerald Glow */}
@@ -283,6 +283,16 @@ export function PricingSection() {
                           : language === "fr"
                           ? "Zéro prélèvement automatique — paiement unique"
                           : "No auto-billing — one-time payment only"}
+                      </span>
+                    </p>
+                    <p className="text-[11px] text-emerald-200 font-semibold flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span>
+                        {language === "ar"
+                          ? "شهران للتحدي + الشهر الثالث هدية مجانية للتركيز على الإغلاق"
+                          : language === "fr"
+                          ? "2 mois challenge + 3e mois offert pour focus 100% closing"
+                          : "2 months challenge + Month 3 bonus to focus purely on closing"}
                       </span>
                     </p>
                     <p className="text-[11px] text-zinc-300 font-medium flex items-center gap-1.5">
@@ -395,24 +405,24 @@ export function PricingSection() {
 
               {/* Super-Simple 2-Box Transparency Strip */}
               <div className="mt-6 pt-5 border-t border-zinc-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {/* Workspace Optional Renewal */}
+                {/* Workspace 3 Months Included + Optional Renewal */}
                 <div className="rounded-2xl p-3.5 bg-emerald-50/60 border border-emerald-200/80 space-y-1.5">
                   <div className="flex items-center gap-1.5 text-[11px] font-black text-emerald-950">
                     <Clock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>
                       {language === "ar"
-                        ? "تجديد Workspace (اختياري)"
+                        ? "3 أشهر مجاناً + تجديد اختياري 100%"
                         : language === "fr"
-                        ? "Renouvellement Workspace"
-                        : "Workspace Renewal (Optional)"}
+                        ? "3 Mois Offerts + Renouvellement Optionnel"
+                        : "3 Months Included + Optional Renewal"}
                     </span>
                   </div>
                   <p className="text-[11px] text-zinc-600 leading-relaxed">
                     {language === "ar"
-                      ? "الشهر الأول مجاني. بعدها اختياري:"
+                      ? "تغطي التحدي كاملاً + شهر 3 هدية للإغلاق. صدّر عملاءك CSV دائماً، وجدّد بعدها فقط إذا أردت:"
                       : language === "fr"
-                      ? "1er mois offert. Ensuite au choix :"
-                      : "Month 1 is free. After that (optional):"}
+                      ? "Couvre tout le challenge + 3e mois bonus closing. Export CSV libre. Ensuite au choix :"
+                      : "Covers the full 60-day challenge + Month 3 bonus. Export leads to CSV anytime. Optional after Day 90:"}
                   </p>
                   <div
                     dir="ltr"
@@ -430,18 +440,24 @@ export function PricingSection() {
                   </div>
                 </div>
 
-                {/* BYOK Low Cost */}
+                {/* BYOK Zero Markup Benefit */}
                 <div className="rounded-2xl p-3.5 bg-zinc-50 border border-zinc-200/80 space-y-1.5">
                   <div className="flex items-center gap-1.5 text-[11px] font-black text-zinc-950">
                     <Key className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>{t("ws_byo_title")}</span>
+                    <span>
+                      {language === "ar"
+                        ? "بدون عمولات SaaS (BYOK)"
+                        : language === "fr"
+                        ? "Zéro Marge SaaS (BYOK)"
+                        : "Zero SaaS Markup (BYOK)"}
+                    </span>
                   </div>
                   <p className="text-[11px] text-zinc-600 leading-relaxed">
                     {language === "ar"
-                      ? "تستعمل مفاتيح API الخاصة بك — التكلفة الحقيقية فقط 10 إلى 20 درهم شهرياً."
+                      ? "الـ CRM والفواتير وقوالب واتساب تعمل بـ 0 درهم API. فقط للتوليد المباشر تربط مفتاحك الخام (~10 إلى 20 درهم/شهر) بدون أي عمولة علينا."
                       : language === "fr"
-                      ? "Vous connectez vos propres clés API — coût réel d'environ 10 à 20 MAD/mois."
-                      : "Connect your own API keys — real usage costs only ~10 to 20 MAD/month."}
+                      ? "CRM, Devis et scripts WhatsApp fonctionnent à 0 MAD d'API. Pour l'IA live, vos propres clés reviennent à ~10–20 MAD/mois au prix coûtant."
+                      : "CRM, MAD Invoices & outreach templates need 0 MAD in API keys. For live AI/scraping, use your own keys at wholesale cost (~10–20 MAD/mo)."}
                   </p>
                 </div>
               </div>

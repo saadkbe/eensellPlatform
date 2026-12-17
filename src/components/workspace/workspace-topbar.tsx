@@ -303,6 +303,7 @@ export function WorkspaceTopBar() {
   const [trialStatus, setTrialStatus] = useState<{
     isPro: boolean;
     isAdmin: boolean;
+    hasStarted?: boolean;
     daysRemaining: number;
     hoursRemaining: number;
     isExpired: boolean;
@@ -311,11 +312,17 @@ export function WorkspaceTopBar() {
   const notificationsRef = useRef<HTMLDivElement | null>(null);
   const languageRef = useRef<HTMLDivElement | null>(null);
 
-  // Fetch trial status on mount
+  // Fetch trial status on mount and refresh immediately when 3-month access starts
   useEffect(() => {
-    getWorkspaceTrialStatusAction()
-      .then((res) => setTrialStatus(res))
-      .catch(() => null);
+    const refreshTrialStatus = () => {
+      getWorkspaceTrialStatusAction()
+        .then((res) => setTrialStatus(res))
+        .catch(() => null);
+    };
+    refreshTrialStatus();
+    window.addEventListener("workspace-trial-updated", refreshTrialStatus);
+    return () =>
+      window.removeEventListener("workspace-trial-updated", refreshTrialStatus);
   }, []);
 
   // Close menus on outside click
@@ -657,23 +664,43 @@ export function WorkspaceTopBar() {
           </AnimatePresence>
         </div>
 
-        {/* ── 7-Day Trial Countdown Pill or Pro Status ── */}
-        {trialStatus && !trialStatus.isPro ? (
+        {/* ── 3-Month Premium Countdown Pill or Pro Status ── */}
+        {trialStatus && !trialStatus.isPro && trialStatus.hasStarted && !trialStatus.isExpired ? (
           <button
             type="button"
             onClick={() => setProModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-orange-500/15 to-amber-500/15 hover:from-amber-500/25 hover:to-orange-500/25 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-bold transition-all cursor-pointer shadow-xs animate-pulse hover:animate-none"
-            title={language === "ar" ? "فترة التجربة المجانية (7 أيام)" : "Essai Gratuit 7 Jours"}
-          >
-            <Clock className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-            <span className="font-mono text-xs">
-              {language === "ar"
-                ? `باقي ${trialStatus.daysRemaining} أيام في التجربة`
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold transition-all cursor-pointer shadow-xs ${
+              trialStatus.daysRemaining <= 14
+                ? "bg-gradient-to-r from-amber-500/15 via-orange-500/15 to-amber-500/15 hover:from-amber-500/25 hover:to-orange-500/25 text-amber-600 dark:text-amber-400 border-amber-500/30 animate-pulse hover:animate-none"
+                : "bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/30"
+            }`}
+            title={
+              language === "ar"
+                ? "العد التنازلي لوصولك المجاني (3 أشهر)"
                 : language === "fr"
-                ? `${trialStatus.daysRemaining}j d'essai restants`
-                : `${trialStatus.daysRemaining}d trial left`}
+                ? "Compte à rebours de vos 3 mois Premium"
+                : "Your 3-Month Premium Access Countdown"
+            }
+          >
+            <Clock
+              className={`w-3.5 h-3.5 shrink-0 ${
+                trialStatus.daysRemaining <= 14 ? "text-amber-500" : "text-emerald-500"
+              }`}
+            />
+            <span className="font-mono text-xs tabular-nums">
+              {language === "ar"
+                ? `باقي ${trialStatus.daysRemaining} يوم`
+                : language === "fr"
+                ? `${trialStatus.daysRemaining}j restants`
+                : `${trialStatus.daysRemaining}d left`}
             </span>
-            <span className="text-[10px] bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-1.5 py-0.5 rounded-full">
+            <span
+              className={`text-[10px] font-black px-1.5 py-0.5 rounded-full ${
+                trialStatus.daysRemaining <= 14
+                  ? "bg-amber-500 text-slate-950"
+                  : "bg-emerald-500 text-slate-950"
+              }`}
+            >
               {language === "ar" ? "ترقية" : "Upgrade"}
             </span>
           </button>

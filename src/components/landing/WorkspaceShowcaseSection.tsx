@@ -29,20 +29,20 @@ export function WorkspaceShowcaseSection() {
   const scraperHighlights =
     language === "ar"
       ? [
-          "استخراج أرقام واتساب، تقييمات، وعناوين حقيقية في أي مدينة مغربية",
-          "تصنيف تلقائي للعملاء الساخنين (HOT Leads) على خريطة تفاعلية",
-          "إضافة بنقرة واحدة للـ CRM أو فتح محادثة واتساب مباشرة",
+          "بحث في قوائم خرائط جوجل العامة مع أرقام الهاتف المتاحة، التقييمات، والمواقع",
+          "تصدير كامل لملف CSV بنقرة واحدة — ملكيتك الكاملة لقائمة عملائك دائماً",
+          "إضافة للـ CRM أو فتح محادثة واتساب شخصية 1-لـ-1 بنقرة واحدة (بدون سبام)",
         ]
       : language === "fr"
       ? [
-          "Numéros WhatsApp, notes Google et adresses vérifiées par ville",
-          "Détection automatique des prospects chauds (HOT) sur carte live",
-          "Enregistrement 1-clic dans le CRM ou lancement WhatsApp direct",
+          "Fiches publiques Google Maps : téléphones publiés, notes et sites web par ville",
+          "Export CSV en 1 clic — vous gardez 100% de la propriété de vos leads",
+          "Ajout au CRM ou ouverture WhatsApp manuelle 1-à-1 (zéro spam de masse)",
         ]
       : [
-          "Verified WhatsApp numbers, Google ratings & addresses in any city",
-          "Automatic HOT lead scoring pinned live on an interactive map",
-          "1-click Save to CRM or launch a personalized WhatsApp pitch",
+          "Public Google Maps listings with published phone numbers, ratings & websites",
+          "1-click CSV export — you keep 100% ownership of your lead lists anytime",
+          "1-click Save to CRM or launch a 1-to-1 WhatsApp message (no bulk spam)",
         ];
 
   const secondaryCards = [
@@ -55,10 +55,10 @@ export function WorkspaceShowcaseSection() {
       desc: t("ws_tool3_desc"),
       metric:
         language === "ar"
-          ? "نصوص + صوتيات بالدارجة"
+          ? "تواصل 1-لـ-1 آمن (بدون سبام)"
           : language === "fr"
-          ? "Scripts + Vocaux Darija"
-          : "Darija Scripts + Voice Notes",
+          ? "1-à-1 Manuel (Zéro Spam)"
+          : "1-to-1 Direct Launch (No Spam)",
       preview: <WhatsappLiveAnimation />,
     },
     {
@@ -227,10 +227,10 @@ export function WorkspaceShowcaseSection() {
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                   <span>
                     {language === "ar"
-                      ? "+200 شركة في 3 دقائق"
+                      ? "تصدير CSV + قوائم خرائط جوجل"
                       : language === "fr"
-                      ? "200+ entreprises en 3 min"
-                      : "200+ Verified Leads / 3 Min"}
+                      ? "Export CSV + Fiches Google Maps"
+                      : "CSV Export + Public Maps Data"}
                   </span>
                 </span>
                 <span className="font-mono text-[11px] font-black text-zinc-300">
@@ -292,10 +292,10 @@ export function WorkspaceShowcaseSection() {
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                         <span>
                           {language === "ar"
-                            ? "مشمول 1 شهر مجاناً"
+                            ? "3 أشهر مجاناً"
                             : language === "fr"
-                            ? "1 mois offert"
-                            : "1 Mo. Free"}
+                            ? "3 mois offerts"
+                            : "3 Mos Free"}
                         </span>
                       </span>
                     </div>

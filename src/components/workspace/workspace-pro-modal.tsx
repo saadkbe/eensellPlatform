@@ -255,9 +255,15 @@ export function WorkspaceProModal({ isOpen, onClose }: WorkspaceProModalProps) {
             <div className="flex items-center gap-2.5 min-w-0">
               <Building2 className="w-4 h-4 text-amber-400 shrink-0" />
               <div className="min-w-0">
-                <span className="text-[10px] text-slate-400 block font-medium">CIH Bank • RIB (24 Chiffres)</span>
+                <span className="text-[10px] text-emerald-300 block font-bold">
+                  {isAr
+                    ? "من أي بنك مغربي عبر الـ RIB (MONSIEUR SAAD KAABOUCHE)"
+                    : isFr
+                    ? "Depuis toute banque marocaine via ce RIB (SAAD KAABOUCHE)"
+                    : "Pay from ANY Moroccan bank via RIB (SAAD KAABOUCHE)"}
+                </span>
                 <span className="font-mono text-xs font-bold text-white tracking-wide truncate block">
-                  230825354630321100590031
+                  2308 2535 4630 3211 0059 0031
                 </span>
               </div>
             </div>
